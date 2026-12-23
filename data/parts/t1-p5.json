@@ -1,0 +1,50 @@
+[
+  {
+    "id": "w11",
+    "word": "Negotiate",
+    "pos": "(v)",
+    "phonetic": "/nɪˈɡoʊ.ʃi.eɪt/",
+    "meaning": "Đàm phán, thương lượng",
+    "example": "Both parties agreed to negotiate the terms of the lease."
+  },
+  {
+    "id": "w12",
+    "word": "Mandatory",
+    "pos": "(adj)",
+    "phonetic": "/ˈmæn.də.tɔːr.i/",
+    "meaning": "Bắt buộc",
+    "example": "Attendance at tomorrow’s compliance seminar is mandatory."
+  },
+  {
+    "id": "w13",
+    "word": "Lucrative",
+    "pos": "(adj)",
+    "phonetic": "/ˈluː.krə.tɪv/",
+    "meaning": "Sinh lời cao, béo bở",
+    "example": "The firm secured a lucrative distribution contract in Asia."
+  },
+  {
+    "id": "w14",
+    "word": "Tentative",
+    "pos": "(adj)",
+    "phonetic": "/ˈten.tə.tɪv/",
+    "meaning": "Dự kiến, tạm thời",
+    "example": "We have set a tentative launch date for early November."
+  },
+  {
+    "id": "w15",
+    "word": "Fluctuate",
+    "pos": "(v)",
+    "phonetic": "/ˈflʌk.tʃu.eɪt/",
+    "meaning": "Dao động, biến động",
+    "example": "Raw material prices tend to fluctuate seasonally."
+  },
+  {
+    "id": "w16",
+    "word": "Substantial",
+    "pos": "(adj)",
+    "phonetic": "/səbˈstæn.ʃəl/",
+    "meaning": "Đáng kể, lớn lao",
+    "example": "The new software led to a substantial increase in productivity."
+  }
+]

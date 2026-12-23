@@ -1,0 +1,50 @@
+[
+  {
+    "id": "w1",
+    "word": "Pedestrian",
+    "pos": "(n)",
+    "phonetic": "/pəˈdes.tri.ən/",
+    "meaning": "Người đi bộ",
+    "example": "Several pedestrians are crossing the street at the crosswalk."
+  },
+  {
+    "id": "w2",
+    "word": "Merchandise",
+    "pos": "(n)",
+    "phonetic": "/ˈmɜːr.tʃən.daɪs/",
+    "meaning": "Hàng hóa",
+    "example": "Merchandise is neatly displayed on the store shelves."
+  },
+  {
+    "id": "w3",
+    "word": "Pavement",
+    "pos": "(n)",
+    "phonetic": "/ˈpeɪv.mənt/",
+    "meaning": "Vỉa hè, mặt đường lát đá",
+    "example": "Workers are repairing a section of the pavement."
+  },
+  {
+    "id": "w4",
+    "word": "Stack",
+    "pos": "(v)",
+    "phonetic": "/stæk/",
+    "meaning": "Xếp chồng lên nhau",
+    "example": "Boxes have been stacked against the warehouse wall."
+  },
+  {
+    "id": "w5",
+    "word": "Overlook",
+    "pos": "(v)",
+    "phonetic": "/ˌoʊ.vɚˈlʊk/",
+    "meaning": "Nhìn ra, hướng ra (cảnh quan)",
+    "example": "The outdoor patio overlooks a scenic harbor."
+  },
+  {
+    "id": "w6",
+    "word": "Awning",
+    "pos": "(n)",
+    "phonetic": "/ˈɑː.nɪŋ/",
+    "meaning": "Mái hiên (bằng vải bạt)",
+    "example": "Customers are seated underneath a striped awning."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "w7",
+    "word": "Postpone",
+    "pos": "(v)",
+    "phonetic": "/poʊstˈpoʊn/",
+    "meaning": "Trì hoãn, dời lại",
+    "example": "The budget meeting was postponed until Friday afternoon."
+  },
+  {
+    "id": "w8",
+    "word": "Reimburse",
+    "pos": "(v)",
+    "phonetic": "/ˌriː.ɪmˈbɜːrs/",
+    "meaning": "Hoàn trả, bồi hoàn chi phí",
+    "example": "Accounting will reimburse your approved travel expenses."
+  },
+  {
+    "id": "w9",
+    "word": "Itinerary",
+    "pos": "(n)",
+    "phonetic": "/aɪˈtɪn.ə.rer.i/",
+    "meaning": "Lịch trình chuyến đi",
+    "example": "Has Ms. Tanaka finalized her flight itinerary yet?"
+  },
+  {
+    "id": "w10",
+    "word": "Extension",
+    "pos": "(n)",
+    "phonetic": "/ɪkˈsten.ʃən/",
+    "meaning": "Số máy lẻ / sự gia hạn",
+    "example": "You can reach the IT help desk at extension 402."
+  }
+]

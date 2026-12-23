@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "w26-t10-p5-1",
+    "word": "Minute",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Biên bản (cuộc họp)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-2",
+    "word": "Board meeting",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Cuộc họp hội đồng quản trị",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-3",
+    "word": "Error",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Lỗi, sai sót",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-4",
+    "word": "Junior",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Cấp dưới, ít tuổi hơn, bậc thấp hơn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-5",
+    "word": "Minor",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Nhỏ, không nghiêm trọng, thứ yếu",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-6",
+    "word": "Soft",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Mềm, nhẹ nhàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-7",
+    "word": "Light",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Nhẹ (về trọng lượng, ánh sáng)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-8",
+    "word": "Commend = praise",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Khen ngợi, ca ngợi",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-9",
+    "word": "Account",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tài khoản, khách hàng lớn, đối tác",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-10",
+    "word": "Complete",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Hoàn thành, điền vào (bảng câu hỏi, biểu mẫu)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-11",
+    "word": "Questionnaire",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bảng câu hỏi",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-12",
+    "word": "Interested in",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Quan tâm đến, hứng thú với",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-13",
+    "word": "Better",
+    "pos": "(adv/adj)",
+    "phonetic": "",
+    "meaning": "Tốt hơn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-14",
+    "word": "More",
+    "pos": "(adv/adj)",
+    "phonetic": "",
+    "meaning": "Nhiều hơn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-15",
+    "word": "Very",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Rất",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-16",
+    "word": "Surely",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Chắc chắn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-17",
+    "word": "Patron",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Khách hàng quen, khách hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-18",
+    "word": "Be asked to do something",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Được yêu cầu làm gì",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-19",
+    "word": "Silence",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Làm cho im lặng, tắt tiếng (thiết bị)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-20",
+    "word": "Majority",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Phần lớn, đa số",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-21",
+    "word": "Company",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Công ty",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-22",
+    "word": "Employee",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nhân viên, người lao động",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-23",
+    "word": "Commute",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đi lại (hàng ngày đi làm/đi học)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-24",
+    "word": "Work",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Công việc, đi làm",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-25",
+    "word": "From",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Từ",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-26",
+    "word": "Oldest",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Lâu đời nhất, cũ nhất",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-27",
+    "word": "Operate",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Hoạt động, vận hành",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-28",
+    "word": "Bus line",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tuyến xe buýt",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-29",
+    "word": "History",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Lịch sử",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-30",
+    "word": "Continue",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Tiếp tục",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-31",
+    "word": "Continuous",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Liên tục",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-32",
+    "word": "Continuously",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Một cách liên tục",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-33",
+    "word": "Message",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tin nhắn, thông báo",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-34",
+    "word": "Pick up",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Lấy, nhận (bưu kiện, hàng hóa)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-35",
+    "word": "Package",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bưu kiện, gói hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-36",
+    "word": "Local",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Địa phương",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-37",
+    "word": "Post office",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bưu điện",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-38",
+    "word": "As soon as possible",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Càng sớm càng tốt",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-39",
+    "word": "Promotion",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Khuyến mãi, sự quảng bá",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-40",
+    "word": "Reminder",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Lời nhắc, thông báo nhắc nhở",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-41",
+    "word": "Process",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Quy trình / xử lý",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-42",
+    "word": "Report",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Báo cáo",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-43",
+    "word": "Customer",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Khách hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-44",
+    "word": "Want",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Muốn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-45",
+    "word": "Receipt",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Biên lai, hóa đơn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-46",
+    "word": "Deliver",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Giao, phát (hàng, thư, biên lai...)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-47",
+    "word": "E-mail",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thư điện tử",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-48",
+    "word": "Opt for",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Lựa chọn, chọn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-49",
+    "word": "Whose",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Của ai (đại từ quan hệ chỉ sở hữu)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-50",
+    "word": "Who",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Người mà (đại từ quan hệ chỉ người)",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-51",
+    "word": "Those",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Những người đó, những cái đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-52",
+    "word": "Whoever",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Bất cứ ai",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-53",
+    "word": "Entry-level",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Mới vào nghề, cấp độ nhập môn, sơ cấp",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-54",
+    "word": "Hesitate",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Ngần ngại, do dự",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-55",
+    "word": "Take initiative",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Chủ động",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-56",
+    "word": "But",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Nhưng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-57",
+    "word": "Or",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Hoặc",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-58",
+    "word": "Equally",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Ngang nhau, tương đương",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-59",
+    "word": "Accordingly",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Do đó, theo đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-60",
+    "word": "Unique",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Độc đáo, duy nhất",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-61",
+    "word": "Decor",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Đồ trang trí, sự trang trí",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-62",
+    "word": "Expert",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Chuyên gia",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-63",
+    "word": "Interior",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nội thất",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-64",
+    "word": "Bring a look",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Mang lại diện mạo/vẻ ngoài",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-65",
+    "word": "Brief",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Ngắn gọn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-66",
+    "word": "Dependent",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Phụ thuộc",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-67",
+    "word": "Motivational",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Tạo động lực",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-68",
+    "word": "Fashionable",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Hợp thời trang, sành điệu",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-69",
+    "word": "Efficient",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Hiệu quả",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-70",
+    "word": "Project management",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Quản lý dự án",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-71",
+    "word": "Release",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Phát hành, ra mắt",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-72",
+    "word": "On time",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Đúng giờ, đúng hạn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-73",
+    "word": "Along with",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Cùng với",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-74",
+    "word": "Regarding",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Về việc, liên quan đến",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-75",
+    "word": "Subsequent",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Tiếp theo, sau đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-76",
+    "word": "Become",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Trở thành",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-77",
+    "word": "Diplomat",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nhà ngoại giao",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-78",
+    "word": "International relations",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Quan hệ quốc tế",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-79",
+    "word": "University",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Trường đại học",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-80",
+    "word": "So",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Vì vậy, cho nên",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-81",
+    "word": "Once",
+    "pos": "(conj/adv)",
+    "phonetic": "",
+    "meaning": "Một khi, khi mà",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-82",
+    "word": "Overall",
+    "pos": "(adj/adv)",
+    "phonetic": "",
+    "meaning": "Nhìn chung, tổng thể",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-83",
+    "word": "Whereas",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Trong khi, nhưng ngược lại",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-84",
+    "word": "Owing to",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Do, bởi vì",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-85",
+    "word": "Weather",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thời tiết",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-86",
+    "word": "Need to",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Cần phải làm gì",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-87",
+    "word": "Appointment",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Cuộc hẹn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-88",
+    "word": "Tree removal service",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Dịch vụ chặt cây, dịch vụ dọn dẹp cây cối",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-89",
+    "word": "Reschedule",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Dời lịch, đổi lịch hẹn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-90",
+    "word": "Borrow",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Mượn",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-91",
+    "word": "Contain",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Chứa đựng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-92",
+    "word": "Reconstruct",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Tái xây dựng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-93",
+    "word": "Require",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đòi hỏi, yêu cầu",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-94",
+    "word": "Railway line",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tuyến đường sắt",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-95",
+    "word": "Coordinate",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Phối hợp",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-96",
+    "word": "Coordinated",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Được phối hợp",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-97",
+    "word": "Coordination",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự phối hợp",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-98",
+    "word": "Ticket",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Vé",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-99",
+    "word": "Football game",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Trận đấu bóng đá",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-100",
+    "word": "Sell out",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Bán hết sạch",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-101",
+    "word": "Organizer",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Ban tổ chức, người tổ chức",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-102",
+    "word": "Anticipate, predict",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Dự đoán, lường trước",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-103",
+    "word": "Sound",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Vững chắc, tốt, đáng tin cậy",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-104",
+    "word": "Reputation",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Danh tiếng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-105",
+    "word": "Aspiring",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Đầy tham vọng, có khát vọng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-106",
+    "word": "Model",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Người mẫu",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-107",
+    "word": "Expect",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Mong đợi, kỳ vọng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-108",
+    "word": "Flourishing",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Phát triển thịnh vượng, thành công",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-109",
+    "word": "Career",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự nghiệp",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-110",
+    "word": "Given",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Xét theo, dựa trên",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-111",
+    "word": "Ahead of",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Trước",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-112",
+    "word": "Preferably",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Tốt nhất là, ưu tiên là",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-113",
+    "word": "Provided that",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Miễn là, với điều kiện là",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-114",
+    "word": "Contact information",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thông tin liên hệ",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-115",
+    "word": "Staff directory",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Danh bạ nhân sự",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-116",
+    "word": "Finalize",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Hoàn thiện, hoàn tất",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-117",
+    "word": "So that",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Để mà",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-118",
+    "word": "As though",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Như thể",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-119",
+    "word": "Namely",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Cụ thể là, đó là",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-120",
+    "word": "Likewise",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Tương tự như vậy",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-121",
+    "word": "Caution",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Cảnh báo",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-122",
+    "word": "Consumer",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Người tiêu dùng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-123",
+    "word": "Inferior",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Kém chất lượng, thấp kém",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-124",
+    "word": "Adjustable",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Có thể điều chỉnh được",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-125",
+    "word": "Desk",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bàn làm việc",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-126",
+    "word": "Imitate",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Bắt chước",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-127",
+    "word": "Imitative",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Mang tính bắt chước, hàng nhái",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-128",
+    "word": "Imitation",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Hàng giả, hàng bắt chước",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-129",
+    "word": "Social media",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Mạng xã hội",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-130",
+    "word": "Widespread",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Phổ biến, lan rộng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-131",
+    "word": "Rely on",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Dựa vào, tin cậy vào",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-132",
+    "word": "Newspaper",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Báo giấy",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-133",
+    "word": "Fact-checked",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Đã được kiểm chứng thực tế",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-134",
+    "word": "Information",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thông tin",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-135",
+    "word": "Opposite",
+    "pos": "(prep/adj)",
+    "phonetic": "",
+    "meaning": "Đối diện, trái ngược",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-136",
+    "word": "Cite",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Dẫn chứng, nêu ra",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-137",
+    "word": "Energy efficiency",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Hiệu quả năng lượng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-138",
+    "word": "Cost reduction",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự giảm chi phí",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-139",
+    "word": "Presenter",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Người thuyết trình",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-140",
+    "word": "Argument",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Lập luận, luận điểm",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-141",
+    "word": "Solar panel",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Pin mặt trời",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-142",
+    "word": "Affordable",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Có thể chi trả được, giá cả phải chăng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-143",
+    "word": "Convincing",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Thuyết phục",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-144",
+    "word": "Intrigued",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Bị thu hút, tò mò",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-145",
+    "word": "Leave",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Rời khỏi",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-146",
+    "word": "Official",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Chính thức",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-147",
+    "word": "Government role",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Vị trí trong chính phủ",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-148",
+    "word": "Director",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Giám đốc",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-149",
+    "word": "Youth",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thanh niên",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-150",
+    "word": "Farming program",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Chương trình nông nghiệp",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-151",
+    "word": "Hire",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Thuê, tuyển dụng",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-152",
+    "word": "Name to",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Bổ nhiệm, chỉ định, đặt tên",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-153",
+    "word": "Admit",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Thừa nhận, nhận vào",
+    "example": ""
+  },
+  {
+    "id": "w26-t10-p5-154",
+    "word": "Named + position",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Được bổ nhiệm vào vị trí",
+    "example": ""
+  }
+]

@@ -1,0 +1,610 @@
+[
+  {
+    "id": "w26-t9-p5-1",
+    "word": "approval",
+    "pos": "(N)",
+    "phonetic": "/əˈpruːvl/",
+    "meaning": "Sự chấp thuận, sự tán thành",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-2",
+    "word": "attention",
+    "pos": "(N)",
+    "phonetic": "/əˈtenʃn/",
+    "meaning": "Sự chú ý",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-3",
+    "word": "choreography",
+    "pos": "(N)",
+    "phonetic": "/ˌkɔːriˈɑːɡrəfi/",
+    "meaning": "Nghệ thuật biên đạo múa",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-4",
+    "word": "consideration",
+    "pos": "(N)",
+    "phonetic": "/kənˌsɪdəˈreɪʃn/",
+    "meaning": "Sự cân nhắc, xem xét",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-5",
+    "word": "consumption",
+    "pos": "(N)",
+    "phonetic": "/kənˈsʌmpʃn/",
+    "meaning": "Sự tiêu thụ, lượng tiêu dùng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-6",
+    "word": "corporation",
+    "pos": "(N)",
+    "phonetic": "/ˌkɔːrpəˈreɪʃn/",
+    "meaning": "Tập đoàn, công ty lớn",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-7",
+    "word": "critic",
+    "pos": "(N)",
+    "phonetic": "/ˈkrɪtɪk/",
+    "meaning": "Nhà phê bình",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-8",
+    "word": "defect",
+    "pos": "(N)",
+    "phonetic": "/ˈdiːfekt/",
+    "meaning": "Lỗi, khuyết điểm (sản phẩm)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-9",
+    "word": "dishwasher",
+    "pos": "(N)",
+    "phonetic": "/ˈdɪʃwɑːʃər/",
+    "meaning": "Máy rửa chén",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-10",
+    "word": "hardwood",
+    "pos": "(N)",
+    "phonetic": "/ˈhɑːrdwʊd/",
+    "meaning": "Gỗ cứng (dùng làm đồ nội thất)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-11",
+    "word": "knowledge",
+    "pos": "(N)",
+    "phonetic": "/ˈnɑːlɪdʒ/",
+    "meaning": "Kiến thức, sự hiểu biết",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-12",
+    "word": "meaning",
+    "pos": "(N)",
+    "phonetic": "/ˈmiːnɪŋ/",
+    "meaning": "Ý nghĩa",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-13",
+    "word": "musical",
+    "pos": "(N)",
+    "phonetic": "/ˈmjuːzɪkl/",
+    "meaning": "Vở nhạc kịch",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-14",
+    "word": "partner",
+    "pos": "(N)",
+    "phonetic": "/ˈpɑːrtnər/",
+    "meaning": "Đối tác (danh từ đếm được)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-15",
+    "word": "partnership",
+    "pos": "(N)",
+    "phonetic": "/ˈpɑːrtnərʃɪp/",
+    "meaning": "Mối quan hệ hợp tác (danh từ đếm được)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-16",
+    "word": "perception",
+    "pos": "(N)",
+    "phonetic": "/pərˈsepʃn/",
+    "meaning": "Nhận thức, sự cảm nhận",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-17",
+    "word": "praise",
+    "pos": "(N / V)",
+    "phonetic": "/preɪz/",
+    "meaning": "Sự ca ngợi / ca ngợi, khen ngợi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-18",
+    "word": "proposal",
+    "pos": "(N)",
+    "phonetic": "/prəˈpoʊzl/",
+    "meaning": "Bản đề xuất",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-19",
+    "word": "revision",
+    "pos": "(N)",
+    "phonetic": "/rɪˈvɪʒn/",
+    "meaning": "Bản chỉnh sửa, sự sửa đổi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-20",
+    "word": "shortage",
+    "pos": "(N)",
+    "phonetic": "/ˈʃɔːrtɪdʒ/",
+    "meaning": "Sự thiếu hụt, tình trạng khan hiếm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-21",
+    "word": "superintendent",
+    "pos": "(N)",
+    "phonetic": "/ˌsuːpərɪnˈtendənt/",
+    "meaning": "Giám đốc trường học / người giám sát",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-22",
+    "word": "vendor",
+    "pos": "(N)",
+    "phonetic": "/ˈvendər/",
+    "meaning": "Nhà cung cấp, tiểu thương, người bán hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-23",
+    "word": "allow",
+    "pos": "(V)",
+    "phonetic": "/əˈlaʊ/",
+    "meaning": "Cho phép",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-24",
+    "word": "conduct",
+    "pos": "(V)",
+    "phonetic": "/kənˈdʌkt/",
+    "meaning": "Tiến hành, thực hiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-25",
+    "word": "dismiss",
+    "pos": "(V - dismissed)",
+    "phonetic": "/dɪsˈmɪs/",
+    "meaning": "Bác bỏ, gạt bỏ; sa thải (+ N)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-26",
+    "word": "drain",
+    "pos": "(V / N)",
+    "phonetic": "/dreɪn/",
+    "meaning": "Rút cạn, làm tiêu hao (tài nguyên, ngân sách)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-27",
+    "word": "face",
+    "pos": "(V - facing)",
+    "phonetic": "/feɪs/",
+    "meaning": "Đối mặt với",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-28",
+    "word": "fling",
+    "pos": "(V)",
+    "phonetic": "/flɪŋ/",
+    "meaning": "Ném mạnh, quăng đi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-29",
+    "word": "form",
+    "pos": "(V)",
+    "phonetic": "/fɔːrm/",
+    "meaning": "Hình thành, thiết lập",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-30",
+    "word": "grow",
+    "pos": "(V - growing)",
+    "phonetic": "/ɡroʊ/",
+    "meaning": "Phát triển, tăng trưởng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-31",
+    "word": "loop",
+    "pos": "(V)",
+    "phonetic": "/luːp/",
+    "meaning": "Lặp lại, chạy vòng vòng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-32",
+    "word": "neglect",
+    "pos": "(V - neglected)",
+    "phonetic": "/nɪˈɡlekt/",
+    "meaning": "Sao nhãng, lơ là, bỏ qua việc cần làm (+ to V)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-33",
+    "word": "omit",
+    "pos": "(V - omitted)",
+    "phonetic": "/əˈmɪt/",
+    "meaning": "Bỏ sót (khi viết hoặc liệt kê)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-34",
+    "word": "reject",
+    "pos": "(V - rejected)",
+    "phonetic": "/rɪˈdʒekt/",
+    "meaning": "Từ chối, bác bỏ (+ N)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-35",
+    "word": "relate",
+    "pos": "(V - relating)",
+    "phonetic": "/rɪˈleɪt/",
+    "meaning": "Liên quan đến",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-36",
+    "word": "ride",
+    "pos": "(V)",
+    "phonetic": "/raɪd/",
+    "meaning": "Lái, đi (xe đạp, xe máy, ngựa...)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-37",
+    "word": "seek",
+    "pos": "(V - seeking)",
+    "phonetic": "/siːk/",
+    "meaning": "Tìm kiếm (+ O)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-38",
+    "word": "soar",
+    "pos": "(V)",
+    "phonetic": "/sɔːr/",
+    "meaning": "Tăng vọt, tăng mạnh rất nhanh (giá cả, chi phí)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-39",
+    "word": "eligible",
+    "pos": "(Adj)",
+    "phonetic": "/ˈelɪdʒəbl/",
+    "meaning": "Đủ điều kiện, thích hợp (đi với giới từ for)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-40",
+    "word": "enthusiastic",
+    "pos": "(Adj)",
+    "phonetic": "/ɪnˌθuːziˈæstɪk/",
+    "meaning": "Nhiệt tình, hào hứng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-41",
+    "word": "impressive",
+    "pos": "(Adj)",
+    "phonetic": "/ɪmˈpresɪv/",
+    "meaning": "Ấn tượng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-42",
+    "word": "negotiated",
+    "pos": "(Adj / PII)",
+    "phonetic": "/nɪˈɡoʊʃieɪtɪd/",
+    "meaning": "Đã được thương lượng, đàm phán",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-43",
+    "word": "ongoing",
+    "pos": "(Adj)",
+    "phonetic": "/ˈɑːnɡoʊɪŋ/",
+    "meaning": "Đang diễn ra, liên tục",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-44",
+    "word": "portable",
+    "pos": "(Adj)",
+    "phonetic": "/ˈpɔːrtəbl/",
+    "meaning": "Có thể mang theo, xách tay",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-45",
+    "word": "returnable",
+    "pos": "(Adj)",
+    "phonetic": "/rɪˈtɜːrnəbl/",
+    "meaning": "Có thể hoàn trả lại",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-46",
+    "word": "rigorous",
+    "pos": "(Adj)",
+    "phonetic": "/ˈrɪɡərəs/",
+    "meaning": "Nghiêm ngặt, kỹ lưỡng, khắt khe",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-47",
+    "word": "continuously",
+    "pos": "(Adv)",
+    "phonetic": "/kənˈtɪnjuəsli/",
+    "meaning": "Một cách liên tục",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-48",
+    "word": "favorably",
+    "pos": "(Adv)",
+    "phonetic": "/ˈfeɪvərəbli/",
+    "meaning": "Thuận lợi, tích cực, tán thành",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-49",
+    "word": "intentionally",
+    "pos": "(Adv)",
+    "phonetic": "/ɪnˈtenʃənəli/",
+    "meaning": "Có chủ ý, cố tình",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-50",
+    "word": "uncertainly",
+    "pos": "(Adv)",
+    "phonetic": "/ʌnˈsɜːrtnli/",
+    "meaning": "Một cách không chắc chắn, do dự",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-51",
+    "word": "across",
+    "pos": "(Prep)",
+    "phonetic": "/əˈkrɔːs/",
+    "meaning": "Ngang qua, khắp",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-52",
+    "word": "around",
+    "pos": "(Prep / Adv)",
+    "phonetic": "/əˈraʊnd/",
+    "meaning": "Khoảng (thời gian/số lượng), xung quanh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-53",
+    "word": "onto",
+    "pos": "(Prep)",
+    "phonetic": "/ˈɑːntu/",
+    "meaning": "Lên trên",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-54",
+    "word": "outside",
+    "pos": "(Prep / Adv)",
+    "phonetic": "/ˌaʊtˈsaɪd/",
+    "meaning": "Bên ngoài",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-55",
+    "word": "plus",
+    "pos": "(Prep)",
+    "phonetic": "/plʌs/",
+    "meaning": "Cộng thêm, cùng với",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-56",
+    "word": "until",
+    "pos": "(Prep / Conj)",
+    "phonetic": "/ənˈtɪl/",
+    "meaning": "Cho đến khi (+ mốc thời gian)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-57",
+    "word": "within",
+    "pos": "(Prep)",
+    "phonetic": "/wɪˈðɪn/",
+    "meaning": "Trong vòng (+ khoảng thời gian)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-58",
+    "word": "due for + N",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Đến hạn cho việc gì (thanh toán, kiểm tra, bảo trì...)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-59",
+    "word": "be worth + V-ing",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Đáng để làm gì (Ví dụ: worth considering - đáng để cân nhắc)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-60",
+    "word": "widely available",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Có sẵn rộng rãi, phổ biến khắp nơi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-61",
+    "word": "form a partnership with",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Thiết lập quan hệ hợp tác với ai/tổ chức nào",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-62",
+    "word": "internship opportunity",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Cơ hội thực tập",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-63",
+    "word": "local business",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Doanh nghiệp địa phương",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-64",
+    "word": "react favorably to + N",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Phản ứng tích cực / ủng hộ đối với điều gì",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-65",
+    "word": "extended warranty",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Gói bảo hành mở rộng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-66",
+    "word": "eligible for + N",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Đủ điều kiện để nhận/tham gia cái gì",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-67",
+    "word": "seek + O",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Tìm kiếm cái gì (ngoại động từ, cần tân ngữ trực tiếp)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-68",
+    "word": "cause + O + to V",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Gây ra, khiến cho ai/cái gì làm gì (VD: cause prices to soar)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-69",
+    "word": "neglect + to V",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Bỏ qua, sao nhãng, quên làm việc gì cần thiết",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-70",
+    "word": "remain + Adj",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Duy trì ở trạng thái như thế nào (linking verb)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-71",
+    "word": "until + mốc thời gian",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Cho đến khi (Ví dụ: until 5:00 P.M.)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-72",
+    "word": "within + khoảng thời gian",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Trong vòng bao lâu (Ví dụ: within 3 days)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-73",
+    "word": "In addition to + N / V-ing",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Ngoài ra, bên cạnh đó (cụm giới từ)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-74",
+    "word": "Đại từ bất định + V (số ít)",
+    "pos": "(grammar)",
+    "phonetic": "",
+    "meaning": "everyone, someone, anyone, no one, everything... chia động từ số ít",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-75",
+    "word": "partner vs. partnership",
+    "pos": "(grammar)",
+    "phonetic": "",
+    "meaning": "Đều là danh từ đếm được. Trước chỗ trống không có mạo từ (a/an/the) hoặc tính từ sở hữu (has formed ______) thì không điền danh từ đếm được số ít (partner)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p5-76",
+    "word": "reject / dismiss / neglect / omit",
+    "pos": "(grammar)",
+    "phonetic": "",
+    "meaning": "reject (+ N): từ chối, bác bỏ; dismiss (+ N): gạt bỏ ý kiến, sa thải; neglect (+ to V): sao nhãng việc cần làm; omit (+ N): bỏ sót chi tiết",
+    "example": ""
+  }
+]

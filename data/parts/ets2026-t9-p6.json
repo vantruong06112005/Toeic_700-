@@ -1,0 +1,1434 @@
+[
+  {
+    "id": "w26-t9-p6-1",
+    "word": "focus on",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Tập trung vào",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-2",
+    "word": "furniture",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Đồ nội thất, đồ gỗ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-3",
+    "word": "design",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Thiết kế",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-4",
+    "word": "through",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Xuyên suốt, đến hết (một khoảng thời gian)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-5",
+    "word": "product",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sản phẩm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-6",
+    "word": "craft",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Chế tác, làm thủ công",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-7",
+    "word": "highlight",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Làm nổi bật, nhấn mạnh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-8",
+    "word": "beauty",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Vẻ đẹp",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-9",
+    "word": "natural",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Tự nhiên",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-10",
+    "word": "textile",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Hàng dệt may, vải vóc",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-11",
+    "word": "wood",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Gỗ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-12",
+    "word": "environment",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Môi trường",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-13",
+    "word": "light",
+    "pos": "(n/adj)",
+    "phonetic": "",
+    "meaning": "Ánh sáng / nhẹ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-14",
+    "word": "small knot",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Mắt gỗ nhỏ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-15",
+    "word": "tiny",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Nhỏ xíu, tí hon",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-16",
+    "word": "nick",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Vết sứt nhỏ, vết khía nhẹ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-17",
+    "word": "color variation",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự biến thiên màu sắc, sự khác biệt về màu",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-18",
+    "word": "imperfection",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Điểm không hoàn hảo, khuyết điểm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-19",
+    "word": "maintain",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Duy trì",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-20",
+    "word": "maintenance",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự bảo trì, bảo dưỡng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-21",
+    "word": "value",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Giá trị",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-22",
+    "word": "item",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Món đồ, mặt hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-23",
+    "word": "unique",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Độc đáo, duy nhất",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-24",
+    "word": "latest",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Mới nhất",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-25",
+    "word": "collection",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bộ sưu tập",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-26",
+    "word": "feature",
+    "pos": "(v/n)",
+    "phonetic": "",
+    "meaning": "Có đặc điểm là, giới thiệu / đặc điểm, tính năng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-27",
+    "word": "wall-mounted",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Gắn tường, treo tường",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-28",
+    "word": "oak",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Gỗ sồi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-29",
+    "word": "shelving system",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Hệ thống kệ/giá đỡ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-30",
+    "word": "narrow",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Hẹp",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-31",
+    "word": "rail",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thanh ray, thanh ngang",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-32",
+    "word": "support",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đỡ, nâng đỡ, hỗ trợ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-33",
+    "word": "shelf",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Kệ, giá",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-34",
+    "word": "cabinet",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tủ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-35",
+    "word": "drawer",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Ngăn kéo",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-36",
+    "word": "even",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Thậm chí",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-37",
+    "word": "desktop",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Mặt bàn",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-38",
+    "word": "create",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Tạo ra",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-39",
+    "word": "customizable",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Có thể tùy chỉnh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-40",
+    "word": "free up",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Giải phóng (không gian, thời gian)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-41",
+    "word": "floor space",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Diện tích sàn, không gian sàn",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-42",
+    "word": "moreover",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Hơn nữa, ngoài ra",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-43",
+    "word": "nevertheless",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Tuy nhiên, dù vậy",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-44",
+    "word": "on the contrary",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Trái lại, ngược lại",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-45",
+    "word": "regardless",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Bất kể, không quan tâm đến",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-46",
+    "word": "carry",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Có bán, bày bán (mặt hàng tại cửa hàng)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-47",
+    "word": "urban center",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Trung tâm đô thị, thành thị",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-48",
+    "word": "country",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Quốc gia, đất nước",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-49",
+    "word": "retail",
+    "pos": "(n/v/adj)",
+    "phonetic": "",
+    "meaning": "Bán lẻ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-50",
+    "word": "retailing",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Ngành bán lẻ, hoạt động bán lẻ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-51",
+    "word": "retailer",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nhà bán lẻ, cửa hàng bán lẻ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-52",
+    "word": "be interested in",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Quan tâm đến, hứng thú với",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-53",
+    "word": "offer",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Cung cấp, bày bán",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-54",
+    "word": "contact",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Liên hệ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-55",
+    "word": "sales director",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Giám đốc kinh doanh / giám đốc bán hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-56",
+    "word": "care for",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Chăm sóc, bảo quản",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-57",
+    "word": "rice cooker",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nồi cơm điện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-58",
+    "word": "clean",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Làm sạch, vệ sinh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-59",
+    "word": "detach",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Tháo rời, rút ra",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-60",
+    "word": "power cord",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Dây nguồn, dây điện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-61",
+    "word": "electrical outlet",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Ổ cắm điện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-62",
+    "word": "make sure",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Đảm bảo, chắc chắn rằng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-63",
+    "word": "completely",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Hoàn toàn",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-64",
+    "word": "cool down",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Nguội đi, hạ nhiệt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-65",
+    "word": "component",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bộ phận, thành phần, linh kiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-66",
+    "word": "vehicle",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Phương tiện giao thông, xe cộ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-67",
+    "word": "appliance",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thiết bị gia dụng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-68",
+    "word": "ingredient",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nguyên liệu, thành phần",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-69",
+    "word": "remove",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Tháo ra, lấy ra",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-70",
+    "word": "detachable",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Có thể tháo rời",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-71",
+    "word": "pot",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nồi, lòng nồi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-72",
+    "word": "hand-wash",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Rửa bằng tay",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-73",
+    "word": "soapy water",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nước xà phòng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-74",
+    "word": "along with",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Cùng với",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-75",
+    "word": "lid",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nắp, vung nồi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-76",
+    "word": "rice paddle",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Muôi xới cơm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-77",
+    "word": "note",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Lưu ý, chú ý",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-78",
+    "word": "dishwasher safe",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "An toàn khi rửa bằng máy rửa bát",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-79",
+    "word": "nonstick",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Chống dính",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-80",
+    "word": "surface",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bề mặt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-81",
+    "word": "damage",
+    "pos": "(v/n)",
+    "phonetic": "",
+    "meaning": "Làm hư hại, làm hỏng / thiệt hại",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-82",
+    "word": "abrasive",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Có tính mài mòn, thô ráp",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-83",
+    "word": "cleaner",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Chất tẩy rửa, dụng cụ vệ sinh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-84",
+    "word": "rather than",
+    "pos": "(conj/prep)",
+    "phonetic": "",
+    "meaning": "Thay vì",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-85",
+    "word": "scrape off",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Cạo sạch, cạo bỏ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-86",
+    "word": "tough",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Cứng đầu, khó làm sạch, dai",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-87",
+    "word": "residue",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Cặn bẩn, vết bám còn sót lại",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-88",
+    "word": "soak",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Ngâm (trong nước)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-89",
+    "word": "soft brush",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Bàn chải mềm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-90",
+    "word": "sponge",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Miếng bọt biển",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-91",
+    "word": "utensil",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Dụng cụ (nhà bếp, vệ sinh)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-92",
+    "word": "purchase",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Việc mua hàng / mua",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-93",
+    "word": "separately",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Riêng biệt, riêng lẻ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-94",
+    "word": "exterior",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Phần bên ngoài, vỏ ngoài",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-95",
+    "word": "submerge",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Nhúng chìm, ngâm ngập (trong nước)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-96",
+    "word": "gently",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Nhẹ nhàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-97",
+    "word": "wipe down",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Lau sạch, lau chùi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-98",
+    "word": "damp",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Ẩm, hơi ướt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-99",
+    "word": "cloth",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Khăn lau, miếng vải",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-100",
+    "word": "instead",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Thay vào đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-101",
+    "word": "meanwhile",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Trong khi đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-102",
+    "word": "in that case",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Trong trường hợp đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-103",
+    "word": "sketch",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Bản phác thảo / phác thảo",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-104",
+    "word": "attachment",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tệp đính kèm, tài liệu đính kèm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-105",
+    "word": "attach",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đính kèm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-106",
+    "word": "dear",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Kính gửi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-107",
+    "word": "entrust",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Giao phó, tin tưởng giao cho",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-108",
+    "word": "business",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Doanh nghiệp, công việc kinh doanh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-109",
+    "word": "take notes",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Ghi chép, ghi chú",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-110",
+    "word": "during",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Trong suốt (khoảng thời gian)",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-111",
+    "word": "business value",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Giá trị cốt lõi / giá trị kinh doanh",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-112",
+    "word": "convey",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Truyền tải, thể hiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-113",
+    "word": "extent",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Mức độ, phạm vi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-114",
+    "word": "extend",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Mở rộng, kéo dài",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-115",
+    "word": "extensive",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Rộng rãi, toàn diện, chi tiết",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-116",
+    "word": "extensively",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Một cách rộng rãi, sâu rộng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-117",
+    "word": "represent",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đại diện cho, thể hiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-118",
+    "word": "slightly",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Hơi, một chút",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-119",
+    "word": "different",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Khác biệt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-120",
+    "word": "someone",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Ai đó, một người nào đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-121",
+    "word": "mine",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Của tôi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-122",
+    "word": "theirs",
+    "pos": "(pronoun)",
+    "phonetic": "",
+    "meaning": "Của họ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-123",
+    "word": "each",
+    "pos": "(pronoun/det)",
+    "phonetic": "",
+    "meaning": "Mỗi cái, từng cái",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-124",
+    "word": "classic",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Cổ điển, kinh điển",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-125",
+    "word": "timeless",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Vượt thời gian, không bao giờ lỗi mốt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-126",
+    "word": "look",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Vẻ ngoài, phong cách, diện mạo",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-127",
+    "word": "while",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Trong khi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-128",
+    "word": "minimalist",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Tối giản",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-129",
+    "word": "modern",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Hiện đại",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-130",
+    "word": "impression",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Ấn tượng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-131",
+    "word": "trustworthiness",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự đáng tin cậy",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-132",
+    "word": "precision",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự chính xác, độ chuẩn xác",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-133",
+    "word": "memorable",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Đáng nhớ, khó quên",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-134",
+    "word": "costly",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Tốn kém, đắt đỏ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-135",
+    "word": "recommend",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đề xuất, khuyên dùng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-136",
+    "word": "initially",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Ban đầu",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-137",
+    "word": "once",
+    "pos": "(conj)",
+    "phonetic": "",
+    "meaning": "Một khi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-138",
+    "word": "review",
+    "pos": "(v/n)",
+    "phonetic": "",
+    "meaning": "Xem lại, đánh giá / sự xem xét",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-139",
+    "word": "change",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Sự thay đổi / thay đổi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-140",
+    "word": "if any",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Nếu có",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-141",
+    "word": "look forward to",
+    "pos": "(phr.v)",
+    "phonetic": "",
+    "meaning": "Mong đợi, mong chờ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-142",
+    "word": "research",
+    "pos": "(v/n)",
+    "phonetic": "",
+    "meaning": "Nghiên cứu",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-143",
+    "word": "publicize",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Công bố, quảng bá rộng rãi",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-144",
+    "word": "demonstrate",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Chứng minh, minh họa, trình bày",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-145",
+    "word": "finalize",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Hoàn thiện, chốt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-146",
+    "word": "best regards",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Trân trọng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-147",
+    "word": "owner",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Chủ sở hữu",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-148",
+    "word": "athletic footwear",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Giày dép thể thao",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-149",
+    "word": "announce",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Công bố, thông báo",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-150",
+    "word": "acquisition",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự mua lại, sự sáp nhập",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-151",
+    "word": "amount",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Số tiền, khoản tiền",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-152",
+    "word": "external",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Bên ngoài",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-153",
+    "word": "arbitrary",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Tùy ý, võ đoán",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-154",
+    "word": "indivisible",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Không thể chia cắt",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-155",
+    "word": "undisclosed",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Không được tiết lộ, bí mật",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-156",
+    "word": "come as no surprise",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Không gây bất ngờ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-157",
+    "word": "shoe industry",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Ngành công nghiệp giày dép",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-158",
+    "word": "insider",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Người trong cuộc",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-159",
+    "word": "speculate",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Đoán già đoán non, suy đoán",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-160",
+    "word": "financial challenge",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thách thức tài chính, khó khăn tài chính",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-161",
+    "word": "trade",
+    "pos": "(n/v)",
+    "phonetic": "",
+    "meaning": "Thương mại, giao dịch / buôn bán",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-162",
+    "word": "closure",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự đóng cửa",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-163",
+    "word": "appointment",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Cuộc hẹn, sự bổ nhiệm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-164",
+    "word": "be part of",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Là một phần của",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-165",
+    "word": "deal",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Thỏa thuận, thương vụ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-166",
+    "word": "include",
+    "pos": "(prep/v)",
+    "phonetic": "",
+    "meaning": "Bao gồm",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-167",
+    "word": "flagship store",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Cửa hàng chủ lực, cửa hàng flagship",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-168",
+    "word": "fate",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Số phận, tương lai",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-169",
+    "word": "found",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Thành lập",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-170",
+    "word": "take advantage of",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Tận dụng, lợi dụng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-171",
+    "word": "location",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Địa điểm, cơ sở",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-172",
+    "word": "express",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Bày tỏ, thể hiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-173",
+    "word": "enthusiasm",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự nhiệt tình, niềm hào hứng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-174",
+    "word": "iconic",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Mang tính biểu tượng",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-175",
+    "word": "design house",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nhà thiết kế, hãng thiết kế",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-176",
+    "word": "portfolio",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Danh mục đầu tư, danh mục sản phẩm/dịch vụ",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-177",
+    "word": "reliably",
+    "pos": "(adv)",
+    "phonetic": "",
+    "meaning": "Một cách đáng tin cậy",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-178",
+    "word": "traditional",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Truyền thống",
+    "example": ""
+  },
+  {
+    "id": "w26-t9-p6-179",
+    "word": "add",
+    "pos": "(v)",
+    "phonetic": "",
+    "meaning": "Thêm vào, đóng góp thêm",
+    "example": ""
+  }
+]

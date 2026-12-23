@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "tests": [
+    {
+      "id": "ets-2026-t9",
+      "name": "ETS 2026 - Test 9",
+      "expanded": true,
+      "parts": [
+        {
+          "id": "ets2026-t9-p5",
+          "name": "Part 5: Incomplete Sentences",
+          "description": "Bộ 76 từ vựng, cụm từ & điểm ngữ pháp trọng tâm ETS 2026 Test 9 - Part 5 (kèm IPA).",
+          "wordCount": 76,
+          "dataPath": "data/parts/ets2026-t9-p5.json"
+        },
+        {
+          "id": "ets2026-t9-p6",
+          "name": "Part 6: Text Completion",
+          "description": "Bộ 179 từ vựng trọng tâm ETS 2026 Test 9 - Part 6 (đã nhúng sẵn, có Trắc nghiệm + Flashcard).",
+          "wordCount": 179,
+          "dataPath": "data/parts/ets2026-t9-p6.json"
+        }
+      ]
+    },
+    {
+      "id": "ets-2026-t10",
+      "name": "ETS 2026 - Test 10",
+      "expanded": true,
+      "parts": [
+        {
+          "id": "ets2026-t10-p5",
+          "name": "Part 5: Incomplete Sentences",
+          "description": "Bộ 143 từ vựng trọng tâm ETS 2026 Test 10 - Part 5 (đã import đầy đủ).",
+          "wordCount": 154,
+          "dataPath": "data/parts/ets2026-t10-p5.json"
+        },
+        {
+          "id": "ets2026-t10-p6",
+          "name": "Part 6: Text Completion",
+          "description": "Bộ 134 từ vựng trọng tâm ETS 2026 Test 10 - Part 6 (đã import đầy đủ).",
+          "wordCount": 134,
+          "dataPath": "data/parts/ets2026-t10-p6.json"
+        },
+        {
+          "id": "ets2026-t10-p7",
+          "name": "Part 7: Reading Comprehension",
+          "description": "Bộ từ vựng trọng tâm ETS 2026 Test 10 - Part 7 (đã nhúng sẵn, có Trắc nghiệm + Flashcard).",
+          "wordCount": 118,
+          "dataPath": "data/parts/ets2026-t10-p7.json"
+        }
+      ]
+    },
+    {
+      "id": "test-1",
+      "name": "ETS 2024 - Test 1",
+      "expanded": false,
+      "parts": [
+        {
+          "id": "t1-p1",
+          "name": "Part 1: Photographs",
+          "description": "Từ vựng mô tả tranh, tư thế, hành động và vị trí đồ vật.",
+          "wordCount": 6,
+          "dataPath": "data/parts/t1-p1.json"
+        },
+        {
+          "id": "t1-p2",
+          "name": "Part 2: Question - Response",
+          "description": "Từ vựng thường gặp trong hội thoại hỏi đáp công sở hàng ngày.",
+          "wordCount": 4,
+          "dataPath": "data/parts/t1-p2.json"
+        },
+        {
+          "id": "t1-p5",
+          "name": "Part 5: Incomplete Sentences",
+          "description": "Từ vựng trọng tâm về hợp đồng, nhân sự, tài chính và quản lý.",
+          "wordCount": 6,
+          "dataPath": "data/parts/t1-p5.json"
+        }
+      ]
+    }
+  ]
+}
