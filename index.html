@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC Vocab Master - Học Từ Vựng & Trắc Nghiệm Theo Test / Part</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hiệu ứng lật thẻ Flashcard 3D */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Mobile Sidebar Toggle -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700" title="Mở danh sách Test & Part">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">TOEIC Vocab Master</h1>
+          <p class="text-xs text-slate-500">Học từ vựng & Trắc nghiệm theo từng Test • Part (CRUD + Import)</p>
+        </div>
+      </div>
+
+      <!-- Global Data Actions (Import / Export Backup) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openBulkImportModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Import Từ Vựng</span>
+        </button>
+
+        <button onclick="exportAllJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors" title="Xuất toàn bộ dữ liệu Test & Part ra file JSON">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span class="hidden sm:inline">Export JSON</span>
+        </button>
+
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer" title="Khôi phục dữ liệu từ file JSON">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="hidden sm:inline">Mở JSON</span>
+          <input type="file" accept=".json" onchange="importAllJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR: Test & Part Tree (CRUD) -->
+    <aside id="leftSidebar" class="hidden lg:block fixed lg:static inset-y-0 left-0 z-40 w-80 lg:w-auto lg:col-span-4 xl:col-span-3 bg-white lg:rounded-2xl border-r lg:border border-slate-200 shadow-lg lg:shadow-sm p-4 overflow-y-auto max-h-screen lg:max-h-[calc(100vh-6rem)] lg:sticky lg:top-20">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Danh sách Test & Part</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5" id="sidebarSummary">0 Test • 0 từ vựng</p>
+        </div>
+        <button onclick="openTestModal('create')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors" title="Thêm bộ Test mới">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Thêm Test</span>
+        </button>
+      </div>
+
+      <!-- Search Filter in Sidebar -->
+      <div class="relative mb-3">
+        <input type="text" id="sidebarSearch" oninput="renderSidebar()" placeholder="Tìm Test hoặc Part..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:border-indigo-500 outline-none transition-all" />
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+      <!-- Tree Container -->
+      <div id="testTreeContainer" class="space-y-2.5">
+        <!-- Dynamically rendered -->
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: Active Part Learning & Vocabulary Management -->
+    <main class="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+
+      <!-- Active Part Banner & Mode Tabs -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-600 mb-1">
+              <span id="activeTestBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 border border-indigo-100">Test 1</span>
+              <span>›</span>
+              <span id="activePartCountBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">0 từ vựng</span>
+            </div>
+            <h2 id="activePartTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Part 1: Photographs</h2>
+            <p id="activePartDesc" class="text-xs sm:text-sm text-slate-500 mt-0.5">Từ vựng mô tả tranh, hành động và vị trí đồ vật.</p>
+          </div>
+
+          <!-- Mode Switcher Tabs -->
+          <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200 self-start md:self-center shrink-0">
+            <button onclick="switchViewMode('quiz')" id="tabQuiz" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-1.5">
+              <span>Trắc nghiệm</span>
+            </button>
+            <button onclick="switchViewMode('flashcard')" id="tabFlashcard" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+              <span>Flashcard</span>
+            </button>
+            <button onclick="switchViewMode('manage')" id="tabManage" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+              <span>Quản lý từ (CRUD)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Toolbar inside Active Part -->
+        <div class="pt-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openVocabModal('create')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Thêm từ mới</span>
+            </button>
+            <button onclick="openBulkImportModal(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Import nhanh vào Part này</span>
+            </button>
+          </div>
+
+          <!-- Quiz Direction Selector (Shown in Quiz Mode) -->
+          <div id="quizConfigBar" class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-500 font-medium">Chiều hỏi:</span>
+            <select id="quizDirectionSelect" onchange="restartPartQuiz()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-700 outline-none focus:border-indigo-500">
+              <option value="en-vi">Tiếng Anh → Nghĩa Việt</option>
+              <option value="vi-en">Nghĩa Việt → Tiếng Anh</option>
+              <option value="mixed">Trộn ngẫu nhiên 2 chiều</option>
+            </select>
+            <button onclick="restartPartQuiz()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 font-semibold text-slate-700">
+              ↻ Tạo đề mới
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: INTERACTIVE QUIZ MODE                                       -->
+      <!-- =================================================================== -->
+      <section id="viewQuiz" class="space-y-5 fade-in">
+        <!-- Empty State if < 2 words -->
+        <div id="quizEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Part này chưa đủ từ vựng để tạo trắc nghiệm</h3>
+          <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Cần tối thiểu <strong>2 từ vựng</strong> trong Part để tạo câu hỏi trắc nghiệm. Hãy thêm từ mới hoặc Import danh sách từ vựng ngay!</p>
+          <div class="mt-4 flex justify-center gap-2">
+            <button onclick="openVocabModal('create')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold">Thêm từ vựng</button>
+            <button onclick="openBulkImportModal(true)" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold">Import hàng loạt</button>
+          </div>
+        </div>
+
+        <!-- Quiz Active Workspace -->
+        <div id="quizActiveContainer" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- Question Card -->
+          <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span id="quizQCounter" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Câu 1 / 10</span>
+                <span id="quizPosTag" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">(n)</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-bold">
+                <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ Đúng: <span id="quizCorrectCount">0</span></span>
+                <span class="text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">✕ Sai: <span id="quizWrongCount">0</span></span>
+              </div>
+            </div>
+
+            <!-- Prompt Word / Meaning -->
+            <div class="text-center py-4 px-3 rounded-2xl bg-slate-50 border border-slate-200/80 mb-6">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1" id="quizPromptHint">Chọn nghĩa tiếng Việt đúng của từ sau:</p>
+              <div class="flex items-center justify-center gap-2.5">
+                <h3 id="quizPromptMain" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Negotiate</h3>
+                <button id="quizSpeakBtn" onclick="speakCurrentQuizWord()" class="p-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 text-slate-600 shadow-2xs transition-colors" title="Nghe phát âm tiếng Anh">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                </button>
+              </div>
+              <p id="quizPhonetic" class="text-sm text-indigo-600 font-medium mt-1">/nɪˈɡoʊ.ʃi.eɪt/</p>
+            </div>
+
+            <!-- 4 Multiple Choice Options -->
+            <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Feedback & Example Box -->
+            <div id="quizFeedbackBox" class="hidden mt-5 p-4 rounded-xl border fade-in">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Prev / Next Controls -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button onclick="moveQuizQuestion(-1)" id="btnQuizPrev" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-bold text-slate-700">
+                ← Câu trước
+              </button>
+              <button onclick="moveQuizQuestion(1)" id="btnQuizNext" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-xs sm:text-sm font-bold text-white">
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Mini Map for Part Quiz -->
+          <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Tiến độ Part hiện tại</h4>
+              <span id="quizProgressPct" class="text-xs font-bold text-indigo-600">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+              <div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="quizMiniGrid" class="grid grid-cols-5 sm:grid-cols-8 xl:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: FLASHCARD MODE                                              -->
+      <!-- =================================================================== -->
+      <section id="viewFlashcard" class="hidden space-y-5 fade-in">
+        <div id="fcEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <p class="text-sm text-slate-500">Part này chưa có từ vựng nào. Hãy thêm từ mới hoặc Import danh sách từ vựng để học Flashcard!</p>
+        </div>
+
+        <div id="fcActiveContainer" class="max-w-2xl mx-auto space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+            <span id="fcCounter">Thẻ 1 / 10</span>
+            <button onclick="shuffleFlashcards()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <span>⇄ Xáo trộn thẻ</span>
+            </button>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
+            <div id="fcInner" class="relative w-full min-h-[290px] transition-transform duration-500 transform-style-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-8 flex flex-col items-center justify-center text-center">
+                <span id="fcPos" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">(v)</span>
+                <div class="flex items-center gap-3">
+                  <h3 id="fcWord" class="text-3xl sm:text-4xl font-extrabold text-slate-900">Negotiate</h3>
+                  <button type="button" onclick="event.stopPropagation(); speakWord(document.getElementById('fcWord').textContent)" class="p-2.5 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 transition-colors" title="Nghe phát âm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="fcPhonetic" class="text-base text-indigo-600 font-medium mt-2">/nɪˈɡoʊ.ʃi.eɪt/</p>
+                <span class="mt-8 text-xs text-slate-400">Nhấn vào thẻ để lật xem nghĩa tiếng Việt ↻</span>
+              </div>
+
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl shadow-md p-8 flex flex-col items-center justify-center text-center">
+                <span class="text-xs uppercase tracking-widest text-indigo-200 font-bold mb-2">Nghĩa tiếng Việt</span>
+                <h3 id="fcMeaning" class="text-2xl sm:text-3xl font-extrabold">Đàm phán, thương lượng</h3>
+                <div id="fcExampleBox" class="mt-5 p-3.5 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm text-indigo-50 max-w-lg">
+                  "We are negotiating a new contract with the supplier."
+                </div>
+                <span class="mt-6 text-xs text-indigo-200">Nhấn để quay lại mặt trước ↺</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard Navigation -->
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button onclick="moveFlashcard(-1)" id="btnFcPrev" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-sm font-bold text-slate-700 shadow-2xs">
+              ← Thẻ trước
+            </button>
+            <button onclick="flipFlashcard()" class="px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-bold">
+              Lật thẻ
+            </button>
+            <button onclick="moveFlashcard(1)" id="btnFcNext" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-sm font-bold text-white shadow-2xs">
+              Thẻ tiếp →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: VOCABULARY CRUD MANAGEMENT TABLE                            -->
+      <!-- =================================================================== -->
+      <section id="viewManage" class="hidden space-y-4 fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Search & Filter Bar -->
+          <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[220px]">
+              <input type="text" id="vocabSearchInput" oninput="renderManageTable()" placeholder="Tìm kiếm từ vựng, nghĩa tiếng Việt, ví dụ..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:bg-white focus:border-indigo-500 outline-none" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <div class="text-xs text-slate-500 font-medium" id="manageTableCount">
+              Hiển thị 0 từ vựng
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4 w-12">#</th>
+                  <th class="py-3 px-4">Từ vựng / Phiên âm</th>
+                  <th class="py-3 px-4 w-24">Loại từ</th>
+                  <th class="py-3 px-4">Nghĩa tiếng Việt & Ví dụ</th>
+                  <th class="py-3 px-4 text-right w-32">Thao tác CRUD</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: ADD / EDIT TEST (CRUD)                                         -->
+  <!-- ======================================================================= -->
+  <div id="testModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 id="testModalTitle" class="text-lg font-extrabold text-slate-900">Thêm bộ Test mới</h3>
+      <p class="text-xs text-slate-500 mt-1">Tạo bộ đề TOEIC mới (ví dụ: ETS 2024 - Test 2, Economy Test 1...)</p>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên bộ Test *</label>
+          <input type="text" id="inputTestName" placeholder="Ví dụ: ETS 2024 - Test 2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+
+        <div id="autoCreatePartsWrap" class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="checkbox" id="chkAutoParts" checked class="w-4 h-4 text-indigo-600 rounded border-slate-300" />
+            <span class="text-xs font-semibold text-indigo-900">Tự động tạo sẵn 7 Part chuẩn TOEIC (Part 1 → Part 7)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal('testModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button onclick="saveTestModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu bộ Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: ADD / EDIT PART (CRUD)                                         -->
+  <!-- ======================================================================= -->
+  <div id="partModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 id="partModalTitle" class="text-lg font-extrabold text-slate-900">Thêm Part mới</h3>
+      <p id="partModalSubtitle" class="text-xs text-slate-500 mt-1">Thuộc bộ Test: Test 1</p>
+
+      <div class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên Part *</label>
+          <input type="text" id="inputPartName" placeholder="Ví dụ: Part 5: Incomplete Sentences" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả ngắn</label>
+          <input type="text" id="inputPartDesc" placeholder="Ví dụ: Từ vựng ngữ pháp & hoàn thành câu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal('partModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button onclick="savePartModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu Part</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: ADD / EDIT SINGLE VOCABULARY WORD (CRUD)                       -->
+  <!-- ======================================================================= -->
+  <div id="vocabModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 id="vocabModalTitle" class="text-lg font-extrabold text-slate-900">Thêm từ vựng mới</h3>
+      <p id="vocabModalTarget" class="text-xs text-indigo-600 font-semibold mt-0.5">Test 1 › Part 1</p>
+
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Từ vựng tiếng Anh *</label>
+          <input type="text" id="inputVocabWord" placeholder="Ví dụ: Accommodate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Từ loại</label>
+          <select id="inputVocabPos" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm bg-white">
+            <option value="(n)">(n) Danh từ</option>
+            <option value="(v)">(v) Động từ</option>
+            <option value="(adj)">(adj) Tính từ</option>
+            <option value="(adv)">(adv) Trạng từ</option>
+            <option value="(phr)">(phr) Cụm từ</option>
+            <option value="(prep)">(prep) Giới từ</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Phiên âm (IPA)</label>
+          <input type="text" id="inputVocabPhonetic" placeholder="Ví dụ: /əˈkɑː.mə.deɪt/" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nghĩa tiếng Việt *</label>
+          <input type="text" id="inputVocabMeaning" placeholder="Ví dụ: Cung cấp chỗ ở, đáp ứng (nhu cầu)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Câu ví dụ TOEIC (tùy chọn)</label>
+          <input type="text" id="inputVocabExample" placeholder="Ví dụ: The hotel can accommodate up to 500 guests." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal('vocabModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button onclick="saveVocabModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu từ vựng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: BULK IMPORT VOCABULARY / TEST / PART                           -->
+  <!-- ======================================================================= -->
+  <div id="bulkImportModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Import Từ Vựng Hàng Loạt vào Test & Part</h3>
+          <p class="text-xs text-slate-500 mt-1">Chọn đích đến (hoặc tạo mới ngay) và dán danh sách từ vựng từ Excel, CSV hoặc văn bản.</p>
+        </div>
+        <button onclick="closeModal('bulkImportModal')" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
+      </div>
+
+      <!-- Destination Selection -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">1. Chọn bộ Test</label>
+          <select id="importTestSelect" onchange="onImportTestChange()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold outline-none focus:border-indigo-500">
+          </select>
+          <input type="text" id="importNewTestName" placeholder="Nhập tên Test mới..." class="hidden mt-2 w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white text-xs sm:text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">2. Chọn Part</label>
+          <select id="importPartSelect" onchange="onImportPartChange()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold outline-none focus:border-indigo-500">
+          </select>
+          <input type="text" id="importNewPartName" placeholder="Nhập tên Part mới (VD: Part 5)..." class="hidden mt-2 w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white text-xs sm:text-sm outline-none" />
+        </div>
+      </div>
+
+      <!-- Format Instructions & Sample Loader -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-slate-700">Định dạng mỗi dòng: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">Từ | Từ loại | Phiên âm | Nghĩa | Ví dụ</code> (hoặc dán 2 cột <code class="bg-slate-100 px-1 py-0.5 rounded">Từ [Tab] (loại từ) Nghĩa</code>)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="fillImportSample()" class="text-xs font-bold text-indigo-600 hover:underline">Điền dữ liệu mẫu</button>
+          <label class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
+            Tải file .CSV/.TXT
+            <input type="file" accept=".csv,.txt" onchange="loadTextFileIntoImport(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <textarea id="bulkImportTextarea" rows="7" placeholder="Ví dụ:&#10;Reimburse | (v) | /ˌriː.ɪmˈbɜːrs/ | Hoàn trả, bồi hoàn chi phí | The company will reimburse your travel expenses.&#10;Itinerary | (n) | /aɪˈtɪn.ə.rer.i/ | Lịch trình chuyến đi | Please send me your flight itinerary.&#10;Mandatory | (adj) | /ˈmæn.də.tɔːr.i/ | Bắt buộc | Attendance at the safety briefing is mandatory." class="mt-2 w-full p-3.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-xs sm:text-sm font-mono leading-relaxed"></textarea>
+
+      <div class="mt-3 flex items-center justify-between">
+        <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-600">
+          <input type="checkbox" id="chkImportOverwrite" class="w-4 h-4 text-indigo-600 rounded border-slate-300" />
+          <span>Ghi đè toàn bộ từ cũ của Part (bỏ chọn để thêm nối tiếp)</span>
+        </label>
+      </div>
+
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeModal('bulkImportModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button onclick="executeBulkImport()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm">Import ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: CONFIRM DELETE (NO NATIVE CONFIRM)                             -->
+  <!-- ======================================================================= -->
+  <div id="confirmDeleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 class="text-lg font-extrabold text-slate-900" id="delModalTitle">Xác nhận xóa</h3>
+      <p class="text-sm text-slate-600 mt-1.5" id="delModalMsg">Bạn có chắc chắn muốn xóa mục này không?</p>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal('confirmDeleteModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button id="btnConfirmDelete" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+      <span id="toastIcon" class="text-emerald-400">✓</span>
+      <span id="toastMsg">Thông báo</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU MẪU BAN ĐẦU (ETS 2026 - TEST 10 - PART 5 & PART 6 + ETS 2024)
+    // =========================================================================
+    const ETS_2026_T1_P5_RAW = [
+      "Minute\t(n) Biên bản (cuộc họp)",
+      "Board meeting\t(n) Cuộc họp hội đồng quản trị",
+      "Error\t(n) Lỗi, sai sót",
+      "Junior\t(adj) Cấp dưới, ít tuổi hơn, bậc thấp hơn",
+      "Minor\t(adj) Nhỏ, không nghiêm trọng, thứ yếu",
+      "Soft\t(adj) Mềm, nhẹ nhàng",
+      "Light\t(adj) Nhẹ (về trọng lượng, ánh sáng)",
+      "Commend = praise\t(v) Khen ngợi, ca ngợi",
+      "Account\t(n) Tài khoản, khách hàng lớn, đối tác",
+      "Complete\t(v) Hoàn thành, điền vào (bảng câu hỏi, biểu mẫu)",
+      "Questionnaire\t(n) Bảng câu hỏi",
+      "Interested in\t(adj) Quan tâm đến, hứng thú với",
+      "Better\t(adv/adj) Tốt hơn",
+      "More\t(adv/adj) Nhiều hơn",
+      "Very\t(adv) Rất",
+      "Surely\t(adv) Chắc chắn",
+      "Patron\t(n) Khách hàng quen, khách hàng",
+      "Be asked to do something\t(phr) Được yêu cầu làm gì",
+      "Silence\t(v) Làm cho im lặng, tắt tiếng (thiết bị)",
+      "Majority\t(n) Phần lớn, đa số",
+      "Company\t(n) Công ty",
+      "Employee\t(n) Nhân viên, người lao động",
+      "Commute\t(v) Đi lại (hàng ngày đi làm/đi học)",
+      "Work\t(n/v) Công việc, đi làm",
+      "From\t(prep) Từ",
+      "Oldest\t(adj) Lâu đời nhất, cũ nhất",
+      "Operate\t(v) Hoạt động, vận hành",
+      "Bus line\t(n) Tuyến xe buýt",
+      "History\t(n) Lịch sử",
+      "Continue\t(v) Tiếp tục",
+      "Continuous\t(adj) Liên tục",
+      "Continuously\t(adv) Một cách liên tục",
+      "Message\t(n) Tin nhắn, thông báo",
+      "Pick up\t(v) Lấy, nhận (bưu kiện, hàng hóa)",
+      "Package\t(n) Bưu kiện, gói hàng",
+      "Local\t(adj) Địa phương",
+      "Post office\t(n) Bưu điện",
+      "As soon as possible\t(phr) Càng sớm càng tốt",
+      "Promotion\t(n) Khuyến mãi, sự quảng bá",
+      "Reminder\t(n) Lời nhắc, thông báo nhắc nhở",
+      "Process\t(n/v) Quy trình / xử lý",
+      "Report\t(n/v) Báo cáo",
+      "Customer\t(n) Khách hàng",
+      "Want\t(v) Muốn",
+      "Receipt\t(n) Biên lai, hóa đơn",
+      "Deliver\t(v) Giao, phát (hàng, thư, biên lai...)",
+      "E-mail\t(n) Thư điện tử",
+      "Opt for\t(v) Lựa chọn, chọn",
+      "Whose\t(pronoun) Của ai (đại từ quan hệ chỉ sở hữu)",
+      "Who\t(pronoun) Người mà (đại từ quan hệ chỉ người)",
+      "Those\t(pronoun) Những người đó, những cái đó",
+      "Whoever\t(pronoun) Bất cứ ai",
+      "Entry-level\t(adj) Mới vào nghề, cấp độ nhập môn, sơ cấp",
+      "Hesitate\t(v) Ngần ngại, do dự",
+      "Take initiative\t(phr) Chủ động",
+      "But\t(conj) Nhưng",
+      "Or\t(conj) Hoặc",
+      "Equally\t(adv) Ngang nhau, tương đương",
+      "Accordingly\t(adv) Do đó, theo đó",
+      "Unique\t(adj) Độc đáo, duy nhất",
+      "Decor\t(n) Đồ trang trí, sự trang trí",
+      "Expert\t(n) Chuyên gia",
+      "Interior\t(n) Nội thất",
+      "Bring a look\t(phr) Mang lại diện mạo/vẻ ngoài",
+      "Brief\t(adj) Ngắn gọn",
+      "Dependent\t(adj) Phụ thuộc",
+      "Motivational\t(adj) Tạo động lực",
+      "Fashionable\t(adj) Hợp thời trang, sành điệu",
+      "Efficient\t(adj) Hiệu quả",
+      "Project management\t(n) Quản lý dự án",
+      "Release\t(v) Phát hành, ra mắt",
+      "On time\t(phr) Đúng giờ, đúng hạn",
+      "Along with\t(prep) Cùng với",
+      "Regarding\t(prep) Về việc, liên quan đến",
+      "Subsequent\t(adj) Tiếp theo, sau đó",
+      "Become\t(v) Trở thành",
+      "Diplomat\t(n) Nhà ngoại giao",
+      "International relations\t(n) Quan hệ quốc tế",
+      "University\t(n) Trường đại học",
+      "So\t(conj) Vì vậy, cho nên",
+      "Once\t(conj/adv) Một khi, khi mà",
+      "Overall\t(adj/adv) Nhìn chung, tổng thể",
+      "Whereas\t(conj) Trong khi, nhưng ngược lại",
+      "Owing to\t(prep) Do, bởi vì",
+      "Weather\t(n) Thời tiết",
+      "Need to\t(v) Cần phải làm gì",
+      "Appointment\t(n) Cuộc hẹn",
+      "Tree removal service\t(n) Dịch vụ chặt cây, dịch vụ dọn dẹp cây cối",
+      "Reschedule\t(v) Dời lịch, đổi lịch hẹn",
+      "Borrow\t(v) Mượn",
+      "Contain\t(v) Chứa đựng",
+      "Reconstruct\t(v) Tái xây dựng",
+      "Require\t(v) Đòi hỏi, yêu cầu",
+      "Railway line\t(n) Tuyến đường sắt",
+      "Coordinate\t(v) Phối hợp",
+      "Coordinated\t(adj) Được phối hợp",
+      "Coordination\t(n) Sự phối hợp",
+      "Ticket\t(n) Vé",
+      "Football game\t(n) Trận đấu bóng đá",
+      "Sell out\t(v) Bán hết sạch",
+      "Organizer\t(n) Ban tổ chức, người tổ chức",
+      "Anticipate, predict\t(v) Dự đoán, lường trước",
+      "Sound\t(adj) Vững chắc, tốt, đáng tin cậy",
+      "Reputation\t(n) Danh tiếng",
+      "Aspiring\t(adj) Đầy tham vọng, có khát vọng",
+      "Model\t(n) Người mẫu",
+      "Expect\t(v) Mong đợi, kỳ vọng",
+      "Flourishing\t(adj) Phát triển thịnh vượng, thành công",
+      "Career\t(n) Sự nghiệp",
+      "Given\t(prep) Xét theo, dựa trên",
+      "Ahead of\t(prep) Trước",
+      "Preferably\t(adv) Tốt nhất là, ưu tiên là",
+      "Provided that\t(conj) Miễn là, với điều kiện là",
+      "Contact information\t(n) Thông tin liên hệ",
+      "Staff directory\t(n) Danh bạ nhân sự",
+      "Finalize\t(v) Hoàn thiện, hoàn tất",
+      "So that\t(conj) Để mà",
+      "As though\t(conj) Như thể",
+      "Namely\t(adv) Cụ thể là, đó là",
+      "Likewise\t(adv) Tương tự như vậy",
+      "Caution\t(v) Cảnh báo",
+      "Consumer\t(n) Người tiêu dùng",
+      "Inferior\t(adj) Kém chất lượng, thấp kém",
+      "Adjustable\t(adj) Có thể điều chỉnh được",
+      "Desk\t(n) Bàn làm việc",
+      "Imitate\t(v) Bắt chước",
+      "Imitative\t(adj) Mang tính bắt chước, hàng nhái",
+      "Imitation\t(n) Hàng giả, hàng bắt chước",
+      "Social media\t(n) Mạng xã hội",
+      "Widespread\t(adj) Phổ biến, lan rộng",
+      "Rely on\t(v) Dựa vào, tin cậy vào",
+      "Newspaper\t(n) Báo giấy",
+      "Fact-checked\t(adj) Đã được kiểm chứng thực tế",
+      "Information\t(n) Thông tin",
+      "Opposite\t(prep/adj) Đối diện, trái ngược",
+      "Cite\t(v) Dẫn chứng, nêu ra",
+      "Energy efficiency\t(n) Hiệu quả năng lượng",
+      "Cost reduction\t(n) Sự giảm chi phí",
+      "Presenter\t(n) Người thuyết trình",
+      "Argument\t(n) Lập luận, luận điểm",
+      "Solar panel\t(n) Pin mặt trời",
+      "Affordable\t(adj) Có thể chi trả được, giá cả phải chăng",
+      "Convincing\t(adj) Thuyết phục",
+      "Intrigued\t(adj) Bị thu hút, tò mò",
+      "Leave\t(v) Rời khỏi",
+      "Official\t(adj) Chính thức",
+      "Government role\t(n) Vị trí trong chính phủ",
+      "Director\t(n) Giám đốc",
+      "Youth\t(n) Thanh niên",
+      "Farming program\t(n) Chương trình nông nghiệp",
+      "Hire\t(v) Thuê, tuyển dụng",
+      "Name to\t(v) Bổ nhiệm, chỉ định, đặt tên",
+      "Admit\t(v) Thừa nhận, nhận vào",
+      "Named + position\t(adj) Được bổ nhiệm vào vị trí"
+    ].join('\n');
+
+    const ETS_2026_T10_P6_RAW = [
+      "Warehouse\t(n) Nhà kho",
+      "Employee\t(n) Nhân viên",
+      "Manager\t(n) Trưởng phòng, quản lý",
+      "Re\t(prep) Về việc, liên quan đến",
+      "Crate\t(n) Thùng gỗ, sọt đựng hàng",
+      "Beginning\t(prep) Bắt đầu từ (thời điểm nào đó)",
+      "Use\t(v) Sử dụng",
+      "Transport\t(v) Vận chuyển",
+      "Fruit\t(n) Trái cây, hoa quả",
+      "Vegetable\t(n) Rau củ",
+      "Simplify\t(v) Đơn giản hóa",
+      "Work\t(n) Công việc",
+      "Shrink\t(v) Thu nhỏ, làm giảm",
+      "Operational cost\t(n) Chi phí vận hành",
+      "Containers\t(n) Thùng chứa",
+      "Collapsible\t(adj) Có thể xếp gọn lại được",
+      "Mean\t(v) Có nghĩa là",
+      "Easy\t(adj) Dễ dàng",
+      "Stack\t(v) Xếp chồng lên nhau",
+      "Space\t(n) Không gian, chỗ trống",
+      "Accordingly\t(adv) Vì vậy, theo đó",
+      "Load\t(v) Xếp hàng, chất lên xe",
+      "Truck\t(n) Xe tải",
+      "Empty\t(adj) Trống rỗng",
+      "Highly\t(adv) Rất, cực kỳ",
+      "Durable\t(adj) Bền, có độ bền cao",
+      "Feature\t(n) Đặc điểm, tính năng",
+      "Minimize\t(v) Giảm thiểu",
+      "Need for\t(phr) Nhu cầu về (cái gì)",
+      "Frequent\t(adj) Thường xuyên",
+      "Replacement\t(n) Sự thay thế",
+      "Finally\t(adv) Cuối cùng",
+      "Design\t(v) Thiết kế",
+      "Ergonomic\t(adj) Thuộc về công thái học (thiết kế thuận tiện cho người dùng)",
+      "Thereby\t(adv) Nhờ đó, bằng cách đó",
+      "Reducing\t(v) Làm giảm, giảm bớt",
+      "Risk\t(n) Nguy cơ",
+      "Injury\t(n) Chấn thương",
+      "Safety\t(n) Sự an toàn",
+      "Top priority\t(n) Ưu tiên hàng đầu",
+      "Popular\t(adj) Phổ biến, nổi tiếng",
+      "TV Show\t(n) Chương trình truyền hình",
+      "Return\t(v/n) Quay trở lại, sự trở lại",
+      "Third season\t(n) Mùa thứ ba",
+      "Mark\t(v) Đánh dấu",
+      "Start\t(n/v) Sự bắt đầu, bắt đầu",
+      "Award-winning\t(adj) Đạt giải thưởng, đoạt giải",
+      "TV series\t(n) Loạt phim truyền hình, phim bộ",
+      "Political\t(adj) Thuộc về chính trị",
+      "Thriller\t(n) Phim (hoặc tiểu thuyết) giật gân, ly kỳ",
+      "Book\t(n) Cuốn sách",
+      "Is based\t(v) Dựa trên",
+      "Reviewer\t(n) Người đánh giá, nhà phê bình",
+      "Believe\t(v) Tin rằng",
+      "Might\t(modal v) Có lẽ",
+      "Even\t(adv) Thậm chí, còn",
+      "Previous\t(adj) Trước đó",
+      "Argue\t(v) Lập luận, tranh luận, cho rằng",
+      "Lose\t(v) Mất, đánh mất",
+      "Appeal\t(n) Sức hút, sự hấp dẫn",
+      "Introduction\t(n) Sự giới thiệu, sự đưa vào",
+      "Character\t(n) Nhân vật",
+      "Result in\t(phr.v) Dẫn đến",
+      "Complicated\t(adj) Phức tạp",
+      "Confusing\t(adj) Gây khó hiểu, rối rắm",
+      "Plotline\t(n) Cốt truyện",
+      "In contrast\t(phr) Ngược lại, trái lại",
+      "Director\t(n) Đạo diễn",
+      "Respond\t(v) Phản hồi, trả lời",
+      "Criticism\t(n) Lời chỉ trích, sự phê bình",
+      "Abundance\t(n) Sự phong phú, số lượng lớn",
+      "Challenging\t(adj) Thách thức, khó khăn",
+      "Follow\t(v) Theo dõi (cốt truyện)",
+      "Fan\t(n) Người hâm mộ",
+      "Think\t(v) Suy nghĩ, có ý kiến",
+      "Recipe contest\t(n) Cuộc thi nấu ăn / cuộc thi làm món ăn",
+      "Dear\t(adj) Kính gửi",
+      "Thank you for\t(phr) Cảm ơn vì điều gì",
+      "Interesting\t(adj) Thú vị",
+      "Recipe\t(n) Công thức nấu ăn",
+      "Low-fat\t(adj) Ít béo",
+      "Sugar-free\t(adj) Không đường",
+      "Whipped topping\t(n) Kem đánh bông (trang trí)",
+      "Sharing\t(v) Chia sẻ",
+      "Enter\t(v) Tham gia, đưa vào (cuộc thi)",
+      "Upcoming\t(adj) Sắp diễn ra",
+      "Contest\t(n) Cuộc thi",
+      "It\t(pronoun) Nó",
+      "Winning\t(adj) Đoạt giải, chiến thắng",
+      "Appear\t(v) Xuất hiện",
+      "Product\t(n) Sản phẩm",
+      "Packaging\t(n) Bao bì",
+      "In the meantime\t(phr) Trong lúc đó, trong thời gian này",
+      "Send\t(v) Gửi",
+      "Coupon\t(n) Phiếu giảm giá, mã giảm giá",
+      "Percent off\t(n) Phần trăm giảm giá",
+      "Purchase\t(n/v) Việc mua hàng / mua",
+      "Separate\t(adj) Riêng biệt",
+      "Receive\t(v) Nhận",
+      "Shortly\t(adv) Chẳng mấy chốc, sớm thôi",
+      "Glad\t(adj) Vui mừng",
+      "Enjoy\t(v) Thưởng thức, thích",
+      "Best of luck\t(phr) Chúc may mắn",
+      "With gratitude\t(phr) Với lòng biết ơn",
+      "Promotions Coordinator\t(n) Điều phối viên chương trình quảng cáo / khuyến mãi",
+      "Brochure\t(n) Tờ quảng cáo, sách quảng cáo",
+      "Create\t(v) Tạo ra",
+      "Promotional product\t(n) Sản phẩm quảng cáo, sản phẩm khuyến mãi",
+      "Notebook\t(n) Sổ tay",
+      "Refrigerator magnet\t(n) Miếng nam châm dán tủ lạnh",
+      "Apparel\t(n) Trang phục, quần áo",
+      "Allow\t(v) Cho phép",
+      "Client\t(n) Khách hàng",
+      "Determine\t(v) Xác định, quyết định",
+      "Level\t(n) Mức độ",
+      "Involvement\t(n) Sự tham gia",
+      "Submit\t(v) Gửi, nộp",
+      "Detailed\t(adj) Chi tiết",
+      "Sketch\t(n) Bản phác thảo",
+      "As a result\t(phr) Kết quả là",
+      "Content\t(adj) Bằng lòng, hài lòng, sẵn lòng",
+      "Leave... up to...\t(phr) Phó mặc cho, để cho ai quyết định/làm",
+      "Development\t(n) Sự phát triển",
+      "Creation\t(n) Sự tạo ra, sáng tạo",
+      "Graphic artist\t(n) Họa sĩ thiết kế đồ họa",
+      "Perfectly\t(adv) Hoàn toàn, hoàn hảo",
+      "Once\t(conj) Một khi",
+      "Finalize\t(v) Hoàn thiện, hoàn tất",
+      "Share\t(v) Chia sẻ",
+      "Approval\t(n) Sự phê duyệt, sự chấp thuận",
+      "Count on\t(phr.v) Tin cậy vào, dựa vào",
+      "Unique\t(adj) Độc đáo, duy nhất",
+      "Competitive pricing\t(n) Giá cả cạnh tranh",
+      "Timely delivery\t(n) Sự giao hàng đúng hạn"
+    ].join('\n');
+
+    const ETS_2026_T9_P5_RAW = [
+      "approval\t(N) /əˈpruːvl/ Sự chấp thuận, sự tán thành",
+      "attention\t(N) /əˈtenʃn/ Sự chú ý",
+      "choreography\t(N) /ˌkɔːriˈɑːɡrəfi/ Nghệ thuật biên đạo múa",
+      "consideration\t(N) /kənˌsɪdəˈreɪʃn/ Sự cân nhắc, xem xét",
+      "consumption\t(N) /kənˈsʌmpʃn/ Sự tiêu thụ, lượng tiêu dùng",
+      "corporation\t(N) /ˌkɔːrpəˈreɪʃn/ Tập đoàn, công ty lớn",
+      "critic\t(N) /ˈkrɪtɪk/ Nhà phê bình",
+      "defect\t(N) /ˈdiːfekt/ Lỗi, khuyết điểm (sản phẩm)",
+      "dishwasher\t(N) /ˈdɪʃwɑːʃər/ Máy rửa chén",
+      "hardwood\t(N) /ˈhɑːrdwʊd/ Gỗ cứng (dùng làm đồ nội thất)",
+      "knowledge\t(N) /ˈnɑːlɪdʒ/ Kiến thức, sự hiểu biết",
+      "meaning\t(N) /ˈmiːnɪŋ/ Ý nghĩa",
+      "musical\t(N) /ˈmjuːzɪkl/ Vở nhạc kịch",
+      "partner\t(N) /ˈpɑːrtnər/ Đối tác (danh từ đếm được)",
+      "partnership\t(N) /ˈpɑːrtnərʃɪp/ Mối quan hệ hợp tác (danh từ đếm được)",
+      "perception\t(N) /pərˈsepʃn/ Nhận thức, sự cảm nhận",
+      "praise\t(N / V) /preɪz/ Sự ca ngợi / ca ngợi, khen ngợi",
+      "proposal\t(N) /prəˈpoʊzl/ Bản đề xuất",
+      "revision\t(N) /rɪˈvɪʒn/ Bản chỉnh sửa, sự sửa đổi",
+      "shortage\t(N) /ˈʃɔːrtɪdʒ/ Sự thiếu hụt, tình trạng khan hiếm",
+      "superintendent\t(N) /ˌsuːpərɪnˈtendənt/ Giám đốc trường học / người giám sát",
+      "vendor\t(N) /ˈvendər/ Nhà cung cấp, tiểu thương, người bán hàng",
+      "allow\t(V) /əˈlaʊ/ Cho phép",
+      "conduct\t(V) /kənˈdʌkt/ Tiến hành, thực hiện",
+      "dismiss\t(V - dismissed) /dɪsˈmɪs/ Bác bỏ, gạt bỏ; sa thải (+ N)",
+      "drain\t(V / N) /dreɪn/ Rút cạn, làm tiêu hao (tài nguyên, ngân sách)",
+      "face\t(V - facing) /feɪs/ Đối mặt với",
+      "fling\t(V) /flɪŋ/ Ném mạnh, quăng đi",
+      "form\t(V) /fɔːrm/ Hình thành, thiết lập",
+      "grow\t(V - growing) /ɡroʊ/ Phát triển, tăng trưởng",
+      "loop\t(V) /luːp/ Lặp lại, chạy vòng vòng",
+      "neglect\t(V - neglected) /nɪˈɡlekt/ Sao nhãng, lơ là, bỏ qua việc cần làm (+ to V)",
+      "omit\t(V - omitted) /əˈmɪt/ Bỏ sót (khi viết hoặc liệt kê)",
+      "reject\t(V - rejected) /rɪˈdʒekt/ Từ chối, bác bỏ (+ N)",
+      "relate\t(V - relating) /rɪˈleɪt/ Liên quan đến",
+      "ride\t(V) /raɪd/ Lái, đi (xe đạp, xe máy, ngựa...)",
+      "seek\t(V - seeking) /siːk/ Tìm kiếm (+ O)",
+      "soar\t(V) /sɔːr/ Tăng vọt, tăng mạnh rất nhanh (giá cả, chi phí)",
+      "eligible\t(Adj) /ˈelɪdʒəbl/ Đủ điều kiện, thích hợp (đi với giới từ for)",
+      "enthusiastic\t(Adj) /ɪnˌθuːziˈæstɪk/ Nhiệt tình, hào hứng",
+      "impressive\t(Adj) /ɪmˈpresɪv/ Ấn tượng",
+      "negotiated\t(Adj / PII) /nɪˈɡoʊʃieɪtɪd/ Đã được thương lượng, đàm phán",
+      "ongoing\t(Adj) /ˈɑːnɡoʊɪŋ/ Đang diễn ra, liên tục",
+      "portable\t(Adj) /ˈpɔːrtəbl/ Có thể mang theo, xách tay",
+      "returnable\t(Adj) /rɪˈtɜːrnəbl/ Có thể hoàn trả lại",
+      "rigorous\t(Adj) /ˈrɪɡərəs/ Nghiêm ngặt, kỹ lưỡng, khắt khe",
+      "continuously\t(Adv) /kənˈtɪnjuəsli/ Một cách liên tục",
+      "favorably\t(Adv) /ˈfeɪvərəbli/ Thuận lợi, tích cực, tán thành",
+      "intentionally\t(Adv) /ɪnˈtenʃənəli/ Có chủ ý, cố tình",
+      "uncertainly\t(Adv) /ʌnˈsɜːrtnli/ Một cách không chắc chắn, do dự",
+      "across\t(Prep) /əˈkrɔːs/ Ngang qua, khắp",
+      "around\t(Prep / Adv) /əˈraʊnd/ Khoảng (thời gian/số lượng), xung quanh",
+      "onto\t(Prep) /ˈɑːntu/ Lên trên",
+      "outside\t(Prep / Adv) /ˌaʊtˈsaɪd/ Bên ngoài",
+      "plus\t(Prep) /plʌs/ Cộng thêm, cùng với",
+      "until\t(Prep / Conj) /ənˈtɪl/ Cho đến khi (+ mốc thời gian)",
+      "within\t(Prep) /wɪˈðɪn/ Trong vòng (+ khoảng thời gian)",
+      "due for + N\t(phr) Đến hạn cho việc gì (thanh toán, kiểm tra, bảo trì...)",
+      "be worth + V-ing\t(phr) Đáng để làm gì (Ví dụ: worth considering - đáng để cân nhắc)",
+      "widely available\t(phr) Có sẵn rộng rãi, phổ biến khắp nơi",
+      "form a partnership with\t(phr) Thiết lập quan hệ hợp tác với ai/tổ chức nào",
+      "internship opportunity\t(phr) Cơ hội thực tập",
+      "local business\t(phr) Doanh nghiệp địa phương",
+      "react favorably to + N\t(phr) Phản ứng tích cực / ủng hộ đối với điều gì",
+      "extended warranty\t(phr) Gói bảo hành mở rộng",
+      "eligible for + N\t(phr) Đủ điều kiện để nhận/tham gia cái gì",
+      "seek + O\t(phr) Tìm kiếm cái gì (ngoại động từ, cần tân ngữ trực tiếp)",
+      "cause + O + to V\t(phr) Gây ra, khiến cho ai/cái gì làm gì (VD: cause prices to soar)",
+      "neglect + to V\t(phr) Bỏ qua, sao nhãng, quên làm việc gì cần thiết",
+      "remain + Adj\t(phr) Duy trì ở trạng thái như thế nào (linking verb)",
+      "until + mốc thời gian\t(phr) Cho đến khi (Ví dụ: until 5:00 P.M.)",
+      "within + khoảng thời gian\t(phr) Trong vòng bao lâu (Ví dụ: within 3 days)",
+      "In addition to + N / V-ing\t(phr) Ngoài ra, bên cạnh đó (cụm giới từ)",
+      "Đại từ bất định + V (số ít)\t(grammar) everyone, someone, anyone, no one, everything... chia động từ số ít",
+      "partner vs. partnership\t(grammar) Đều là danh từ đếm được. Trước chỗ trống không có mạo từ (a/an/the) hoặc tính từ sở hữu (has formed ______) thì không điền danh từ đếm được số ít (partner)",
+      "reject / dismiss / neglect / omit\t(grammar) reject (+ N): từ chối, bác bỏ; dismiss (+ N): gạt bỏ ý kiến, sa thải; neglect (+ to V): sao nhãng việc cần làm; omit (+ N): bỏ sót chi tiết"
+    ].join('\n');
+
+    function buildWordsFromTabList(rawBlock, prefix) {
+      return rawBlock.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((line, idx) => {
+        const [wordPart, restPart = ''] = line.split('\t').map(s => s.trim());
+        const posMatch = restPart.match(/^(\([^)]+\))\s*(.*)$/);
+        let pos = posMatch ? posMatch[1] : '(vocab)';
+        let remainder = posMatch ? posMatch[2] : restPart;
+        let phonetic = '';
+        const ipaMatch = remainder.match(/^(\/[^/]+\/)\s*(.*)$/);
+        if (ipaMatch) {
+          phonetic = ipaMatch[1];
+          remainder = ipaMatch[2];
+        }
+        return {
+          id: `${prefix}-${idx + 1}`,
+          word: wordPart,
+          pos,
+          phonetic,
+          meaning: remainder,
+          example: ''
+        };
+      });
+    }
+
+    const INITIAL_TOEIC_DATA = [
+      {
+        id: 'ets-2026-t9',
+        name: 'ETS 2026 - Test 9',
+        expanded: true,
+        parts: [
+          {
+            id: 'ets2026-t9-p5',
+            name: 'Part 5: Incomplete Sentences',
+            description: 'Bộ 76 từ vựng, cụm từ & điểm ngữ pháp trọng tâm ETS 2026 Test 9 - Part 5 (kèm IPA).',
+            words: buildWordsFromTabList(ETS_2026_T9_P5_RAW, 'w26-t9-p5')
+          }
+        ]
+      },
+      {
+        id: 'ets-2026-t10',
+        name: 'ETS 2026 - Test 10',
+        expanded: true,
+        parts: [
+          {
+            id: 'ets2026-t10-p5',
+            name: 'Part 5: Incomplete Sentences',
+            description: 'Bộ 143 từ vựng trọng tâm ETS 2026 Test 10 - Part 5 (đã import đầy đủ).',
+            words: buildWordsFromTabList(ETS_2026_T1_P5_RAW, 'w26-t10-p5')
+          },
+          {
+            id: 'ets2026-t10-p6',
+            name: 'Part 6: Text Completion',
+            description: 'Bộ 134 từ vựng trọng tâm ETS 2026 Test 10 - Part 6 (đã import đầy đủ).',
+            words: buildWordsFromTabList(ETS_2026_T10_P6_RAW, 'w26-t10-p6')
+          }
+        ]
+      },
+      {
+        id: 'test-1',
+        name: 'ETS 2024 - Test 1',
+        expanded: false,
+        parts: [
+          {
+            id: 't1-p1',
+            name: 'Part 1: Photographs',
+            description: 'Từ vựng mô tả tranh, tư thế, hành động và vị trí đồ vật.',
+            words: [
+              { id: 'w1', word: 'Pedestrian', pos: '(n)', phonetic: '/pəˈdes.tri.ən/', meaning: 'Người đi bộ', example: 'Several pedestrians are crossing the street at the crosswalk.' },
+              { id: 'w2', word: 'Merchandise', pos: '(n)', phonetic: '/ˈmɜːr.tʃən.daɪs/', meaning: 'Hàng hóa', example: 'Merchandise is neatly displayed on the store shelves.' },
+              { id: 'w3', word: 'Pavement', pos: '(n)', phonetic: '/ˈpeɪv.mənt/', meaning: 'Vỉa hè, mặt đường lát đá', example: 'Workers are repairing a section of the pavement.' },
+              { id: 'w4', word: 'Stack', pos: '(v)', phonetic: '/stæk/', meaning: 'Xếp chồng lên nhau', example: 'Boxes have been stacked against the warehouse wall.' },
+              { id: 'w5', word: 'Overlook', pos: '(v)', phonetic: '/ˌoʊ.vɚˈlʊk/', meaning: 'Nhìn ra, hướng ra (cảnh quan)', example: 'The outdoor patio overlooks a scenic harbor.' },
+              { id: 'w6', word: 'Awning', pos: '(n)', phonetic: '/ˈɑː.nɪŋ/', meaning: 'Mái hiên (bằng vải bạt)', example: 'Customers are seated underneath a striped awning.' }
+            ]
+          },
+          {
+            id: 't1-p2',
+            name: 'Part 2: Question - Response',
+            description: 'Từ vựng thường gặp trong hội thoại hỏi đáp công sở hàng ngày.',
+            words: [
+              { id: 'w7', word: 'Postpone', pos: '(v)', phonetic: '/poʊstˈpoʊn/', meaning: 'Trì hoãn, dời lại', example: 'The budget meeting was postponed until Friday afternoon.' },
+              { id: 'w8', word: 'Reimburse', pos: '(v)', phonetic: '/ˌriː.ɪmˈbɜːrs/', meaning: 'Hoàn trả, bồi hoàn chi phí', example: 'Accounting will reimburse your approved travel expenses.' },
+              { id: 'w9', word: 'Itinerary', pos: '(n)', phonetic: '/aɪˈtɪn.ə.rer.i/', meaning: 'Lịch trình chuyến đi', example: 'Has Ms. Tanaka finalized her flight itinerary yet?' },
+              { id: 'w10', word: 'Extension', pos: '(n)', phonetic: '/ɪkˈsten.ʃən/', meaning: 'Số máy lẻ / sự gia hạn', example: 'You can reach the IT help desk at extension 402.' }
+            ]
+          },
+          {
+            id: 't1-p5',
+            name: 'Part 5: Incomplete Sentences',
+            description: 'Từ vựng trọng tâm về hợp đồng, nhân sự, tài chính và quản lý.',
+            words: [
+              { id: 'w11', word: 'Negotiate', pos: '(v)', phonetic: '/nɪˈɡoʊ.ʃi.eɪt/', meaning: 'Đàm phán, thương lượng', example: 'Both parties agreed to negotiate the terms of the lease.' },
+              { id: 'w12', word: 'Mandatory', pos: '(adj)', phonetic: '/ˈmæn.də.tɔːr.i/', meaning: 'Bắt buộc', example: 'Attendance at tomorrow’s compliance seminar is mandatory.' },
+              { id: 'w13', word: 'Lucrative', pos: '(adj)', phonetic: '/ˈluː.krə.tɪv/', meaning: 'Sinh lời cao, béo bở', example: 'The firm secured a lucrative distribution contract in Asia.' },
+              { id: 'w14', word: 'Tentative', pos: '(adj)', phonetic: '/ˈten.tə.tɪv/', meaning: 'Dự kiến, tạm thời', example: 'We have set a tentative launch date for early November.' },
+              { id: 'w15', word: 'Fluctuate', pos: '(v)', phonetic: '/ˈflʌk.tʃu.eɪt/', meaning: 'Dao động, biến động', example: 'Raw material prices tend to fluctuate seasonally.' },
+              { id: 'w16', word: 'Substantial', pos: '(adj)', phonetic: '/səbˈstæn.ʃəl/', meaning: 'Đáng kể, lớn lao', example: 'The new software led to a substantial increase in productivity.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG (STATE) & LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'toeic_vocab_master_v3';
+
+    function loadSavedTests() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            if (!parsed.some(t => t.id === 'ets-2026-t9')) {
+              parsed.unshift({
+                id: 'ets-2026-t9',
+                name: 'ETS 2026 - Test 9',
+                expanded: true,
+                parts: [
+                  {
+                    id: 'ets2026-t9-p5',
+                    name: 'Part 5: Incomplete Sentences',
+                    description: 'Bộ 76 từ vựng, cụm từ & điểm ngữ pháp trọng tâm ETS 2026 Test 9 - Part 5 (kèm IPA).',
+                    words: buildWordsFromTabList(ETS_2026_T9_P5_RAW, 'w26-t9-p5')
+                  }
+                ]
+              });
+            }
+            const t10 = parsed.find(t => t.id === 'ets-2026-t10');
+            if (t10 && !t10.parts.some(p => p.id === 'ets2026-t10-p6')) {
+              t10.parts.push({
+                id: 'ets2026-t10-p6',
+                name: 'Part 6: Text Completion',
+                description: 'Bộ 134 từ vựng trọng tâm ETS 2026 Test 10 - Part 6 (đã import đầy đủ).',
+                words: buildWordsFromTabList(ETS_2026_T10_P6_RAW, 'w26-t10-p6')
+              });
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_TOEIC_DATA));
+    }
+
+    function persistTests() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.tests));
+      } catch (e) {}
+    }
+
+    const initialLoadedTests = loadSavedTests();
+    const defaultT9 = initialLoadedTests.find(t => t.id === 'ets-2026-t9') || initialLoadedTests[0];
+    const defaultPart = defaultT9?.parts.find(p => p.id === 'ets2026-t9-p5') || defaultT9?.parts[0];
+    let appState = {
+      tests: initialLoadedTests,
+      activeTestId: defaultT9?.id || 'ets-2026-t9',
+      activePartId: defaultPart?.id || 'ets2026-t9-p5',
+      viewMode: 'quiz', // 'quiz' | 'flashcard' | 'manage'
+
+      // Trạng thái Quiz cho Part hiện tại
+      quizQuestions: [],
+      quizIndex: 0,
+      quizAnswers: {}, // { [qIdx]: selectedOptionIndex }
+
+      // Trạng thái Flashcard cho Part hiện tại
+      fcWords: [],
+      fcIndex: 0,
+      fcFlipped: false,
+
+      // Biến tạm cho Modal CRUD
+      editingTestId: null,
+      editingPartId: null,
+      targetTestIdForPart: null,
+      editingVocabId: null
+    };
+
+    // =========================================================================
+    // KHỞI TẠO & TIỆN ÍCH
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      selectPart(appState.activeTestId, appState.activePartId);
+    });
+
+    function getActiveTest() {
+      return appState.tests.find(t => t.id === appState.activeTestId) || appState.tests[0];
+    }
+
+    function getActivePart() {
+      const test = getActiveTest();
+      if (!test) return null;
+      return test.parts.find(p => p.id === appState.activePartId) || test.parts[0];
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      const icon = document.getElementById('toastIcon');
+      icon.textContent = isError ? '!' : '✓';
+      icon.className = isError ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold';
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('leftSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      sidebar.classList.toggle('hidden');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================================
+    // RENDER SIDEBAR TREE (TEST & PART)
+    // =========================================================================
+    function renderSidebar() {
+      persistTests();
+      const container = document.getElementById('testTreeContainer');
+      const keyword = (document.getElementById('sidebarSearch')?.value || '').trim().toLowerCase();
+
+      let totalWords = 0;
+      appState.tests.forEach(t => t.parts.forEach(p => totalWords += p.words.length));
+      document.getElementById('sidebarSummary').textContent = `${appState.tests.length} Test • ${totalWords} từ vựng`;
+
+      if (appState.tests.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">Chưa có bộ Test nào. Nhấn <strong>+ Thêm Test</strong> để bắt đầu.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.tests.map(test => {
+        const testMatches = test.name.toLowerCase().includes(keyword);
+        const filteredParts = keyword && !testMatches
+          ? test.parts.filter(p => p.name.toLowerCase().includes(keyword))
+          : test.parts;
+
+        if (keyword && !testMatches && filteredParts.length === 0) return '';
+
+        const testWordCount = test.parts.reduce((acc, p) => acc + p.words.length, 0);
+        const isExpanded = keyword ? true : test.expanded;
+
+        return `
+          <div class="rounded-xl border ${test.id === appState.activeTestId ? 'border-indigo-200 bg-indigo-50/20' : 'border-slate-200 bg-white'} overflow-hidden">
+            <!-- Test Header Row -->
+            <div class="p-2.5 flex items-center justify-between gap-1.5 bg-slate-50/80 hover:bg-slate-100/80 transition-colors">
+              <button onclick="toggleTestExpand('${test.id}')" class="flex items-center gap-2 text-left flex-1 min-w-0">
+                <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${isExpanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <div class="truncate">
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${escapeHTML(test.name)}</div>
+                  <div class="text-[11px] text-slate-500">${test.parts.length} Part • ${testWordCount} từ</div>
+                </div>
+              </button>
+
+              <!-- Test CRUD Actions -->
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openPartModal('create', '${test.id}')" class="p-1.5 rounded-lg hover:bg-emerald-100 text-emerald-700" title="Thêm Part vào Test này">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                  </svg>
+                </button>
+                <button onclick="openTestModal('edit', '${test.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600" title="Đổi tên Test">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </button>
+                <button onclick="confirmDeleteTest('${test.id}')" class="p-1.5 rounded-lg hover:bg-rose-100 text-rose-600" title="Xóa Test">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Parts List -->
+            ${isExpanded ? `
+              <div class="p-2 space-y-1 border-t border-slate-100 bg-white">
+                ${filteredParts.length === 0 ? `<div class="text-[11px] text-slate-400 px-2 py-1.5">Chưa có Part nào. Nhấn dấu + ở trên để thêm Part.</div>` : ''}
+                ${filteredParts.map(part => {
+                  const isActive = part.id === appState.activePartId && test.id === appState.activeTestId;
+                  return `
+                    <div class="group flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 transition-all ${isActive ? 'bg-indigo-600 text-white shadow-xs' : 'hover:bg-slate-100 text-slate-700'}">
+                      <button onclick="selectPart('${test.id}', '${part.id}')" class="flex-1 text-left min-w-0 flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold truncate">${escapeHTML(part.name)}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}">
+                          ${part.words.length}
+                        </span>
+                      </button>
+
+                      <!-- Part Edit/Delete -->
+                      <div class="flex items-center gap-0.5 opacity-80 group-hover:opacity-100 shrink-0">
+                        <button onclick="openPartModal('edit', '${test.id}', '${part.id}')" class="p-1 rounded ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-slate-200 text-slate-500'}" title="Sửa Part">
+                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                          </svg>
+                        </button>
+                        <button onclick="confirmDeletePart('${test.id}', '${part.id}')" class="p-1 rounded ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-rose-100 text-rose-600'}" title="Xóa Part">
+                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTestExpand(testId) {
+      const test = appState.tests.find(t => t.id === testId);
+      if (test) {
+        test.expanded = !test.expanded;
+        renderSidebar();
+      }
+    }
+
+    function selectPart(testId, partId) {
+      appState.activeTestId = testId;
+      appState.activePartId = partId;
+      const test = getActiveTest();
+      if (test) test.expanded = true;
+
+      // Đóng mobile sidebar nếu đang mở
+      document.getElementById('leftSidebar').classList.add('hidden');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+
+      renderSidebar();
+      updateActivePartHeader();
+      restartPartQuiz();
+      initPartFlashcards();
+      renderManageTable();
+    }
+
+    function updateActivePartHeader() {
+      const test = getActiveTest();
+      const part = getActivePart();
+      if (!test || !part) {
+        document.getElementById('activeTestBadge').textContent = 'Chưa chọn Test';
+        document.getElementById('activePartTitle').textContent = 'Vui lòng tạo hoặc chọn một Part';
+        document.getElementById('activePartDesc').textContent = '';
+        document.getElementById('activePartCountBadge').textContent = '0 từ vựng';
+        return;
+      }
+
+      document.getElementById('activeTestBadge').textContent = test.name;
+      document.getElementById('activePartTitle').textContent = part.name;
+      document.getElementById('activePartDesc').textContent = part.description || 'Bộ từ vựng luyện thi TOEIC theo Part.';
+      document.getElementById('activePartCountBadge').textContent = `${part.words.length} từ vựng`;
+    }
+
+    function switchViewMode(mode) {
+      appState.viewMode = mode;
+      const tabs = { quiz: 'tabQuiz', flashcard: 'tabFlashcard', manage: 'tabManage' };
+      const views = { quiz: 'viewQuiz', flashcard: 'viewFlashcard', manage: 'viewManage' };
+
+      Object.keys(tabs).forEach(k => {
+        const btn = document.getElementById(tabs[k]);
+        const sec = document.getElementById(views[k]);
+        if (k === mode) {
+          btn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-1.5';
+          sec.classList.remove('hidden');
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('quizConfigBar').style.display = mode === 'quiz' ? 'flex' : 'none';
+    }
+
+    // =========================================================================
+    // ENGINE TRẮC NGHIỆM TƯƠNG TÁC CHO PART ĐANG CHỌN
+    // =========================================================================
+    function getAllDistractorPool() {
+      const pool = [];
+      appState.tests.forEach(t => t.parts.forEach(p => p.words.forEach(w => pool.push(w))));
+      return pool;
+    }
+
+    function restartPartQuiz() {
+      const part = getActivePart();
+      const emptyEl = document.getElementById('quizEmptyState');
+      const activeEl = document.getElementById('quizActiveContainer');
+
+      if (!part || part.words.length < 2) {
+        emptyEl.classList.remove('hidden');
+        activeEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      activeEl.classList.remove('hidden');
+
+      const dirSetting = document.getElementById('quizDirectionSelect').value;
+      const shuffledWords = [...part.words].sort(() => Math.random() - 0.5);
+      const allPool = getAllDistractorPool();
+
+      appState.quizQuestions = shuffledWords.map(targetWord => {
+        const dir = dirSetting === 'mixed'
+          ? (Math.random() > 0.5 ? 'en-vi' : 'vi-en')
+          : dirSetting;
+
+        // Lấy 3 đáp án nhiễu khác nghĩa
+        const distractors = allPool
+          .filter(w => w.id !== targetWord.id && w.word.toLowerCase() !== targetWord.word.toLowerCase())
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+
+        const rawChoices = [targetWord, ...distractors].sort(() => Math.random() - 0.5);
+        const correctIdx = rawChoices.findIndex(c => c.id === targetWord.id);
+
+        return {
+          wordObj: targetWord,
+          direction: dir,
+          choices: rawChoices.map(c => dir === 'en-vi' ? c.meaning : c.word),
+          correctIndex: correctIdx
+        };
+      });
+
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const total = appState.quizQuestions.length;
+      if (total === 0) return;
+
+      const q = appState.quizQuestions[appState.quizIndex];
+      const userChoice = appState.quizAnswers[appState.quizIndex];
+      const isAnswered = userChoice !== undefined;
+
+      // Thống kê đúng/sai
+      let correct = 0, wrong = 0;
+      Object.entries(appState.quizAnswers).forEach(([idx, ansIdx]) => {
+        if (appState.quizQuestions[idx].correctIndex === ansIdx) correct++;
+        else wrong++;
+      });
+      const answeredCount = correct + wrong;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('quizQCounter').textContent = `Câu ${appState.quizIndex + 1} / ${total}`;
+      document.getElementById('quizPosTag').textContent = q.wordObj.pos || '(vocab)';
+      document.getElementById('quizCorrectCount').textContent = correct;
+      document.getElementById('quizWrongCount').textContent = wrong;
+      document.getElementById('quizProgressPct').textContent = `${pct}%`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      // Hiển thị đề bài theo chiều hỏi
+      const speakBtn = document.getElementById('quizSpeakBtn');
+      const phoneticEl = document.getElementById('quizPhonetic');
+
+      if (q.direction === 'en-vi') {
+        document.getElementById('quizPromptHint').textContent = 'Chọn nghĩa tiếng Việt đúng của từ sau:';
+        document.getElementById('quizPromptMain').textContent = q.wordObj.word;
+        phoneticEl.textContent = q.wordObj.phonetic || '';
+        phoneticEl.classList.toggle('hidden', !q.wordObj.phonetic);
+        speakBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('quizPromptHint').textContent = 'Chọn từ tiếng Anh tương ứng với nghĩa sau:';
+        document.getElementById('quizPromptMain').textContent = q.wordObj.meaning;
+        phoneticEl.classList.add('hidden');
+        speakBtn.classList.add('hidden');
+      }
+
+      // Render 4 đáp án
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsGrid = document.getElementById('quizOptionsGrid');
+      optionsGrid.innerHTML = q.choices.map((choiceText, idx) => {
+        let btnClass = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-600';
+
+        if (isAnswered) {
+          if (idx === q.correctIndex) {
+            btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white';
+          } else if (idx === userChoice) {
+            btnClass = 'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500';
+            badgeClass = 'bg-rose-600 text-white';
+          } else {
+            btnClass = 'border-slate-200 bg-slate-50/60 text-slate-400 opacity-70';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="answerPartQuiz(${idx})"
+            ${isAnswered ? 'disabled' : ''}
+            class="p-4 rounded-xl border-2 text-left transition-all flex items-center gap-3 ${btnClass}"
+          >
+            <span class="w-7 h-7 rounded-lg ${badgeClass} flex items-center justify-center text-xs font-extrabold shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm font-bold leading-snug">${escapeHTML(choiceText)}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Feedback & Ví dụ ngữ cảnh
+      const fbBox = document.getElementById('quizFeedbackBox');
+      if (isAnswered) {
+        const isRight = userChoice === q.correctIndex;
+        fbBox.classList.remove('hidden');
+        fbBox.className = `mt-5 p-4 rounded-xl border fade-in ${isRight ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-amber-50/80 border-amber-200 text-amber-950'}`;
+        fbBox.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="font-extrabold">
+                ${isRight ? '✓ Chính xác!' : '✕ Chưa đúng!'}
+                <span class="ml-1 text-indigo-700">${escapeHTML(q.wordObj.word)}</span>
+                <span class="text-slate-500 font-normal">${escapeHTML(q.wordObj.pos)} ${escapeHTML(q.wordObj.phonetic)}</span>
+                — <strong>${escapeHTML(q.wordObj.meaning)}</strong>
+              </div>
+              ${q.wordObj.example ? `<div class="text-slate-600 italic">"${escapeHTML(q.wordObj.example)}"</div>` : ''}
+            </div>
+            <button onclick="speakWord('${escapeHTML(q.wordObj.word).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 shrink-0">
+              🔊 Nghe
+            </button>
+          </div>
+        `;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      // Nút điều hướng
+      document.getElementById('btnQuizPrev').disabled = appState.quizIndex === 0;
+      document.getElementById('btnQuizNext').disabled = appState.quizIndex === total - 1;
+
+      // Mini Grid
+      const miniGrid = document.getElementById('quizMiniGrid');
+      miniGrid.innerHTML = appState.quizQuestions.map((item, idx) => {
+        const ans = appState.quizAnswers[idx];
+        let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (ans !== undefined) {
+          cls = ans === item.correctIndex
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        }
+        const ring = idx === appState.quizIndex ? 'ring-2 ring-offset-1 ring-slate-900 font-extrabold' : 'font-semibold';
+        return `<button onclick="jumpQuizQuestion(${idx})" class="h-8 rounded-lg border text-xs ${cls} ${ring}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function answerPartQuiz(choiceIdx) {
+      if (appState.quizAnswers[appState.quizIndex] !== undefined) return;
+      appState.quizAnswers[appState.quizIndex] = choiceIdx;
+      const q = appState.quizQuestions[appState.quizIndex];
+      speakWord(q.wordObj.word);
+      renderQuizQuestion();
+    }
+
+    function speakCurrentQuizWord() {
+      const q = appState.quizQuestions[appState.quizIndex];
+      if (q) speakWord(q.wordObj.word);
+    }
+
+    function moveQuizQuestion(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < appState.quizQuestions.length) {
+        appState.quizIndex = next;
+        renderQuizQuestion();
+      }
+    }
+
+    function jumpQuizQuestion(idx) {
+      appState.quizIndex = idx;
+      renderQuizQuestion();
+    }
+
+    // =========================================================================
+    // ENGINE FLASHCARD 3D CHO PART ĐANG CHỌN
+    // =========================================================================
+    function initPartFlashcards() {
+      const part = getActivePart();
+      const emptyEl = document.getElementById('fcEmptyState');
+      const activeEl = document.getElementById('fcActiveContainer');
+
+      if (!part || part.words.length === 0) {
+        emptyEl.classList.remove('hidden');
+        activeEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      activeEl.classList.remove('hidden');
+      appState.fcWords = [...part.words];
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const total = appState.fcWords.length;
+      if (total === 0) return;
+
+      const w = appState.fcWords[appState.fcIndex];
+      document.getElementById('fcCounter').textContent = `Thẻ ${appState.fcIndex + 1} / ${total}`;
+      document.getElementById('fcPos').textContent = w.pos || '(vocab)';
+      document.getElementById('fcWord').textContent = w.word;
+      document.getElementById('fcPhonetic').textContent = w.phonetic || '';
+      document.getElementById('fcMeaning').textContent = w.meaning;
+
+      const exBox = document.getElementById('fcExampleBox');
+      if (w.example) {
+        exBox.textContent = `"${w.example}"`;
+        exBox.classList.remove('hidden');
+      } else {
+        exBox.classList.add('hidden');
+      }
+
+      const inner = document.getElementById('fcInner');
+      if (appState.fcFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+
+      document.getElementById('btnFcPrev').disabled = appState.fcIndex === 0;
+      document.getElementById('btnFcNext').disabled = appState.fcIndex === total - 1;
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+    }
+
+    function moveFlashcard(delta) {
+      const next = appState.fcIndex + delta;
+      if (next >= 0 && next < appState.fcWords.length) {
+        appState.fcIndex = next;
+        appState.fcFlipped = false;
+        renderFlashcard();
+      }
+    }
+
+    function shuffleFlashcards() {
+      appState.fcWords.sort(() => Math.random() - 0.5);
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      showToast('Đã xáo trộn thứ tự Flashcard');
+    }
+
+    // =========================================================================
+    // QUẢN LÝ TỪ VỰNG (CRUD TABLE)
+    // =========================================================================
+    function renderManageTable() {
+      const part = getActivePart();
+      const tbody = document.getElementById('vocabTableBody');
+      const countEl = document.getElementById('manageTableCount');
+
+      if (!part) {
+        tbody.innerHTML = '';
+        countEl.textContent = '0 từ vựng';
+        return;
+      }
+
+      const kw = (document.getElementById('vocabSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = kw
+        ? part.words.filter(w =>
+            w.word.toLowerCase().includes(kw) ||
+            w.meaning.toLowerCase().includes(kw) ||
+            (w.example && w.example.toLowerCase().includes(kw))
+          )
+        : part.words;
+
+      countEl.textContent = `Hiển thị ${filtered.length} / ${part.words.length} từ vựng`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-xs sm:text-sm text-slate-400">
+              Không có từ vựng nào. Nhấn <strong>+ Thêm từ mới</strong> hoặc <strong>Import nhanh vào Part này</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((w, idx) => `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3 px-4 text-xs font-bold text-slate-400">${idx + 1}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900">${escapeHTML(w.word)}</span>
+              <button onclick="speakWord('${escapeHTML(w.word).replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600" title="Nghe phát âm">🔊</button>
+            </div>
+            ${w.phonetic ? `<div class="text-xs text-indigo-600 font-medium">${escapeHTML(w.phonetic)}</div>` : ''}
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">${escapeHTML(w.pos || '(vocab)')}</span>
+          </td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-slate-800">${escapeHTML(w.meaning)}</div>
+            ${w.example ? `<div class="text-xs text-slate-500 italic mt-0.5">"${escapeHTML(w.example)}"</div>` : ''}
+          </td>
+          <td class="py-3 px-4 text-right space-x-1">
+            <button onclick="openVocabModal('edit', '${w.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">Sửa</button>
+            <button onclick="confirmDeleteVocab('${w.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CRUD OPERATIONS: TEST, PART, VOCABULARY
+    // =========================================================================
+    function openTestModal(mode, testId = null) {
+      appState.editingTestId = mode === 'edit' ? testId : null;
+      const title = document.getElementById('testModalTitle');
+      const input = document.getElementById('inputTestName');
+      const autoWrap = document.getElementById('autoCreatePartsWrap');
+
+      if (mode === 'edit') {
+        const test = appState.tests.find(t => t.id === testId);
+        title.textContent = 'Đổi tên bộ Test';
+        input.value = test ? test.name : '';
+        autoWrap.classList.add('hidden');
+      } else {
+        title.textContent = 'Thêm bộ Test mới';
+        input.value = `ETS 2024 - Test ${appState.tests.length + 1}`;
+        autoWrap.classList.remove('hidden');
+      }
+
+      document.getElementById('testModal').classList.remove('hidden');
+      input.focus();
+    }
+
+    function saveTestModal() {
+      const name = document.getElementById('inputTestName').value.trim();
+      if (!name) {
+        showToast('Vui lòng nhập tên bộ Test!', true);
+        return;
+      }
+
+      if (appState.editingTestId) {
+        const test = appState.tests.find(t => t.id === appState.editingTestId);
+        if (test) test.name = name;
+        showToast('Đã cập nhật tên bộ Test');
+      } else {
+        const newTestId = 'test-' + Date.now();
+        const autoParts = document.getElementById('chkAutoParts').checked;
+        const defaultParts = autoParts ? [
+          { id: newTestId + '-p1', name: 'Part 1: Photographs', description: 'Từ vựng mô tả tranh', words: [] },
+          { id: newTestId + '-p2', name: 'Part 2: Question - Response', description: 'Từ vựng hỏi đáp', words: [] },
+          { id: newTestId + '-p3', name: 'Part 3: Conversations', description: 'Từ vựng hội thoại ngắn', words: [] },
+          { id: newTestId + '-p4', name: 'Part 4: Talks', description: 'Từ vựng bài nói chuyện ngắn', words: [] },
+          { id: newTestId + '-p5', name: 'Part 5: Incomplete Sentences', description: 'Từ vựng hoàn thành câu', words: [] },
+          { id: newTestId + '-p6', name: 'Part 6: Text Completion', description: 'Từ vựng hoàn thành đoạn văn', words: [] },
+          { id: newTestId + '-p7', name: 'Part 7: Reading Comprehension', description: 'Từ vựng đọc hiểu', words: [] }
+        ] : [
+          { id: newTestId + '-p1', name: 'Part 1: General Vocabulary', description: 'Danh sách từ vựng', words: [] }
+        ];
+
+        appState.tests.push({
+          id: newTestId,
+          name,
+          expanded: true,
+          parts: defaultParts
+        });
+        selectPart(newTestId, defaultParts[0].id);
+        showToast(`Đã tạo bộ "${name}"`);
+      }
+
+      closeModal('testModal');
+      renderSidebar();
+      updateActivePartHeader();
+    }
+
+    function confirmDeleteTest(testId) {
+      const test = appState.tests.find(t => t.id === testId);
+      if (!test) return;
+      document.getElementById('delModalTitle').textContent = 'Xóa bộ Test?';
+      document.getElementById('delModalMsg').textContent = `Bạn có chắc muốn xóa "${test.name}" cùng toàn bộ các Part và từ vựng bên trong?`;
+      document.getElementById('btnConfirmDelete').onclick = () => {
+        appState.tests = appState.tests.filter(t => t.id !== testId);
+        if (appState.activeTestId === testId && appState.tests.length > 0) {
+          const firstTest = appState.tests[0];
+          selectPart(firstTest.id, firstTest.parts[0]?.id || null);
+        } else {
+          renderSidebar();
+          updateActivePartHeader();
+        }
+        closeModal('confirmDeleteModal');
+        showToast('Đã xóa bộ Test');
+      };
+      document.getElementById('confirmDeleteModal').classList.remove('hidden');
+    }
+
+    function openPartModal(mode, testId, partId = null) {
+      appState.targetTestIdForPart = testId;
+      appState.editingPartId = mode === 'edit' ? partId : null;
+      const test = appState.tests.find(t => t.id === testId);
+
+      document.getElementById('partModalSubtitle').textContent = `Thuộc bộ Test: ${test ? test.name : ''}`;
+      const nameInput = document.getElementById('inputPartName');
+      const descInput = document.getElementById('inputPartDesc');
+
+      if (mode === 'edit' && test) {
+        const part = test.parts.find(p => p.id === partId);
+        document.getElementById('partModalTitle').textContent = 'Chỉnh sửa Part';
+        nameInput.value = part ? part.name : '';
+        descInput.value = part ? part.description : '';
+      } else {
+        document.getElementById('partModalTitle').textContent = 'Thêm Part mới';
+        nameInput.value = `Part ${(test ? test.parts.length : 0) + 1}`;
+        descInput.value = '';
+      }
+
+      document.getElementById('partModal').classList.remove('hidden');
+      nameInput.focus();
+    }
+
+    function savePartModal() {
+      const test = appState.tests.find(t => t.id === appState.targetTestIdForPart);
+      if (!test) return;
+
+      const name = document.getElementById('inputPartName').value.trim();
+      const desc = document.getElementById('inputPartDesc').value.trim();
+      if (!name) {
+        showToast('Vui lòng nhập tên Part!', true);
+        return;
+      }
+
+      if (appState.editingPartId) {
+        const part = test.parts.find(p => p.id === appState.editingPartId);
+        if (part) {
+          part.name = name;
+          part.description = desc;
+        }
+        showToast('Đã cập nhật thông tin Part');
+      } else {
+        const newPartId = 'part-' + Date.now();
+        test.parts.push({
+          id: newPartId,
+          name,
+          description: desc,
+          words: []
+        });
+        selectPart(test.id, newPartId);
+        showToast(`Đã thêm "${name}"`);
+      }
+
+      closeModal('partModal');
+      renderSidebar();
+      updateActivePartHeader();
+    }
+
+    function confirmDeletePart(testId, partId) {
+      const test = appState.tests.find(t => t.id === testId);
+      const part = test?.parts.find(p => p.id === partId);
+      if (!part) return;
+
+      document.getElementById('delModalTitle').textContent = 'Xóa Part?';
+      document.getElementById('delModalMsg').textContent = `Xóa "${part.name}" (${part.words.length} từ vựng) khỏi ${test.name}?`;
+      document.getElementById('btnConfirmDelete').onclick = () => {
+        test.parts = test.parts.filter(p => p.id !== partId);
+        if (appState.activePartId === partId) {
+          selectPart(test.id, test.parts[0]?.id || null);
+        } else {
+          renderSidebar();
+        }
+        closeModal('confirmDeleteModal');
+        showToast('Đã xóa Part');
+      };
+      document.getElementById('confirmDeleteModal').classList.remove('hidden');
+    }
+
+    function openVocabModal(mode, vocabId = null) {
+      const test = getActiveTest();
+      const part = getActivePart();
+      if (!test || !part) {
+        showToast('Vui lòng chọn một Part trước khi thêm từ!', true);
+        return;
+      }
+
+      appState.editingVocabId = mode === 'edit' ? vocabId : null;
+      document.getElementById('vocabModalTarget').textContent = `${test.name} › ${part.name}`;
+
+      if (mode === 'edit') {
+        const w = part.words.find(item => item.id === vocabId);
+        document.getElementById('vocabModalTitle').textContent = 'Chỉnh sửa từ vựng';
+        document.getElementById('inputVocabWord').value = w.word;
+        document.getElementById('inputVocabPos').value = w.pos || '(n)';
+        document.getElementById('inputVocabPhonetic').value = w.phonetic || '';
+        document.getElementById('inputVocabMeaning').value = w.meaning;
+        document.getElementById('inputVocabExample').value = w.example || '';
+      } else {
+        document.getElementById('vocabModalTitle').textContent = 'Thêm từ vựng mới';
+        document.getElementById('inputVocabWord').value = '';
+        document.getElementById('inputVocabPos').value = '(n)';
+        document.getElementById('inputVocabPhonetic').value = '';
+        document.getElementById('inputVocabMeaning').value = '';
+        document.getElementById('inputVocabExample').value = '';
+      }
+
+      document.getElementById('vocabModal').classList.remove('hidden');
+      document.getElementById('inputVocabWord').focus();
+    }
+
+    function saveVocabModal() {
+      const part = getActivePart();
+      if (!part) return;
+
+      const word = document.getElementById('inputVocabWord').value.trim();
+      const pos = document.getElementById('inputVocabPos').value;
+      const phonetic = document.getElementById('inputVocabPhonetic').value.trim();
+      const meaning = document.getElementById('inputVocabMeaning').value.trim();
+      const example = document.getElementById('inputVocabExample').value.trim();
+
+      if (!word || !meaning) {
+        showToast('Vui lòng nhập đầy đủ Từ tiếng Anh và Nghĩa tiếng Việt!', true);
+        return;
+      }
+
+      if (appState.editingVocabId) {
+        const target = part.words.find(w => w.id === appState.editingVocabId);
+        if (target) {
+          Object.assign(target, { word, pos, phonetic, meaning, example });
+        }
+        showToast(`Đã cập nhật từ "${word}"`);
+      } else {
+        part.words.unshift({
+          id: 'w-' + Date.now(),
+          word,
+          pos,
+          phonetic,
+          meaning,
+          example
+        });
+        showToast(`Đã thêm từ "${word}"`);
+      }
+
+      closeModal('vocabModal');
+      renderSidebar();
+      updateActivePartHeader();
+      renderManageTable();
+      restartPartQuiz();
+      initPartFlashcards();
+    }
+
+    function confirmDeleteVocab(vocabId) {
+      const part = getActivePart();
+      const w = part?.words.find(item => item.id === vocabId);
+      if (!w) return;
+
+      document.getElementById('delModalTitle').textContent = 'Xóa từ vựng?';
+      document.getElementById('delModalMsg').textContent = `Bạn có chắc muốn xóa từ "${w.word}" (${w.meaning}) khỏi ${part.name}?`;
+      document.getElementById('btnConfirmDelete').onclick = () => {
+        part.words = part.words.filter(item => item.id !== vocabId);
+        closeModal('confirmDeleteModal');
+        renderSidebar();
+        updateActivePartHeader();
+        renderManageTable();
+        restartPartQuiz();
+        initPartFlashcards();
+        showToast(`Đã xóa từ "${w.word}"`);
+      };
+      document.getElementById('confirmDeleteModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // BULK IMPORT & JSON EXPORT/IMPORT
+    // =========================================================================
+    function openBulkImportModal(preselectActive = false) {
+      const testSelect = document.getElementById('importTestSelect');
+      testSelect.innerHTML = appState.tests.map(t =>
+        `<option value="${t.id}">${escapeHTML(t.name)}</option>`
+      ).join('') + `<option value="__new__">+ Tạo bộ Test mới...</option>`;
+
+      if (preselectActive && appState.activeTestId) {
+        testSelect.value = appState.activeTestId;
+      }
+
+      onImportTestChange(preselectActive ? appState.activePartId : null);
+      document.getElementById('bulkImportTextarea').value = '';
+      document.getElementById('chkImportOverwrite').checked = false;
+      document.getElementById('bulkImportModal').classList.remove('hidden');
+    }
+
+    function onImportTestChange(preselectPartId = null) {
+      const testVal = document.getElementById('importTestSelect').value;
+      const newTestInput = document.getElementById('importNewTestName');
+      const partSelect = document.getElementById('importPartSelect');
+
+      if (testVal === '__new__') {
+        newTestInput.classList.remove('hidden');
+        partSelect.innerHTML = `<option value="__new__">+ Tạo Part mới...</option>`;
+        onImportPartChange();
+      } else {
+        newTestInput.classList.add('hidden');
+        const test = appState.tests.find(t => t.id === testVal);
+        partSelect.innerHTML = (test ? test.parts : []).map(p =>
+          `<option value="${p.id}">${escapeHTML(p.name)}</option>`
+        ).join('') + `<option value="__new__">+ Tạo Part mới...</option>`;
+
+        if (preselectPartId && test?.parts.some(p => p.id === preselectPartId)) {
+          partSelect.value = preselectPartId;
+        }
+        onImportPartChange();
+      }
+    }
+
+    function onImportPartChange() {
+      const partVal = document.getElementById('importPartSelect').value;
+      const newPartInput = document.getElementById('importNewPartName');
+      if (partVal === '__new__') {
+        newPartInput.classList.remove('hidden');
+      } else {
+        newPartInput.classList.add('hidden');
+      }
+    }
+
+    function fillImportSample() {
+      document.getElementById('bulkImportTextarea').value = [
+        'Collaborate | (v) | /kəˈlæb.ə.reɪt/ | Hợp tác, cộng tác | Our marketing team will collaborate with external designers.',
+        'Discrepancy | (n) | /dɪˈskrep.ən.si/ | Sự khác biệt, sự sai lệch | There is a slight discrepancy between the two invoices.',
+        'Proficient | (adj) | /prəˈfɪʃ.ənt/ | Thành thạo, giỏi | Candidates must be proficient in spreadsheet software.',
+        'Expedite | (v) | /ˈek.spə.daɪt/ | Xúc tiến, đẩy nhanh tiến độ | We paid extra to expedite the international shipment.',
+        'Unanimous | (adj) | /juːˈnæn.ə.məs/ | Nhất trí, đồng lòng | The board reached a unanimous decision to expand.'
+      ].join('\n');
+    }
+
+    function loadTextFileIntoImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('bulkImportTextarea').value = e.target.result;
+        showToast(`Đã nạp nội dung từ file "${file.name}"`);
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    function parseDelimitedLines(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+
+      lines.forEach((line, index) => {
+        if (index === 0 && /^(word|từ vựng|english)/i.test(line)) return;
+
+        let cols = [];
+        if (line.includes('|')) {
+          cols = line.split('|').map(c => c.trim());
+        } else if (line.includes('\t')) {
+          cols = line.split('\t').map(c => c.trim());
+        } else if (line.includes(';')) {
+          cols = line.split(';').map(c => c.trim());
+        } else if (line.includes(',')) {
+          cols = line.split(',').map(c => c.trim());
+        } else if (line.includes('-')) {
+          const idx = line.indexOf('-');
+          cols = [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+        }
+
+        if (cols.length >= 2 && cols[0]) {
+          if (cols.length === 2) {
+            const posMatch = cols[1].match(/^(\([^)]+\))\s*(.*)$/);
+            parsed.push({
+              id: 'w-' + Date.now() + '-' + index,
+              word: cols[0],
+              pos: posMatch ? posMatch[1] : '(vocab)',
+              phonetic: '',
+              meaning: posMatch ? posMatch[2] : cols[1],
+              example: ''
+            });
+          } else if (cols.length === 3) {
+            parsed.push({
+              id: 'w-' + Date.now() + '-' + index,
+              word: cols[0],
+              pos: cols[1] || '(vocab)',
+              phonetic: '',
+              meaning: cols[2],
+              example: ''
+            });
+          } else {
+            parsed.push({
+              id: 'w-' + Date.now() + '-' + index,
+              word: cols[0],
+              pos: cols[1] || '(vocab)',
+              phonetic: cols[2] || '',
+              meaning: cols[3] || cols[2] || '',
+              example: cols[4] || ''
+            });
+          }
+        }
+      });
+
+      return parsed;
+    }
+
+    function executeBulkImport() {
+      const rawText = document.getElementById('bulkImportTextarea').value;
+      const newWords = parseDelimitedLines(rawText);
+
+      if (newWords.length === 0) {
+        showToast('Không tìm thấy dòng từ vựng hợp lệ nào! Hãy kiểm tra định dạng ngăn cách.', true);
+        return;
+      }
+
+      let testId = document.getElementById('importTestSelect').value;
+      let targetTest = null;
+
+      if (testId === '__new__') {
+        const newTestName = document.getElementById('importNewTestName').value.trim();
+        if (!newTestName) {
+          showToast('Vui lòng nhập tên bộ Test mới!', true);
+          return;
+        }
+        testId = 'test-' + Date.now();
+        targetTest = { id: testId, name: newTestName, expanded: true, parts: [] };
+        appState.tests.push(targetTest);
+      } else {
+        targetTest = appState.tests.find(t => t.id === testId);
+      }
+
+      let partId = document.getElementById('importPartSelect').value;
+      let targetPart = null;
+
+      if (partId === '__new__') {
+        const newPartName = document.getElementById('importNewPartName').value.trim();
+        if (!newPartName) {
+          showToast('Vui lòng nhập tên Part mới!', true);
+          return;
+        }
+        partId = 'part-' + Date.now();
+        targetPart = { id: partId, name: newPartName, description: 'Bộ từ vựng được import hàng loạt', words: [] };
+        targetTest.parts.push(targetPart);
+      } else {
+        targetPart = targetTest.parts.find(p => p.id === partId);
+      }
+
+      const overwrite = document.getElementById('chkImportOverwrite').checked;
+      if (overwrite) {
+        targetPart.words = newWords;
+      } else {
+        targetPart.words.push(...newWords);
+      }
+
+      closeModal('bulkImportModal');
+      selectPart(targetTest.id, targetPart.id);
+      showToast(`Đã import thành công ${newWords.length} từ vựng vào ${targetTest.name} › ${targetPart.name}!`);
+    }
+
+    function exportAllJSON() {
+      const dataStr = JSON.stringify(appState.tests, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TOEIC_Vocab_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file sao lưu JSON thành công');
+    }
+
+    function importAllJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid format');
+          appState.tests = parsed;
+          const firstTest = appState.tests[0];
+          const firstPart = firstTest.parts[0];
+          selectPart(firstTest.id, firstPart ? firstPart.id : null);
+          showToast(`Đã khôi phục ${parsed.length} bộ Test từ file JSON!`);
+        } catch (err) {
+          showToast('File JSON không đúng định dạng dữ liệu TOEIC Vocab Master!', true);
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // ĐỒNG BỘ LƯU TRỮ TỰ ĐỘNG SAU MỌI THAO TÁC CRUD / IMPORT
+    // =========================================================================
+    const _origRenderSidebar = renderSidebar;
+    renderSidebar = function () {
+      persistTests();
+      _origRenderSidebar();
+    };
+  </script>
+<script>
+/* ===== PART 7 - ETS 2026 TEST 10 (dán ngay trước </body>) ===== */
+(function () {
+  const RAW = `score a triumph|(phr.) giành thắng lợi lớn, đạt thành tựu vang dội
+award|(v / n) trao tặng / giải thưởng
+merit|(n) thành tích xuất sắc, công trạng
+regard as|(phr. v) xem như, coi là
+honour / honor|(n) vinh dự, danh hiệu cao quý
+qualify for|(phr. v) đủ điều kiện (nhận giải, tham gia)
+criteria|(n, số nhiều) các tiêu chí, tiêu chuẩn đánh giá
+timely access|(n. phr.) khả năng tiếp cận kịp thời
+superior|(adj) vượt trội, ưu việt
+outcome|(n) kết quả, đầu ra
+extensive|(adj) sâu rộng, toàn diện, quy mô lớn
+exceptional|(adj) xuất sắc, phi thường
+board of directors|(n. phr.) hội đồng quản trị
+consistently|(adv) nhất quán, liên tục, đều đặn
+demonstrate|(v) thể hiện, chứng minh
+dedication|(n) sự cống hiến, tận tâm
+recognise / recognize|(v) công nhận, ghi nhận, vinh danh
+outstanding|(adj) nổi bật, xuất sắc
+facility|(n) cơ sở, thiết bị, tòa nhà
+commitment|(n) cam kết, sự tận tâm
+well-being|(n) sức khỏe, sự an lành, phúc lợi
+at the forefront of|(idiom) đi đầu trong, ở vị trí trọng tâm
+strive to + [V]|(v) nỗ lực, phấn đấu làm gì
+endeavour / endeavor|(n / v) nỗ lực, cố gắng / nỗ lực thực hiện
+custom-tailored|(adj) được thiết kế riêng, tùy chỉnh theo nhu cầu
+various|(adj) đa dạng, nhiều loại khác nhau
+found|(v) thành lập
+start-up|(n) công ty khởi nghiệp
+compete with|(phr. v) cạnh tranh với
+crowded field|(n. phr.) lĩnh vực cạnh tranh cao, thị trường bão hòa
+subsequently|(adv) sau đó, về sau
+leader in the industry|(n. phr.) đơn vị dẫn đầu trong ngành
+cross-trained|(adj) được đào tạo chéo (làm được nhiều mảng)
+aspect|(n) khía cạnh, mặt
+on tight deadlines|(phr.) trong thời hạn gấp rút, tiến độ chặt chẽ
+online retailer|(n. phr.) nhà bán lẻ trực tuyến
+rapidly expand|(v. phr.) mở rộng nhanh chóng
+assist|(v) hỗ trợ, giúp đỡ (trang trọng hơn help)
+capability|(n) năng lực, khả năng đáp ứng
+specifically|(adv) cụ thể là
+newly hired|(adj) mới được tuyển dụng
+customer-service agent|(n. phr.) nhân viên chăm sóc khách hàng
+handle calls|(v. phr.) xử lý, tiếp nhận cuộc gọi
+meet the needs of|(phr.) đáp ứng nhu cầu của
+client testimonial|(n. phr.) lời nhận xét, đánh giá thực tế từ khách hàng
+exhibit|(v / n) trưng bày, triển lãm / vật trưng bày
+recycled materials|(n. phr.) vật liệu tái chế
+sculptor|(n) nhà điêu khắc
+embrace|(v) đón nhận, hưởng ứng nhiệt tình
+exhibition|(n) buổi triển lãm
+run|(v) diễn ra, kéo dài (sự kiện, triển lãm)
+park bench|(n. phr.) ghế dài trong công viên
+cardboard shipping box|(n. phr.) thùng các-tông đóng hàng
+innovatively|(adv) một cách sáng tạo, đổi mới
+combine [A] with [B]|(v. phr.) kết hợp A với B
+commercially made|(adj) được sản xuất thương mại (hàng loạt)
+recyclable|(adj) có thể tái chế được
+building materials|(n. phr.) vật liệu xây dựng
+life-size|(adj) có kích thước bằng người/vật thật
+imitation|(n) bản mô phỏng, đồ làm giống thật
+cubicle|(n) buồng làm việc nhỏ có vách ngăn
+partition|(n) vách ngăn
+recovered materials|(n. phr.) vật liệu thu hồi, tái sử dụng được
+by means of|(phr.) bằng cách, thông qua
+synthetic|(adj) nhân tạo, tổng hợp
+highlight|(v) làm nổi bật, nhấn mạnh
+take on a new purpose|(phr.) mang một mục đích, công dụng mới
+perimeter|(n) chu vi, ranh giới xung quanh
+installation|(n) tác phẩm nghệ thuật sắp đặt
+progress|(v) tiến triển, tiếp diễn
+venue|(n) địa điểm tổ chức sự kiện
+in a different sense|(phr.) theo một nghĩa khác
+dismantle|(v) tháo dỡ
+transport|(v) vận chuyển
+shred|(v) cắt nhỏ, xé vụn
+transform into|(phr. v) biến đổi, chuyển hóa thành
+waterproof curtain|(n. phr.) rèm chống thấm nước
+admission|(n) phí vào cửa, sự cho phép vào cửa
+on view|(phr.) đang được trưng bày
+landscaping|(n) thiết kế, cải tạo và chăm sóc cảnh quan, sân vườn
+residences|(n) nơi ở, nhà ở, tư dinh (trang trọng)
+customizing / customization|(n) sự tùy chỉnh theo yêu cầu riêng
+punctuality|(n) sự đúng giờ, tính đúng hẹn
+fare|(n / v) giá vé (máy bay, tàu, xe...); làm ăn / xoay xở ra sao
+budget report|(n) báo cáo ngân sách
+submit|(v) nộp, trình (tài liệu, báo cáo)
+estimate|(n / v) bản ước tính, dự toán / ước tính
+compile|(v) biên soạn, tổng hợp (dữ liệu, báo cáo)
+performance update|(n) bản cập nhật hiệu suất
+double-check|(v) kiểm tra lại kỹ lưỡng
+willing to + [V]|(adj) sẵn lòng, sẵn sàng làm gì
+stop by|(phr. v) ghé qua, tạt qua
+extremely|(adv) cực kỳ, vô cùng, hết sức
+vary|(v) thay đổi, khác nhau, biến thiên
+volume|(n) khối lượng / lưu lượng; âm lượng; tập/quyển; thể tích
+met|(v - quá khứ/PP của meet) đáp ứng (tiêu chuẩn, hạn chót); đã gặp/họp; chi trả
+portion|(n) phần, khẩu phần, tỷ phần
+sound|(adj) hợp lý, đáng tin cậy, vững chắc
+tricky|(adj) khó nhằn, rắc rối, lắt léo
+in the event that + [mệnh đề]|(phr.) trong trường hợp (nếu... xảy ra)
+in the middle of + [N / V-ing]|(phr.) đang làm dở việc gì
+in the meantime|(adv) trong lúc chờ đợi, trong khoảng thời gian đó
+lifeguard duty|(n. phr.) ca trực cứu hộ
+fill in for|(phr. v) làm thay, trực thay cho ai
+several times|(phr.) vài lần, nhiều lần
+reopening|(n) việc mở cửa trở lại
+pass|(v) qua đi, tan (thời tiết xấu, cơn mưa)
+policy|(n) chính sách, quy định
+contract|(n) hợp đồng
+supply [A] with [B]|(v. phr.) cung cấp cho A cái gì (nhân sự, thiết bị)
+equipment shed|(n. phr.) nhà kho/láng chứa thiết bị
+clean up|(phr. v) dọn dẹp sạch sẽ
+straighten up|(phr. v) sắp xếp gọn gàng, ngăn nắp
+pool supplies|(n. phr.) vật tư, dụng cụ hồ bơi
+go ahead|(phr. v) cứ tiến hành, cứ làm đi
+close things up|(phr. v) đóng cửa, thu dọn kết thúc ca
+spotless|(adj) sạch bong, không tì vết
+possibility|(n) khả năng, sự có thể xảy ra; phương án tiềm năng`;
+
+  const P7_ID = 'ets2026-t10-p7';
+  const part = {
+    id: P7_ID,
+    name: 'Part 7: Reading Comprehension',
+    description: 'Bộ từ vựng trọng tâm ETS 2026 Test 10 - Part 7 (đã nhúng sẵn, có Trắc nghiệm + Flashcard).',
+    words: buildWordsFromTabList(RAW.split('\n').map(l => l.replace('|', '\t')).join('\n'), 'w26-t10-p7')
+  };
+
+  let t10 = appState.tests.find(t => t.id === 'ets-2026-t10');
+  if (!t10) {
+    t10 = { id: 'ets-2026-t10', name: 'ETS 2026 - Test 10', expanded: true, parts: [] };
+    appState.tests.push(t10);
+  }
+  const old = t10.parts.find(p => p.id === P7_ID);
+  if (old) { old.words = part.words; old.name = part.name; old.description = part.description; }
+  else t10.parts.push(part);
+  persistTests();
+})();
+</script>
+
+<script>
+/* ===== PART 6 - ETS 2026 TEST 9 ===== */
+(function () {
+  const RAW = `focus on|(phr.v) Tập trung vào
+furniture|(n) Đồ nội thất, đồ gỗ
+design|(n/v) Thiết kế
+through|(prep) Xuyên suốt, đến hết (một khoảng thời gian)
+product|(n) Sản phẩm
+craft|(v) Chế tác, làm thủ công
+highlight|(v) Làm nổi bật, nhấn mạnh
+beauty|(n) Vẻ đẹp
+natural|(adj) Tự nhiên
+textile|(n) Hàng dệt may, vải vóc
+wood|(n) Gỗ
+environment|(n) Môi trường
+light|(n/adj) Ánh sáng / nhẹ
+small knot|(n) Mắt gỗ nhỏ
+tiny|(adj) Nhỏ xíu, tí hon
+nick|(n) Vết sứt nhỏ, vết khía nhẹ
+color variation|(n) Sự biến thiên màu sắc, sự khác biệt về màu
+imperfection|(n) Điểm không hoàn hảo, khuyết điểm
+maintain|(v) Duy trì
+maintenance|(n) Sự bảo trì, bảo dưỡng
+value|(n) Giá trị
+item|(n) Món đồ, mặt hàng
+unique|(adj) Độc đáo, duy nhất
+latest|(adj) Mới nhất
+collection|(n) Bộ sưu tập
+feature|(v/n) Có đặc điểm là, giới thiệu / đặc điểm, tính năng
+wall-mounted|(adj) Gắn tường, treo tường
+oak|(n) Gỗ sồi
+shelving system|(n) Hệ thống kệ/giá đỡ
+narrow|(adj) Hẹp
+rail|(n) Thanh ray, thanh ngang
+support|(v) Đỡ, nâng đỡ, hỗ trợ
+shelf|(n) Kệ, giá
+cabinet|(n) Tủ
+drawer|(n) Ngăn kéo
+even|(adv) Thậm chí
+desktop|(n) Mặt bàn
+create|(v) Tạo ra
+customizable|(adj) Có thể tùy chỉnh
+free up|(phr.v) Giải phóng (không gian, thời gian)
+floor space|(n) Diện tích sàn, không gian sàn
+moreover|(adv) Hơn nữa, ngoài ra
+nevertheless|(adv) Tuy nhiên, dù vậy
+on the contrary|(phr) Trái lại, ngược lại
+regardless|(adv) Bất kể, không quan tâm đến
+carry|(v) Có bán, bày bán (mặt hàng tại cửa hàng)
+urban center|(n) Trung tâm đô thị, thành thị
+country|(n) Quốc gia, đất nước
+retail|(n/v/adj) Bán lẻ
+retailing|(n) Ngành bán lẻ, hoạt động bán lẻ
+retailer|(n) Nhà bán lẻ, cửa hàng bán lẻ
+be interested in|(adj) Quan tâm đến, hứng thú với
+offer|(v) Cung cấp, bày bán
+contact|(v) Liên hệ
+sales director|(n) Giám đốc kinh doanh / giám đốc bán hàng
+care for|(phr.v) Chăm sóc, bảo quản
+rice cooker|(n) Nồi cơm điện
+clean|(v) Làm sạch, vệ sinh
+detach|(v) Tháo rời, rút ra
+power cord|(n) Dây nguồn, dây điện
+electrical outlet|(n) Ổ cắm điện
+make sure|(phr) Đảm bảo, chắc chắn rằng
+completely|(adv) Hoàn toàn
+cool down|(phr.v) Nguội đi, hạ nhiệt
+component|(n) Bộ phận, thành phần, linh kiện
+vehicle|(n) Phương tiện giao thông, xe cộ
+appliance|(n) Thiết bị gia dụng
+ingredient|(n) Nguyên liệu, thành phần
+remove|(v) Tháo ra, lấy ra
+detachable|(adj) Có thể tháo rời
+pot|(n) Nồi, lòng nồi
+hand-wash|(v) Rửa bằng tay
+soapy water|(n) Nước xà phòng
+along with|(prep) Cùng với
+lid|(n) Nắp, vung nồi
+rice paddle|(n) Muôi xới cơm
+note|(v) Lưu ý, chú ý
+dishwasher safe|(adj) An toàn khi rửa bằng máy rửa bát
+nonstick|(adj) Chống dính
+surface|(n) Bề mặt
+damage|(v/n) Làm hư hại, làm hỏng / thiệt hại
+abrasive|(adj) Có tính mài mòn, thô ráp
+cleaner|(n) Chất tẩy rửa, dụng cụ vệ sinh
+rather than|(conj/prep) Thay vì
+scrape off|(phr.v) Cạo sạch, cạo bỏ
+tough|(adj) Cứng đầu, khó làm sạch, dai
+residue|(n) Cặn bẩn, vết bám còn sót lại
+soak|(v) Ngâm (trong nước)
+soft brush|(n) Bàn chải mềm
+sponge|(n) Miếng bọt biển
+utensil|(n) Dụng cụ (nhà bếp, vệ sinh)
+purchase|(n/v) Việc mua hàng / mua
+separately|(adv) Riêng biệt, riêng lẻ
+exterior|(n) Phần bên ngoài, vỏ ngoài
+submerge|(v) Nhúng chìm, ngâm ngập (trong nước)
+gently|(adv) Nhẹ nhàng
+wipe down|(phr.v) Lau sạch, lau chùi
+damp|(adj) Ẩm, hơi ướt
+cloth|(n) Khăn lau, miếng vải
+instead|(adv) Thay vào đó
+meanwhile|(adv) Trong khi đó
+in that case|(phr) Trong trường hợp đó
+sketch|(n/v) Bản phác thảo / phác thảo
+attachment|(n) Tệp đính kèm, tài liệu đính kèm
+attach|(v) Đính kèm
+dear|(adj) Kính gửi
+entrust|(v) Giao phó, tin tưởng giao cho
+business|(n) Doanh nghiệp, công việc kinh doanh
+take notes|(phr) Ghi chép, ghi chú
+during|(prep) Trong suốt (khoảng thời gian)
+business value|(n) Giá trị cốt lõi / giá trị kinh doanh
+convey|(v) Truyền tải, thể hiện
+extent|(n) Mức độ, phạm vi
+extend|(v) Mở rộng, kéo dài
+extensive|(adj) Rộng rãi, toàn diện, chi tiết
+extensively|(adv) Một cách rộng rãi, sâu rộng
+represent|(v) Đại diện cho, thể hiện
+slightly|(adv) Hơi, một chút
+different|(adj) Khác biệt
+someone|(pronoun) Ai đó, một người nào đó
+mine|(pronoun) Của tôi
+theirs|(pronoun) Của họ
+each|(pronoun/det) Mỗi cái, từng cái
+classic|(adj) Cổ điển, kinh điển
+timeless|(adj) Vượt thời gian, không bao giờ lỗi mốt
+look|(n) Vẻ ngoài, phong cách, diện mạo
+while|(conj) Trong khi
+minimalist|(adj) Tối giản
+modern|(adj) Hiện đại
+impression|(n) Ấn tượng
+trustworthiness|(n) Sự đáng tin cậy
+precision|(n) Sự chính xác, độ chuẩn xác
+memorable|(adj) Đáng nhớ, khó quên
+costly|(adj) Tốn kém, đắt đỏ
+recommend|(v) Đề xuất, khuyên dùng
+initially|(adv) Ban đầu
+once|(conj) Một khi
+review|(v/n) Xem lại, đánh giá / sự xem xét
+change|(n/v) Sự thay đổi / thay đổi
+if any|(phr) Nếu có
+look forward to|(phr.v) Mong đợi, mong chờ
+research|(v/n) Nghiên cứu
+publicize|(v) Công bố, quảng bá rộng rãi
+demonstrate|(v) Chứng minh, minh họa, trình bày
+finalize|(v) Hoàn thiện, chốt
+best regards|(phr) Trân trọng
+owner|(n) Chủ sở hữu
+athletic footwear|(n) Giày dép thể thao
+announce|(v) Công bố, thông báo
+acquisition|(n) Sự mua lại, sự sáp nhập
+amount|(n) Số tiền, khoản tiền
+external|(adj) Bên ngoài
+arbitrary|(adj) Tùy ý, võ đoán
+indivisible|(adj) Không thể chia cắt
+undisclosed|(adj) Không được tiết lộ, bí mật
+come as no surprise|(phr) Không gây bất ngờ
+shoe industry|(n) Ngành công nghiệp giày dép
+insider|(n) Người trong cuộc
+speculate|(v) Đoán già đoán non, suy đoán
+financial challenge|(n) Thách thức tài chính, khó khăn tài chính
+trade|(n/v) Thương mại, giao dịch / buôn bán
+closure|(n) Sự đóng cửa
+appointment|(n) Cuộc hẹn, sự bổ nhiệm
+be part of|(phr) Là một phần của
+deal|(n) Thỏa thuận, thương vụ
+include|(prep/v) Bao gồm
+flagship store|(n) Cửa hàng chủ lực, cửa hàng flagship
+fate|(n) Số phận, tương lai
+found|(v) Thành lập
+take advantage of|(phr) Tận dụng, lợi dụng
+location|(n) Địa điểm, cơ sở
+express|(v) Bày tỏ, thể hiện
+enthusiasm|(n) Sự nhiệt tình, niềm hào hứng
+iconic|(adj) Mang tính biểu tượng
+design house|(n) Nhà thiết kế, hãng thiết kế
+portfolio|(n) Danh mục đầu tư, danh mục sản phẩm/dịch vụ
+reliably|(adv) Một cách đáng tin cậy
+traditional|(adj) Truyền thống
+add|(v) Thêm vào, đóng góp thêm`;
+
+  const P6_ID = 'ets2026-t9-p6';
+  const words = buildWordsFromTabList(RAW.split('\n').map(l => l.replace('|', '\t')).join('\n'), 'w26-t9-p6');
+  const part = {
+    id: P6_ID,
+    name: 'Part 6: Text Completion',
+    description: 'Bộ ' + words.length + ' từ vựng trọng tâm ETS 2026 Test 9 - Part 6 (đã nhúng sẵn, có Trắc nghiệm + Flashcard).',
+    words: words
+  };
+
+  let t9 = appState.tests.find(t => t.id === 'ets-2026-t9');
+  if (!t9) {
+    t9 = { id: 'ets-2026-t9', name: 'ETS 2026 - Test 9', expanded: true, parts: [] };
+    appState.tests.unshift(t9);
+  }
+  const old = t9.parts.find(p => p.id === P6_ID);
+  if (old) { old.words = part.words; old.name = part.name; old.description = part.description; }
+  else t9.parts.push(part);
+  persistTests();
+})();
+</script>
+
+</body>
+</html>
