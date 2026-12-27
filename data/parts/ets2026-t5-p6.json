@@ -1,0 +1,794 @@
+[
+  {
+    "id": "w26-t5-p6-1",
+    "word": "Advisory board",
+    "pos": "(n)",
+    "phonetic": "/ədˈvaɪ.zɚ.i bɔːrd/",
+    "meaning": "Ban cố vấn",
+    "example": "The advisory board meets quarterly to discuss the company's strategy"
+  },
+  {
+    "id": "w26-t5-p6-2",
+    "word": "Experienced",
+    "pos": "(adj)",
+    "phonetic": "/ɪkˈspɪr.i.ənst/",
+    "meaning": "Giàu kinh nghiệm, có tay nghề",
+    "example": "We are looking for an experienced software engineer"
+  },
+  {
+    "id": "w26-t5-p6-3",
+    "word": "Accountant",
+    "pos": "(n)",
+    "phonetic": "/əˈkaʊn.t̬ənt/",
+    "meaning": "Kế toán viên",
+    "example": "Please send these invoices to our accountant for processing"
+  },
+  {
+    "id": "w26-t5-p6-4",
+    "word": "Investor",
+    "pos": "(n)",
+    "phonetic": "/ɪnˈves.tɚ/",
+    "meaning": "Nhà đầu tư",
+    "example": "The startup successfully raised funds from foreign investors"
+  },
+  {
+    "id": "w26-t5-p6-5",
+    "word": "Complimentary",
+    "pos": "(adj)",
+    "phonetic": "/ˌkɑːm.pləˈmen.t̬ɚ.i/",
+    "meaning": "Miễn Phí (dịch vụ/quà tặng đi kèm)",
+    "example": "The hotel offers complimentary breakfast"
+  },
+  {
+    "id": "w26-t5-p6-6",
+    "word": "Complementary",
+    "pos": "(adj)",
+    "phonetic": "/ˌkɑːm.pləˈmen.t̬ɚ.i/",
+    "meaning": "Bổ sung, bù trừ/hỗ trợ lẫn nhau",
+    "example": "The two companies have complementary skills"
+  },
+  {
+    "id": "w26-t5-p6-7",
+    "word": "Shortly",
+    "pos": "(adv)",
+    "phonetic": "/ˈʃɔːrt.li/",
+    "meaning": "Sớm thôi",
+    "example": "The manager will be with you shortly"
+  },
+  {
+    "id": "w26-t5-p6-8",
+    "word": "Satisfy",
+    "pos": "(v)",
+    "phonetic": "/ˈsæt̬.ɪs.faɪ/",
+    "meaning": "Làm hài lòng, đáp ứng",
+    "example": "Our goal is to satisfy our customers' needs"
+  },
+  {
+    "id": "w26-t5-p6-9",
+    "word": "Satisfaction",
+    "pos": "(n)",
+    "phonetic": "/ˌsæt̬.ɪsˈfæk.ʃən/",
+    "meaning": "Sự hài lòng",
+    "example": "Customer satisfaction is our top priority"
+  },
+  {
+    "id": "w26-t5-p6-10",
+    "word": "Satisfied",
+    "pos": "(adj)",
+    "phonetic": "/ˈsæt̬.ɪs.faɪd/",
+    "meaning": "Hài lòng, thỏa mãn",
+    "example": "If you are not satisfied, you can return the product"
+  },
+  {
+    "id": "w26-t5-p6-11",
+    "word": "Dozens of + N (số nhiều)",
+    "pos": "(phr)",
+    "phonetic": "/ˈdʌz.ənz əv/",
+    "meaning": "Hàng chục",
+    "example": "I've sent him dozens of emails"
+  },
+  {
+    "id": "w26-t5-p6-12",
+    "word": "Widely praised / widely acclaimed",
+    "pos": "(collocation)",
+    "phonetic": "/ˈwaɪd.li preɪzd/",
+    "meaning": "Được khen ngợi/đánh giá cao rộng rãi",
+    "example": "The new campaign was widely praised"
+  },
+  {
+    "id": "w26-t5-p6-13",
+    "word": "Respectively",
+    "pos": "(adv)",
+    "phonetic": "/rɪˈspek.tɪv.li/",
+    "meaning": "Lần lượt, tương ứng",
+    "example": "Sales increased by 5% and 8%, respectively"
+  },
+  {
+    "id": "w26-t5-p6-14",
+    "word": "Tightly",
+    "pos": "(adv)",
+    "phonetic": "/ˈtaɪt.li/",
+    "meaning": "Chặt chẽ, sát sao",
+    "example": "Make sure the container is tightly sealed"
+  },
+  {
+    "id": "w26-t5-p6-15",
+    "word": "Novel",
+    "pos": "(n)",
+    "phonetic": "/ˈnɑː.vəl/",
+    "meaning": "Tiểu thuyết",
+    "example": "She is the author of several historical novels"
+  },
+  {
+    "id": "w26-t5-p6-16",
+    "word": "Meet",
+    "pos": "(v)",
+    "phonetic": "/miːt/",
+    "meaning": "Đáp ứng (nhu cầu, tiêu chuẩn)",
+    "example": "We hired more workers to meet the high demand"
+  },
+  {
+    "id": "w26-t5-p6-17",
+    "word": "Following",
+    "pos": "(prep)",
+    "phonetic": "/ˈfɑː.loʊ.ɪŋ/",
+    "meaning": "Sau khi /sau đó/tiếp sau",
+    "example": "Following the presentation, there will be a Q&A session"
+  },
+  {
+    "id": "w26-t5-p6-18",
+    "word": "Then",
+    "pos": "(adv)",
+    "phonetic": "/ðen/",
+    "meaning": "Sau đó",
+    "example": "Review the report carefully, and then send it to the director"
+  },
+  {
+    "id": "w26-t5-p6-19",
+    "word": "Press",
+    "pos": "(n)",
+    "phonetic": "/pres/",
+    "meaning": "Báo chí, truyền thông",
+    "example": "The company will hold a press conference tomorrow"
+  },
+  {
+    "id": "w26-t5-p6-20",
+    "word": "Meet with",
+    "pos": "(v)",
+    "phonetic": "/miːt wɪð/",
+    "meaning": "Gặp gỡ trao đổi với ai đó",
+    "example": "The CEO will meet with the board of directors"
+  },
+  {
+    "id": "w26-t5-p6-21",
+    "word": "Lively",
+    "pos": "(adj)",
+    "phonetic": "/ˈlaɪv.li/",
+    "meaning": "Sôi động, tràn đầy năng lượng, náo nhiệt",
+    "example": "The downtown area has a lively atmosphere"
+  },
+  {
+    "id": "w26-t5-p6-22",
+    "word": "Removable",
+    "pos": "(adj)",
+    "phonetic": "/rɪˈmuː.və.bəl/",
+    "meaning": "Có thể tháo rời, di chuyển được",
+    "example": "This jacket comes with a removable hood"
+  },
+  {
+    "id": "w26-t5-p6-23",
+    "word": "Plentiful",
+    "pos": "(adj)",
+    "phonetic": "/ˈplen.t̬ɪ.fəl/",
+    "meaning": "Dồi dào, phong phú",
+    "example": "Job opportunities are plentiful this year"
+  },
+  {
+    "id": "w26-t5-p6-24",
+    "word": "Current",
+    "pos": "(adj)",
+    "phonetic": "/ˈkɝː.ənt/",
+    "meaning": "Hiện tại",
+    "example": "Please update your profile with your current phone number"
+  },
+  {
+    "id": "w26-t5-p6-25",
+    "word": "Friendly",
+    "pos": "(adj)",
+    "phonetic": "/ˈfrend.li/",
+    "meaning": "Thân thiện",
+    "example": "The staff were incredibly warm and friendly"
+  },
+  {
+    "id": "w26-t5-p6-26",
+    "word": "Timely",
+    "pos": "(adj)",
+    "phonetic": "/ˈtaɪm.li/",
+    "meaning": "Kịp thời",
+    "example": "Thank you for your timely assistance"
+  },
+  {
+    "id": "w26-t5-p6-27",
+    "word": "Lovely",
+    "pos": "(adj)",
+    "phonetic": "/ˈlʌv.li/",
+    "meaning": "Dễ thương, tuyệt vời",
+    "example": "We had a lovely dinner at the restaurant"
+  },
+  {
+    "id": "w26-t5-p6-28",
+    "word": "Neighborhood",
+    "pos": "(n)",
+    "phonetic": "/ˈneɪ.bɚ.hʊd/",
+    "meaning": "Khu phố, xóm giềng",
+    "example": "They moved to a quiet, safe neighborhood"
+  },
+  {
+    "id": "w26-t5-p6-29",
+    "word": "Copy",
+    "pos": "(n)",
+    "phonetic": "/ˈkɑː.pi/",
+    "meaning": "Bản sao, cuốn/bản (đếm được)",
+    "example": "Could you print a copy of the report for me?"
+  },
+  {
+    "id": "w26-t5-p6-30",
+    "word": "By + mốc thời gian",
+    "pos": "(prep)",
+    "phonetic": "/baɪ/",
+    "meaning": "Trước (thời hạn)",
+    "example": "All forms must be submitted by Friday"
+  },
+  {
+    "id": "w26-t5-p6-31",
+    "word": "Be eligible for + N/to V",
+    "pos": "(phr)",
+    "phonetic": "/bi ˈel.ə.dʒə.bəl fɔːr/",
+    "meaning": "Đủ điều kiện / đủ tiêu chuẩn cho cái gì",
+    "example": "Employees are eligible for health benefits"
+  },
+  {
+    "id": "w26-t5-p6-32",
+    "word": "Vacation time",
+    "pos": "(n)",
+    "phonetic": "/veɪˈkeɪ.ʃən taɪm/",
+    "meaning": "Thời gian nghỉ phép",
+    "example": "Check how much vacation time you have left"
+  },
+  {
+    "id": "w26-t5-p6-33",
+    "word": "Employ",
+    "pos": "(v)",
+    "phonetic": "/ɪmˈplɔɪ/",
+    "meaning": "Thuê làm việc, tuyển dụng",
+    "example": "The plant will employ over 500 local residents"
+  },
+  {
+    "id": "w26-t5-p6-34",
+    "word": "Be urged to + V",
+    "pos": "(v)",
+    "phonetic": "/bi ɝːdʒd tu/",
+    "meaning": "Được khuyến khích / thúc giục làm gì",
+    "example": "Passengers are urged to keep their seatbelts fastened"
+  },
+  {
+    "id": "w26-t5-p6-35",
+    "word": "Constructive",
+    "pos": "(adj)",
+    "phonetic": "/kənˈstrʌk.tɪv/",
+    "meaning": "Mang tính xây dựng, có tính đóng góp",
+    "example": "The manager provided constructive feedback"
+  },
+  {
+    "id": "w26-t5-p6-36",
+    "word": "Construct",
+    "pos": "(v)",
+    "phonetic": "/kənˈstrʌkt/",
+    "meaning": "Xây dựng, kiến thiết",
+    "example": "The government plans to construct a new highway"
+  },
+  {
+    "id": "w26-t5-p6-37",
+    "word": "On a regular basis",
+    "pos": "(phr)",
+    "phonetic": "/ɑːn ə ˈreɡ.jə.lɚ ˈbeɪ.sɪs/",
+    "meaning": "Một cách thường xuyên (= regularly)",
+    "example": "Vehicles must be inspected on a regular basis"
+  },
+  {
+    "id": "w26-t5-p6-38",
+    "word": "Farmers market",
+    "pos": "(n)",
+    "phonetic": "/ˈfɑːr.mɚz ˈmɑːr.kɪt/",
+    "meaning": "Chợ nông sản",
+    "example": "I prefer buying vegetables at the farmers market"
+  },
+  {
+    "id": "w26-t5-p6-39",
+    "word": "Operate",
+    "pos": "(v)",
+    "phonetic": "/ˈɑː.pə.reɪt/",
+    "meaning": "Vận hành",
+    "example": "You need training to operate this heavy machinery"
+  },
+  {
+    "id": "w26-t5-p6-40",
+    "word": "Seasonal",
+    "pos": "(adj)",
+    "phonetic": "/ˈsiː.zən.əl/",
+    "meaning": "Theo mùa vụ",
+    "example": "The store hires seasonal workers during holidays"
+  },
+  {
+    "id": "w26-t5-p6-41",
+    "word": "On a seasonal basis",
+    "pos": "(phr)",
+    "phonetic": "/ɑːn ə ˈsiː.zən.əl ˈbeɪ.sɪs/",
+    "meaning": "Theo cơ chế mùa vụ",
+    "example": "The menu is updated on a seasonal basis"
+  },
+  {
+    "id": "w26-t5-p6-42",
+    "word": "Weakness",
+    "pos": "(n)",
+    "phonetic": "/ˈwiːk.nəs/",
+    "meaning": "Điểm yếu, sự suy yếu",
+    "example": "Be prepared to discuss your strengths and weaknesses"
+  },
+  {
+    "id": "w26-t5-p6-43",
+    "word": "Drag down",
+    "pos": "(v)",
+    "phonetic": "/dræɡ daʊn/",
+    "meaning": "Kéo xuống, làm suy giảm",
+    "example": "Poor sales dragged down the overall profits"
+  },
+  {
+    "id": "w26-t5-p6-44",
+    "word": "Sudden",
+    "pos": "(adj)",
+    "phonetic": "/ˈsʌd.ən/",
+    "meaning": "Bất ngờ, đột ngột",
+    "example": "There was a sudden change in the schedule"
+  },
+  {
+    "id": "w26-t5-p6-45",
+    "word": "Surprise",
+    "pos": "(v/n)",
+    "phonetic": "/sɚˈpraɪz/",
+    "meaning": "Làm cho kinh ngạc/bất ngờ",
+    "example": "The results completely surprised the team"
+  },
+  {
+    "id": "w26-t5-p6-46",
+    "word": "Suspect (Suspected)",
+    "pos": "(v)",
+    "phonetic": "/səˈspekt/",
+    "meaning": "Nghi ngờ",
+    "example": "He suspected that the crash was caused by a virus"
+  },
+  {
+    "id": "w26-t5-p6-47",
+    "word": "Enable (Enabled)",
+    "pos": "(v)",
+    "phonetic": "/ɪˈneɪ.bəl/",
+    "meaning": "Cho phép, tạo điều kiện",
+    "example": "The software will enable us to track orders efficiently"
+  },
+  {
+    "id": "w26-t5-p6-48",
+    "word": "One of the + Adj (est) + N (số nhiều)",
+    "pos": "(phr)",
+    "phonetic": "",
+    "meaning": "Một trong những... nhất",
+    "example": "He is one of the most inspiring leaders"
+  },
+  {
+    "id": "w26-t5-p6-49",
+    "word": "Common",
+    "pos": "(adj)",
+    "phonetic": "/ˈkɑː.mən/",
+    "meaning": "Phổ biến, thông thường",
+    "example": "This is a common problem in large organizations"
+  },
+  {
+    "id": "w26-t5-p6-50",
+    "word": "Proofread",
+    "pos": "(v)",
+    "phonetic": "/ˈpruːf.riːd/",
+    "meaning": "Đọc và sửa lỗi chính tả/văn bản",
+    "example": "Please proofread the document carefully"
+  },
+  {
+    "id": "w26-t5-p6-51",
+    "word": "Primary",
+    "pos": "(adj)",
+    "phonetic": "/ˈpraɪ.mer.i/",
+    "meaning": "Chính, chủ yếu, hàng đầu",
+    "example": "Our primary objective is to increase sales"
+  },
+  {
+    "id": "w26-t5-p6-52",
+    "word": "Prompt",
+    "pos": "(adj)",
+    "phonetic": "/prɑːmpt/",
+    "meaning": "Nhanh chóng, tức thì",
+    "example": "We appreciate your prompt payment"
+  },
+  {
+    "id": "w26-t5-p6-53",
+    "word": "Bright",
+    "pos": "(adj)",
+    "phonetic": "/braɪt/",
+    "meaning": "Sáng sủa, thông minh",
+    "example": "The new office is very spacious and bright"
+  },
+  {
+    "id": "w26-t5-p6-54",
+    "word": "Nearest",
+    "pos": "(adj)",
+    "phonetic": "/ˈnɪr.ɪst/",
+    "meaning": "Gần nhất",
+    "example": "Could you direct me to the nearest station?"
+  },
+  {
+    "id": "w26-t5-p6-55",
+    "word": "Primary mission",
+    "pos": "(n)",
+    "phonetic": "/ˈpraɪ.mer.i ˈmɪʃ.ən/",
+    "meaning": "Sứ mệnh chính",
+    "example": "The primary mission is to provide education"
+  },
+  {
+    "id": "w26-t5-p6-56",
+    "word": "In a timely manner",
+    "pos": "(phr)",
+    "phonetic": "/ɪn ə ˈtaɪm.li ˈmæn.ɚ/",
+    "meaning": "Một cách kịp thời, đúng giờ",
+    "example": "Complaints must be resolved in a timely manner"
+  },
+  {
+    "id": "w26-t5-p6-57",
+    "word": "Safety gear",
+    "pos": "(n)",
+    "phonetic": "/ˈseɪf.ti ɡɪr/",
+    "meaning": "Đồ/thiết bị bảo hộ",
+    "example": "Visitors must wear helmets and safety gear"
+  },
+  {
+    "id": "w26-t5-p6-58",
+    "word": "Stow",
+    "pos": "(v)",
+    "phonetic": "/stoʊ/",
+    "meaning": "Cất giữ, xếp gọn",
+    "example": "Please stow your bags in the overhead compartments"
+  },
+  {
+    "id": "w26-t5-p6-59",
+    "word": "Shift",
+    "pos": "(n)",
+    "phonetic": "/ʃɪft/",
+    "meaning": "Ca làm việc",
+    "example": "He is exhausted after a 12-hour night shift"
+  },
+  {
+    "id": "w26-t5-p6-60",
+    "word": "Deepen",
+    "pos": "(v)",
+    "phonetic": "/ˈdiː.pən/",
+    "meaning": "Làm sâu thêm",
+    "example": "The project helped to deepen the partnership"
+  },
+  {
+    "id": "w26-t5-p6-61",
+    "word": "Tide",
+    "pos": "(n)",
+    "phonetic": "/taɪd/",
+    "meaning": "Thuỷ triều",
+    "example": "Ships can only leave when the tide is high"
+  },
+  {
+    "id": "w26-t5-p6-62",
+    "word": "Boat",
+    "pos": "(n)",
+    "phonetic": "/boʊt/",
+    "meaning": "Con thuyền",
+    "example": "We rented a small boat to explore the river"
+  },
+  {
+    "id": "w26-t5-p6-63",
+    "word": "Island",
+    "pos": "(n)",
+    "phonetic": "/ˈaɪ.lənd/",
+    "meaning": "Hòn đảo",
+    "example": "The resort is located on a beautiful island"
+  },
+  {
+    "id": "w26-t5-p6-64",
+    "word": "Harbor",
+    "pos": "(n)",
+    "phonetic": "/ˈhɑːr.bɚ/",
+    "meaning": "Cảng biển, bến cảng",
+    "example": "Several boats were anchored in the harbor"
+  },
+  {
+    "id": "w26-t5-p6-65",
+    "word": "Accommodate",
+    "pos": "(v)",
+    "phonetic": "/əˈkɑː.mə.deɪt/",
+    "meaning": "Chứa, tiếp nhận, cung cấp chỗ ở/chỗ đậu",
+    "example": "The room can accommodate 200 people"
+  },
+  {
+    "id": "w26-t5-p6-66",
+    "word": "Cargo ship",
+    "pos": "(n)",
+    "phonetic": "/ˈkɑːr.ɡoʊ ʃɪp/",
+    "meaning": "Tàu chở hàng / tàu container",
+    "example": "The cargo ship is carrying goods to LA"
+  },
+  {
+    "id": "w26-t5-p6-67",
+    "word": "Wild",
+    "pos": "(adj)",
+    "phonetic": "/waɪld/",
+    "meaning": "Hoang dã, dữ dội",
+    "example": "The park is home to wild animals"
+  },
+  {
+    "id": "w26-t5-p6-68",
+    "word": "Initial results",
+    "pos": "(n)",
+    "phonetic": "/ɪˈnɪʃ.əl rɪˈzʌlts/",
+    "meaning": "Kết quả ban đầu",
+    "example": "The initial results of the campaign are promising"
+  },
+  {
+    "id": "w26-t5-p6-69",
+    "word": "Experiment",
+    "pos": "(n)",
+    "phonetic": "/ɪkˈsper.ə.mənt/",
+    "meaning": "Thí nghiệm",
+    "example": "Researchers are conducting an experiment"
+  },
+  {
+    "id": "w26-t5-p6-70",
+    "word": "Wildly different",
+    "pos": "(adv + adj)",
+    "phonetic": "/ˈwaɪld.li ˈdɪf.ɚ.ənt/",
+    "meaning": "Hoàn toàn khác biệt",
+    "example": "The design was wildly different from the original"
+  },
+  {
+    "id": "w26-t5-p6-71",
+    "word": "Critical / Criticize",
+    "pos": "(adj/v)",
+    "phonetic": "/ˈkrɪt̬.ɪ.kəl/",
+    "meaning": "Chỉ trích/tiêu cực/then chốt",
+    "example": "It is critical that we finish on time"
+  },
+  {
+    "id": "w26-t5-p6-72",
+    "word": "Box office",
+    "pos": "(n)",
+    "phonetic": "/ˈbɑːks ˌɑː.fɪs/",
+    "meaning": "Phòng vé (doanh thu phim)",
+    "example": "The movie was a massive success at the box office"
+  },
+  {
+    "id": "w26-t5-p6-73",
+    "word": "Spray-on sealant",
+    "pos": "(n)",
+    "phonetic": "/spreɪ-ɑːn ˈsiː.lənt/",
+    "meaning": "Chất keo/lớp phủ dạng xịt",
+    "example": "Apply a spray-on sealant to protect the wood"
+  },
+  {
+    "id": "w26-t5-p6-74",
+    "word": "Act as",
+    "pos": "(v)",
+    "phonetic": "/ækt æz/",
+    "meaning": "Đóng vai trò là",
+    "example": "He will act as the project manager temporarily"
+  },
+  {
+    "id": "w26-t5-p6-75",
+    "word": "Protective layer",
+    "pos": "(n)",
+    "phonetic": "/prəˈtek.tɪv ˈleɪ.ɚ/",
+    "meaning": "Lớp bảo vệ",
+    "example": "The coating creates a protective layer against rust"
+  },
+  {
+    "id": "w26-t5-p6-76",
+    "word": "Keep Sth from V-ing",
+    "pos": "(phr)",
+    "phonetic": "/kiːp frəm/",
+    "meaning": "Giữ cho cái gì không bị",
+    "example": "Proper packaging will keep the items from breaking"
+  },
+  {
+    "id": "w26-t5-p6-77",
+    "word": "Scratch",
+    "pos": "(v/n)",
+    "phonetic": "/skrætʃ/",
+    "meaning": "Trầy xước",
+    "example": "Be careful so you don't scratch the wooden floor"
+  },
+  {
+    "id": "w26-t5-p6-78",
+    "word": "bid",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "Hồ sơ dự thầu, mức giá thầu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-79",
+    "word": "maple syrup",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "Siro cây phong",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-80",
+    "word": "upon",
+    "pos": "(upon)",
+    "phonetic": "",
+    "meaning": "ngay khi,trên",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-81",
+    "word": "beyond",
+    "pos": "(prep)",
+    "phonetic": "",
+    "meaning": "Vượt ngoài,vượt xa",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-82",
+    "word": "absorb",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "hấp thụ",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-83",
+    "word": "surpass",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "vượt qua,,vượt trội",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-84",
+    "word": "remain",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "còn lại,duy trì",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-85",
+    "word": "soundproof panel",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "Tấm cách âm, tấm tiêu âm",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-86",
+    "word": "wireless network",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "Mạng không dây",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-87",
+    "word": "eventfully",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "Nhiều biến cố, sôi động",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-88",
+    "word": "completely",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "Hoàn toàn",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-89",
+    "word": "peace of mind",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Sự yên tâm, an tâm",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-90",
+    "word": "commence",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "bắt đầu,khởi động",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-91",
+    "word": "impartial",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Khách quan, công bằng, không thiên vị (= unbiased / neutral)",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-92",
+    "word": "unfulfilled",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Không được đáp ứng / chưa hoàn thành",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-93",
+    "word": "indefinite",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Không xác định, vô hạn",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-94",
+    "word": "obedient",
+    "pos": "(adj)",
+    "phonetic": "",
+    "meaning": "Ngoan ngoãn, nghe lời",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-95",
+    "word": "entrepreneur",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nhà khởi nghiệp, chủ doanh nghiệp",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-96",
+    "word": "impartial advice",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Lời khuyên khách quan/công bằng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-97",
+    "word": "valuable source of...",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Nguồn quý giá về",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-98",
+    "word": "independent consultant",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Cố vấn / chuyên viên tư vấn độc lập",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p6-99",
+    "word": "neglect",
+    "pos": "(vocab)",
+    "phonetic": "",
+    "meaning": "sao lãng",
+    "example": ""
+  }
+]

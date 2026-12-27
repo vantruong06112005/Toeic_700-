@@ -1,0 +1,698 @@
+[
+  {
+    "id": "w26-t5-p5-1",
+    "word": "Tenure",
+    "pos": "(n)",
+    "phonetic": "/ˈten.jər/",
+    "meaning": "Nhiệm kỳ, thời gian công tác",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-2",
+    "word": "Role",
+    "pos": "(n)",
+    "phonetic": "/roʊl/",
+    "meaning": "Vị trí, vai trò",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-3",
+    "word": "Take on",
+    "pos": "(phr v)",
+    "phonetic": "/teɪk ɒn/",
+    "meaning": "Đảm nhận, gánh vác công việc, trách nhiệm",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-4",
+    "word": "Professional",
+    "pos": "(adj)",
+    "phonetic": "/prəˈfeʃ.ən.əl/",
+    "meaning": "Chuyên nghiệp, thuộc về nghề nghiệp",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-5",
+    "word": "Challenge",
+    "pos": "(n)",
+    "phonetic": "/ˈtʃæl.ɪndʒ/",
+    "meaning": "Thử thách",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-6",
+    "word": "Production",
+    "pos": "(n)",
+    "phonetic": "/prəˈdʌk.ʃən/",
+    "meaning": "Sự sản xuất",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-7",
+    "word": "Warehouse",
+    "pos": "(n)",
+    "phonetic": "/ˈweər.haʊs/",
+    "meaning": "Nhà kho",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-8",
+    "word": "Afterward",
+    "pos": "(adv)",
+    "phonetic": "/ˈɑːf.tə.wəd/",
+    "meaning": "Sau đó, về sau",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-9",
+    "word": "Join",
+    "pos": "(v)",
+    "phonetic": "/dʒɔɪn/",
+    "meaning": "Gia nhập, tham gia",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-10",
+    "word": "Leadership team",
+    "pos": "(n phr)",
+    "phonetic": "/ˈliː.də.ʃɪp tiːm/",
+    "meaning": "Đội ngũ lãnh đạo",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-11",
+    "word": "Advertising agency",
+    "pos": "(n phr)",
+    "phonetic": "/ˈæd.və.taɪ.zɪŋ ˌeɪ.dʒən.si/",
+    "meaning": "Công ty quảng cáo, đại lý quảng cáo",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-12",
+    "word": "Instead",
+    "pos": "(adv)",
+    "phonetic": "/ɪnˈsted/",
+    "meaning": "Thay vào đó",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-13",
+    "word": "Otherwise",
+    "pos": "(adv)",
+    "phonetic": "/ˈʌð.ə.waɪz/",
+    "meaning": "Nếu không thì",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-14",
+    "word": "Art director",
+    "pos": "(n phr)",
+    "phonetic": "/ɑːt daɪˈrek.tər/",
+    "meaning": "Giám đốc nghệ thuật",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-15",
+    "word": "Apply",
+    "pos": "(v)",
+    "phonetic": "/əˈplaɪ/",
+    "meaning": "Ứng tuyển, nộp đơn",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-16",
+    "word": "Competitive",
+    "pos": "(adj)",
+    "phonetic": "/kəmˈpet.ə.tɪv/",
+    "meaning": "Cạnh tranh",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-17",
+    "word": "Revenue",
+    "pos": "(n)",
+    "phonetic": "/ˈrev.ən.juː/",
+    "meaning": "Doanh thu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-18",
+    "word": "Personally",
+    "pos": "(adv)",
+    "phonetic": "/ˈpɜː.sən.əl.i/",
+    "meaning": "Đích thân, cá nhân",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-19",
+    "word": "Tremendous",
+    "pos": "(adj)",
+    "phonetic": "/trɪˈmen.dəs/",
+    "meaning": "To lớn, tuyệt vời",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-20",
+    "word": "Leadership",
+    "pos": "(n)",
+    "phonetic": "/ˈliː.də.ʃɪp/",
+    "meaning": "Sự lãnh đạo, khả năng lãnh đạo",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-21",
+    "word": "Key factor",
+    "pos": "(n phr)",
+    "phonetic": "/kiː ˈfæk.tər/",
+    "meaning": "Yếu tố then chốt, yếu tố quan trọng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-22",
+    "word": "Success",
+    "pos": "(n)",
+    "phonetic": "/səkˈses/",
+    "meaning": "Sự thành công",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-23",
+    "word": "Celebrate",
+    "pos": "(v)",
+    "phonetic": "/ˈsel.ə.breɪt/",
+    "meaning": "Ăn mừng, tổ chức kỷ niệm",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-24",
+    "word": "Achievement",
+    "pos": "(n)",
+    "phonetic": "/əˈtʃiːv.mənt/",
+    "meaning": "Thành tựu, kết quả đạt được",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-25",
+    "word": "Farewell dinner",
+    "pos": "(n phr)",
+    "phonetic": "/ˌfeəˈwel ˈdɪn.ər/",
+    "meaning": "Bữa tiệc chia tay",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-26",
+    "word": "After work hours",
+    "pos": "(n phr)",
+    "phonetic": "/ˈɑːf.tər wɜːk aʊəz/",
+    "meaning": "Sau giờ làm việc",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-27",
+    "word": "Forthcoming",
+    "pos": "(adj)",
+    "phonetic": "/ˌfɔːθˈkʌm.ɪŋ/",
+    "meaning": "Sắp tới, sắp được cung cấp, sắp xuất hiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-28",
+    "word": "Recently",
+    "pos": "(adv)",
+    "phonetic": "/ˈriː.sənt.li/",
+    "meaning": "Gần đây",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-29",
+    "word": "Learn",
+    "pos": "(v)",
+    "phonetic": "/lɜːn/",
+    "meaning": "Biết được, học được",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-30",
+    "word": "Depend on",
+    "pos": "(phr v)",
+    "phonetic": "/dɪˈpend ɒn/",
+    "meaning": "Phụ thuộc vào",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-31",
+    "word": "Ability",
+    "pos": "(n)",
+    "phonetic": "/əˈbɪl.ə.ti/",
+    "meaning": "Khả năng, năng lực",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-32",
+    "word": "Consistently",
+    "pos": "(adv)",
+    "phonetic": "/kənˈsɪs.tənt.li/",
+    "meaning": "Nhất quán, liên tục, luôn luôn",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-33",
+    "word": "Inspire",
+    "pos": "(v)",
+    "phonetic": "/ɪnˈspaɪər/",
+    "meaning": "Truyền cảm hứng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-34",
+    "word": "Perform",
+    "pos": "(v)",
+    "phonetic": "/pəˈfɔːm/",
+    "meaning": "Biểu hiện, thể hiện, làm việc",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-35",
+    "word": "Viable",
+    "pos": "(adj)",
+    "phonetic": "/ˈvaɪ.ə.bəl/",
+    "meaning": "Khả thi, có thể thực hiện được",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-36",
+    "word": "Solution to",
+    "pos": "(n phr)",
+    "phonetic": "/səˈluː.ʃən/",
+    "meaning": "Giải pháp cho vấn đề gì",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-37",
+    "word": "Implement",
+    "pos": "(v)",
+    "phonetic": "/ˈɪm.plɪ.ment/",
+    "meaning": "Thực thi, tiến hành, áp dụng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-38",
+    "word": "Accordingly",
+    "pos": "(adv)",
+    "phonetic": "/əˈkɔː.dɪŋ.li/",
+    "meaning": "Phù hợp, tương ứng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-39",
+    "word": "Common",
+    "pos": "(adj)",
+    "phonetic": "/ˈkɒm.ən/",
+    "meaning": "Phổ biến, thông thường",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-40",
+    "word": "Tardiness",
+    "pos": "(n)",
+    "phonetic": "/ˈtɑː.di.nəs/",
+    "meaning": "Sự đi muộn, sự chậm trễ",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-41",
+    "word": "Gain",
+    "pos": "(v)",
+    "phonetic": "/ɡeɪn/",
+    "meaning": "Đạt được, thu được, lấy được",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-42",
+    "word": "Skill",
+    "pos": "(n)",
+    "phonetic": "/skɪl/",
+    "meaning": "Kỹ năng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-43",
+    "word": "Align A with B",
+    "pos": "(v phr)",
+    "phonetic": "/əˈlaɪn/",
+    "meaning": "Điều chỉnh, sắp xếp A cho khớp hoặc phù hợp với B",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-44",
+    "word": "Performance",
+    "pos": "(n)",
+    "phonetic": "/pəˈfɔː.məns/",
+    "meaning": "Hiệu suất công việc, sự thể hiện",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-45",
+    "word": "Organization",
+    "pos": "(n)",
+    "phonetic": "/ˌɔː.ɡən.aɪˈzeɪ.ʃən/",
+    "meaning": "Tổ chức, công ty",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-46",
+    "word": "Goal",
+    "pos": "(n)",
+    "phonetic": "/ɡəʊl/",
+    "meaning": "Mục tiêu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-47",
+    "word": "Participant",
+    "pos": "(n)",
+    "phonetic": "/pɑːˈtɪs.ɪ.pənt/",
+    "meaning": "Người tham gia",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-48",
+    "word": "Acquire",
+    "pos": "(v)",
+    "phonetic": "/əˈkwaɪər/",
+    "meaning": "Đạt được, có được kiến thức, kỹ năng, tài sản",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-49",
+    "word": "Proven",
+    "pos": "(adj)",
+    "phonetic": "/ˈpruː.vən/ hoặc /ˈprəʊ.vən/",
+    "meaning": "Đã được chứng minh, kiểm chứng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-50",
+    "word": "Technique",
+    "pos": "(n)",
+    "phonetic": "/tekˈniːk/",
+    "meaning": "Kỹ thuật, phương pháp",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-51",
+    "word": "Direct",
+    "pos": "(v)",
+    "phonetic": "/daɪˈrekt/",
+    "meaning": "Quản lý, hướng dẫn, chỉ đạo",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-52",
+    "word": "Fast-paced",
+    "pos": "(adj)",
+    "phonetic": "/ˌfɑːstˈpeɪst/",
+    "meaning": "Nhịp độ nhanh, hối hả",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-53",
+    "word": "Environment",
+    "pos": "(n)",
+    "phonetic": "/ɪnˈvaɪ.rən.mənt/",
+    "meaning": "Môi trường",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-54",
+    "word": "Firm",
+    "pos": "(n)",
+    "phonetic": "/fɜːm/",
+    "meaning": "Công ty, hãng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-55",
+    "word": "Specialise in",
+    "pos": "(v phr)",
+    "phonetic": "/ˈspeʃ.əl.aɪz ɪn/",
+    "meaning": "Chuyên về",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-56",
+    "word": "Medical facility",
+    "pos": "(n phr)",
+    "phonetic": "/ˈmed.ɪ.kəl fəˈsɪl.ə.ti/",
+    "meaning": "Cơ sở y tế",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-57",
+    "word": "Examination",
+    "pos": "(n)",
+    "phonetic": "/ɪɡˌzæm.ɪˈneɪ.ʃən/",
+    "meaning": "Sự khám bệnh, kiểm tra",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-58",
+    "word": "Therapy",
+    "pos": "(n)",
+    "phonetic": "/ˈθer.ə.pi/",
+    "meaning": "Sự trị liệu, liệu pháp",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-59",
+    "word": "On behalf of",
+    "pos": "(prep phr)",
+    "phonetic": "/ɒn bɪˈhɑːf əv/",
+    "meaning": "Thay mặt cho, đại diện cho",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-60",
+    "word": "Research",
+    "pos": "(n)",
+    "phonetic": "/rɪˈsɜːtʃ/",
+    "meaning": "Nghiên cứu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-61",
+    "word": "Indicate",
+    "pos": "(v)",
+    "phonetic": "/ˈɪn.dɪ.keɪt/",
+    "meaning": "Cho thấy, chỉ ra",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-62",
+    "word": "Physiotherapy",
+    "pos": "(n)",
+    "phonetic": "/ˌfɪz.i.əʊˈθer.ə.pi/",
+    "meaning": "Vật lý trị liệu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-63",
+    "word": "Practice",
+    "pos": "(n)",
+    "phonetic": "/ˈpræk.tɪs/",
+    "meaning": "Phòng khám, phòng tập tư nhân",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-64",
+    "word": "Within",
+    "pos": "(prep)",
+    "phonetic": "/wɪˈðɪn/",
+    "meaning": "Trong vòng một khoảng thời gian",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-65",
+    "word": "No doubt",
+    "pos": "(adv phr)",
+    "phonetic": "/nəʊ daʊt/",
+    "meaning": "Không còn nghi ngờ gì nữa",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-66",
+    "word": "Calming",
+    "pos": "(adj)",
+    "phonetic": "/ˈkɑː.mɪŋ/",
+    "meaning": "Tạo cảm giác êm dịu, thư thái",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-67",
+    "word": "Enhance",
+    "pos": "(v)",
+    "phonetic": "/ɪnˈhɑːns/",
+    "meaning": "Nâng cao, tăng cường",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-68",
+    "word": "Conform to",
+    "pos": "(v phr)",
+    "phonetic": "/kənˈfɔːm tuː/",
+    "meaning": "Tuân thủ, phù hợp với",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-69",
+    "word": "Achieve",
+    "pos": "(v)",
+    "phonetic": "/əˈtʃiːv/",
+    "meaning": "Đạt được",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-70",
+    "word": "Objective",
+    "pos": "(n)",
+    "phonetic": "/əbˈdʒek.tɪv/",
+    "meaning": "Mục tiêu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-71",
+    "word": "Signal",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Tín hiệu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-72",
+    "word": "Moment",
+    "pos": "(n)",
+    "phonetic": "",
+    "meaning": "Khoảnh khắc",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-73",
+    "word": "Inviting",
+    "pos": "(adj)",
+    "phonetic": "/ɪnˈvaɪ.tɪŋ/",
+    "meaning": "Lôi cuốn, hấp dẫn, tạo cảm giác dễ chịu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-74",
+    "word": "Proud of",
+    "pos": "(adj phr)",
+    "phonetic": "/praʊd əv/",
+    "meaning": "Tự hào về",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-75",
+    "word": "Educational",
+    "pos": "(adj)",
+    "phonetic": "/ˌedʒ.uˈkeɪ.ʃən.əl/",
+    "meaning": "Thuộc về giáo dục",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-76",
+    "word": "Residential",
+    "pos": "(adj)",
+    "phonetic": "/ˌrez.ɪˈden.ʃəl/",
+    "meaning": "Thuộc về nhà ở, dân cư",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-77",
+    "word": "Preventive",
+    "pos": "(adj)",
+    "phonetic": "/prɪˈven.tɪv/",
+    "meaning": "Phòng ngừa",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-78",
+    "word": "Previous",
+    "pos": "(adj)",
+    "phonetic": "/ˈpriː.vi.əs/",
+    "meaning": "Trước đây",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-79",
+    "word": "Magazine",
+    "pos": "(n)",
+    "phonetic": "/ˌmæɡ.əˈziːn/",
+    "meaning": "Tạp chí",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-80",
+    "word": "Tutorial",
+    "pos": "(n)",
+    "phonetic": "/tʃuːˈtɔː.ri.əl/",
+    "meaning": "Bài hướng dẫn, lớp học hướng dẫn",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-81",
+    "word": "Pitch",
+    "pos": "(n)",
+    "phonetic": "/pɪtʃ/",
+    "meaning": "Đề xuất, ý tưởng chào hàng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-82",
+    "word": "General",
+    "pos": "(adj)",
+    "phonetic": "/ˈdʒen.ər.əl/",
+    "meaning": "Chung, tổng quát",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-83",
+    "word": "Outline",
+    "pos": "(n)",
+    "phonetic": "/ˈaʊt.laɪn/",
+    "meaning": "Dàn ý, bản tóm tắt",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-84",
+    "word": "Discourage",
+    "pos": "(v)",
+    "phonetic": "/dɪsˈkʌr.ɪdʒ/",
+    "meaning": "Không khuyến khích, làm nản lòng",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-85",
+    "word": "Sample",
+    "pos": "(n)",
+    "phonetic": "/ˈsɑːm.pəl/",
+    "meaning": "Mẫu, bài mẫu",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-86",
+    "word": "Previously",
+    "pos": "(adv)",
+    "phonetic": "/ˈpriː.vi.əs.li/",
+    "meaning": "Trước đây",
+    "example": ""
+  },
+  {
+    "id": "w26-t5-p5-87",
+    "word": "Publish",
+    "pos": "(v)",
+    "phonetic": "/ˈpʌb.lɪʃ/",
+    "meaning": "Xuất bản, xuất bản bài viết",
+    "example": ""
+  }
+]

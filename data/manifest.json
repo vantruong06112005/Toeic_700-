@@ -2,6 +2,27 @@
   "version": 1,
   "tests": [
     {
+      "id": "ets-2026-t5",
+      "name": "ETS 2026 - Test 5",
+      "expanded": true,
+      "parts": [
+        {
+          "id": "ets2026-t5-p5",
+          "name": "Part 5: Incomplete Sentences",
+          "description": "Bộ 87 từ vựng trọng tâm ETS 2026 Test 5 - Part 5.",
+          "wordCount": 87,
+          "dataPath": "data/parts/ets2026-t5-p5.json"
+        },
+        {
+          "id": "ets2026-t5-p6",
+          "name": "Part 6: Text Completion",
+          "description": "Bộ 99 từ vựng trọng tâm ETS 2026 Test 5 - Part 6.",
+          "wordCount": 99,
+          "dataPath": "data/parts/ets2026-t5-p6.json"
+        }
+      ]
+    },
+    {
       "id": "ets-2026-t9",
       "name": "ETS 2026 - Test 9",
       "expanded": true,
