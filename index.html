@@ -3,35 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOEIC Vocab Master - Học Từ Vựng & Trắc Nghiệm Theo Test / Part</title>
+  <title>toeic vocab master — học từ vựng theo từng đề</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Be Vietnam Pro', 'sans-serif'],
           },
         },
       },
     };
   </script>
   <style>
-    :root { color-scheme: light; }
-    body { background: radial-gradient(ellipse at 8% 0%, rgba(224,231,255,.62), transparent 32rem), #f8fafc; }
+    :root { color-scheme: light; --page: #F6F7FB; --ink: #172033; --brand: #4338CA; }
+    body { background: var(--page); color: var(--ink); }
+    .text-slate-900, .text-slate-800 { color: var(--ink) !important; }
+    .text-slate-400 { color: #5b6576 !important; }
+    .text-slate-500 { color: #556274 !important; }
+    input::placeholder, textarea::placeholder { color: #556274; opacity: 1; }
+    .bg-indigo-600 { background-color: var(--brand) !important; }
+    .text-indigo-600, .text-indigo-700 { color: var(--brand) !important; }
+    .border-indigo-600 { border-color: var(--brand) !important; }
     button { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, label:focus-within { outline: 3px solid rgba(99,102,241,.28); outline-offset: 2px; }
-    header { box-shadow: 0 1px 3px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.035); }
-    #leftSidebar { border-radius: 1.25rem; box-shadow: 0 10px 30px rgba(15,23,42,.045); }
-    main > div, main > section > div { box-shadow: 0 8px 28px rgba(15,23,42,.035); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, label:focus-within { outline: 3px solid rgba(67,56,202,.34); outline-offset: 2px; }
+    header { box-shadow: none; }
+    #leftSidebar { border-radius: 0; box-shadow: none; }
+    main > div, main > section > div { box-shadow: none; }
     main button:not(:disabled):active { transform: translateY(1px); }
     #testTreeContainer > * { transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
-    #testTreeContainer > *:hover { border-color: #c7d2fe; box-shadow: 0 4px 14px rgba(79,70,229,.07); }
+    #testTreeContainer > *:hover { border-color: #a5b4fc; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
@@ -55,80 +62,59 @@
     .rotate-y-180 { transform: rotateY(180deg); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+<body class="font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- Top Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <!-- Brand & Mobile Sidebar Toggle -->
       <div class="flex items-center gap-3">
-        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700" title="Mở danh sách Test & Part">
+        <button onclick="toggleMobileSidebar()" aria-expanded="false" aria-controls="leftSidebar" class="lg:hidden p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700" title="Mở danh sách Test & Part">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">TOEIC Vocab Master</h1>
-          <p class="text-xs text-slate-500">Học từ vựng & Trắc nghiệm theo từng Test • Part (CRUD + Import)</p>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight whitespace-nowrap">toeic vocab master</h1>
+          <p class="text-[10px] sm:text-xs text-slate-500 whitespace-nowrap">Học từ vựng theo từng đề</p>
         </div>
       </div>
 
-      <!-- Global Data Actions (Import / Export Backup) -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openBulkImportModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Import Từ Vựng</span>
-        </button>
-
-        <button onclick="exportAllJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors" title="Xuất toàn bộ dữ liệu Test & Part ra file JSON">
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span class="hidden sm:inline">Export JSON</span>
-        </button>
-
-        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer" title="Khôi phục dữ liệu từ file JSON">
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <span class="hidden sm:inline">Mở JSON</span>
-          <input type="file" accept=".json" onchange="importAllJSON(event)" class="hidden" />
-        </label>
-      </div>
+      <details id="dataMenu" class="relative">
+        <summary class="list-none cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Dữ liệu <span aria-hidden="true">⌄</span></summary>
+        <div class="absolute right-0 top-full mt-2 w-48 rounded-xl border border-slate-200 bg-white p-1.5 z-50">
+          <button onclick="openBulkImportModal()" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-indigo-50 text-sm font-semibold text-slate-700">Import từ vựng</button>
+          <button onclick="exportAllJSON()" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-indigo-50 text-sm font-semibold text-slate-700">Export JSON</button>
+          <button type="button" onclick="document.getElementById('openJsonFile').click()" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-indigo-50 text-sm font-semibold text-slate-700">Mở JSON</button>
+          <input id="openJsonFile" type="file" accept=".json" onchange="importAllJSON(event)" class="hidden" />
+        </div>
+      </details>
     </div>
   </header>
 
   <!-- Main Layout -->
-  <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
 
-    <!-- LEFT SIDEBAR: Test & Part Tree (CRUD) -->
-    <aside id="leftSidebar" class="hidden lg:block fixed lg:static inset-y-0 left-0 z-40 w-80 lg:w-auto lg:col-span-4 xl:col-span-3 bg-white lg:rounded-2xl border-r lg:border border-slate-200 shadow-lg lg:shadow-sm p-4 overflow-y-auto max-h-screen lg:max-h-[calc(100vh-6rem)] lg:sticky lg:top-20">
+    <!-- Test and Part selector -->
+    <aside id="leftSidebar" aria-label="Chọn Test và Part" class="hidden lg:block fixed lg:static inset-y-0 left-0 z-40 w-[min(86vw,21rem)] lg:w-auto lg:col-span-4 xl:col-span-3 bg-white lg:bg-transparent border-r lg:border-0 border-slate-200 p-4 lg:p-0 overflow-y-auto max-h-screen lg:max-h-[calc(100vh-5rem)] lg:sticky lg:top-16">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
         <div>
-          <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Danh sách Test & Part</h2>
-          <p class="text-[11px] text-slate-500 mt-0.5" id="sidebarSummary">0 Test • 0 từ vựng</p>
-        </div>
-        <button onclick="openTestModal('create')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors" title="Thêm bộ Test mới">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>Thêm Test</span>
-        </button>
+          <h2 class="text-sm font-bold text-slate-900">Test & Part</h2>
+          </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Đóng danh sách Test và Part">✕</button>
       </div>
 
       <!-- Search Filter in Sidebar -->
       <div class="relative mb-3">
-        <input type="text" id="sidebarSearch" oninput="renderSidebar()" placeholder="Tìm Test hoặc Part..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:border-indigo-500 outline-none transition-all" />
+        <input type="text" id="sidebarSearch" aria-label="Tìm Test hoặc Part" oninput="renderSidebar()" placeholder="Tìm Test hoặc Part..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-indigo-600 outline-none transition-all" />
         <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
@@ -141,163 +127,80 @@
     </aside>
 
     <!-- RIGHT WORKSPACE: Active Part Learning & Vocabulary Management -->
-    <main class="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+    <main class="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
 
-      <!-- Active Part Banner & Mode Tabs -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-600 mb-1">
-              <span id="activeTestBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 border border-indigo-100">ETS 2026 - Test 9</span>
-              <span>›</span>
-              <span id="activePartCountBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">0 từ vựng</span>
-            </div>
-            <h2 id="activePartTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Part 1: Photographs</h2>
-            <p id="activePartDesc" class="text-xs sm:text-sm text-slate-500 mt-0.5">Từ vựng mô tả tranh, hành động và vị trí đồ vật.</p>
-          </div>
-
-          <!-- Mode Switcher Tabs -->
-          <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200 self-start md:self-center shrink-0">
-            <button onclick="switchViewMode('quiz')" id="tabQuiz" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-1.5">
-              <span>Trắc nghiệm</span>
-            </button>
-            <button onclick="switchViewMode('flashcard')" id="tabFlashcard" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-              <span>Flashcard</span>
-            </button>
-            <button onclick="switchViewMode('manage')" id="tabManage" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-              <span>Quản lý từ (CRUD)</span>
-            </button>
-          </div>
+      <!-- Active part and study modes -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-slate-500"><span id="activeTestBadge">ETS 2026 - Test 9</span><span aria-hidden="true"> › </span><span id="activePartCountBadge">0 từ</span></div>
+          <h2 id="activePartTitle" class="text-lg sm:text-xl font-bold text-slate-900 truncate">Part 5: Incomplete Sentences</h2>
+          <p id="activePartDesc" class="sr-only">Từ vựng theo từng Part.</p>
         </div>
-
-        <!-- Quick Toolbar inside Active Part -->
-        <div class="pt-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openVocabModal('create')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
-              </svg>
-              <span>Thêm từ mới</span>
-            </button>
-            <button onclick="openBulkImportModal(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span>Import nhanh vào Part này</span>
-            </button>
-          </div>
-
-          <!-- Quiz Direction Selector (Shown in Quiz Mode) -->
-          <div id="quizConfigBar" class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-500 font-medium">Chiều hỏi:</span>
-            <select id="quizDirectionSelect" onchange="restartPartQuiz()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-700 outline-none focus:border-indigo-500">
-              <option value="en-vi">Tiếng Anh → Nghĩa Việt</option>
-              <option value="vi-en">Nghĩa Việt → Tiếng Anh</option>
-              <option value="mixed">Trộn ngẫu nhiên 2 chiều</option>
-            </select>
-            <button onclick="restartPartQuiz()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 font-semibold text-slate-700">
-              ↻ Tạo đề mới
-            </button>
-          </div>
+        <div class="flex items-center gap-1 rounded-xl bg-white p-1 border border-slate-200 shrink-0" role="group" aria-label="Chế độ học">
+          <button onclick="switchViewMode('quiz')" id="tabQuiz" aria-pressed="true" class="px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700">Trắc nghiệm</button>
+          <button onclick="switchViewMode('flashcard')" id="tabFlashcard" aria-pressed="false" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Flashcard</button>
         </div>
       </div>
-
-      <!-- =================================================================== -->
-      <!-- VIEW 1: INTERACTIVE QUIZ MODE                                       -->
-      <!-- =================================================================== -->
-      <section id="viewQuiz" class="space-y-5 fade-in">
-        <!-- Empty State if < 2 words -->
-        <div id="quizEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
+      <div id="quizConfigBar" class="flex flex-wrap items-center gap-2 text-sm">
+        <label for="quizDirectionSelect" class="text-slate-600 font-medium">Chiều hỏi</label>
+        <select id="quizDirectionSelect" onchange="restartPartQuiz()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium text-slate-800 focus:border-indigo-600">
+          <option value="en-vi">Tiếng Anh → Nghĩa Việt</option>
+          <option value="vi-en">Nghĩa Việt → Tiếng Anh</option>
+          <option value="mixed">Trộn ngẫu nhiên 2 chiều</option>
+        </select>
+        <button onclick="restartPartQuiz()" class="px-3 py-2 rounded-lg bg-indigo-600 text-white font-semibold">Tạo đề mới</button>
+      </div>
+      <!-- Quiz learning workspace -->
+      <section id="viewQuiz" class="space-y-3 fade-in">
+        <div id="quizEmptyState" class="hidden py-12 text-center">
+          <h3 class="text-lg font-semibold text-slate-900">Part này chưa đủ từ để tạo trắc nghiệm</h3>
+          <p id="quizEmptyMessage" class="text-sm text-slate-600 mt-2">Cần ít nhất 4 từ để tạo đủ bốn đáp án. Bạn có thể import thêm từ vựng cho Part này.</p>
+          <button onclick="openBulkImportModal(true)" class="mt-5 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Import từ vựng</button>
+        </div>
+        <div id="quizActiveContainer" class="bg-white rounded-2xl border border-slate-200 px-5 py-5 sm:px-8 sm:py-6">
+          <div class="flex items-center justify-between gap-3 text-sm">
+            <span id="quizQCounter" class="font-semibold text-slate-600">Câu 1 / 10</span>
+            <span class="flex items-center gap-3 font-semibold">
+              <span class="text-emerald-700">✓ <span id="quizCorrectCount">0</span></span>
+              <span class="text-rose-700">✕ <span id="quizWrongCount">0</span></span>
+            </span>
           </div>
-          <h3 class="text-base font-bold text-slate-900">Part này chưa đủ từ vựng để tạo trắc nghiệm</h3>
-          <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Cần tối thiểu <strong>2 từ vựng</strong> trong Part để tạo câu hỏi trắc nghiệm. Hãy thêm từ mới hoặc Import danh sách từ vựng ngay!</p>
-          <div class="mt-4 flex justify-center gap-2">
-            <button onclick="openVocabModal('create')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold">Thêm từ vựng</button>
-            <button onclick="openBulkImportModal(true)" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold">Import hàng loạt</button>
+          <div class="py-5 sm:py-6 text-center">
+            <p class="text-sm font-medium text-slate-600 mb-2" id="quizPromptHint">Chọn nghĩa tiếng Việt đúng của từ sau:</p>
+            <div class="flex items-center justify-center gap-3">
+              <h3 id="quizPromptMain" class="text-4xl sm:text-5xl lg:text-[48px] leading-tight font-bold text-slate-900 break-words">Negotiate</h3>
+              <button id="quizSpeakBtn" onclick="speakCurrentQuizWord()" class="p-2 rounded-lg border border-slate-200 hover:bg-indigo-50 text-indigo-700" title="Nghe phát âm tiếng Anh" aria-label="Nghe phát âm tiếng Anh">🔊</button>
+            </div>
+            <p id="quizPhonetic" class="text-sm text-slate-600 mt-1">/nɪˈɡoʊ.ʃi.eɪt/</p>
+            <span id="quizPosTag" class="sr-only">(n)</span>
+          </div>
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Bốn đáp án"></div>
+          <div id="quizFeedbackBox" class="hidden mt-4 px-4 py-3 rounded-xl border text-sm" role="status" aria-live="polite"></div>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <button onclick="moveQuizQuestion(-1)" id="btnQuizPrev" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 disabled:opacity-40 text-sm font-semibold text-slate-700">← Câu trước</button>
+            <button onclick="reviewWrongQuestions()" id="btnReviewWrong" class="hidden px-3 py-2.5 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-sm font-semibold">Ôn lại câu sai</button>
+            <button onclick="moveQuizQuestion(1)" id="btnQuizNext" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-sm font-semibold text-white">Câu tiếp →</button>
           </div>
         </div>
-
-        <!-- Quiz Active Workspace -->
-        <div id="quizActiveContainer" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-          <!-- Question Card -->
-          <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <span id="quizQCounter" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Câu 1 / 10</span>
-                <span id="quizPosTag" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">(n)</span>
-              </div>
-              <div class="flex items-center gap-3 text-xs font-bold">
-                <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ Đúng: <span id="quizCorrectCount">0</span></span>
-                <span class="text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">✕ Sai: <span id="quizWrongCount">0</span></span>
-              </div>
-            </div>
-
-            <!-- Prompt Word / Meaning -->
-            <div class="text-center py-4 px-3 rounded-2xl bg-slate-50 border border-slate-200/80 mb-6">
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1" id="quizPromptHint">Chọn nghĩa tiếng Việt đúng của từ sau:</p>
-              <div class="flex items-center justify-center gap-2.5">
-                <h3 id="quizPromptMain" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Negotiate</h3>
-                <button id="quizSpeakBtn" onclick="speakCurrentQuizWord()" class="p-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 text-slate-600 shadow-2xs transition-colors" title="Nghe phát âm tiếng Anh">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                  </svg>
-                </button>
-              </div>
-              <p id="quizPhonetic" class="text-sm text-indigo-600 font-medium mt-1">/nɪˈɡoʊ.ʃi.eɪt/</p>
-            </div>
-
-            <!-- 4 Multiple Choice Options -->
-            <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Dynamically populated -->
-            </div>
-
-            <!-- Feedback & Example Box -->
-            <div id="quizFeedbackBox" class="hidden mt-5 p-4 rounded-xl border fade-in">
-              <!-- Dynamically populated -->
-            </div>
-
-            <!-- Prev / Next Controls -->
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <button onclick="moveQuizQuestion(-1)" id="btnQuizPrev" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-bold text-slate-700">
-                ← Câu trước
-              </button>
-              <button onclick="moveQuizQuestion(1)" id="btnQuizNext" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-xs sm:text-sm font-bold text-white">
-                Câu tiếp theo →
-              </button>
+        <details id="questionList" class="rounded-xl border border-slate-200 bg-white">
+          <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-2 text-sm font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+            <span>Danh sách câu</span><span id="quizProgressPct" class="text-indigo-700">0%</span>
+          </summary>
+          <div class="border-t border-slate-100 p-4">
+            <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4"><div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width:0%"></div></div>
+            <div id="quizMiniGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-10 gap-2"></div>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <button onclick="changeQuizMiniPage(-1)" id="quizMiniPrev" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold disabled:opacity-40">Trước</button>
+              <span id="quizMiniPageInfo" class="text-xs text-slate-600"></span>
+              <button onclick="changeQuizMiniPage(1)" id="quizMiniNext" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold disabled:opacity-40">Tiếp</button>
             </div>
           </div>
-
-          <!-- Right Mini Map for Part Quiz -->
-          <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Tiến độ Part hiện tại</h4>
-              <span id="quizProgressPct" class="text-xs font-bold text-indigo-600">0%</span>
-            </div>
-            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
-              <div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <div id="quizMiniGrid" class="grid grid-cols-5 sm:grid-cols-8 xl:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
-              <!-- Dynamically populated -->
-            </div>
-            <div class="mt-3 flex items-center justify-between">
-              <button onclick="changeQuizMiniPage(-1)" id="quizMiniPrev" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40">Trước</button>
-              <span id="quizMiniPageInfo" class="text-[11px] text-slate-500"></span>
-              <button onclick="changeQuizMiniPage(1)" id="quizMiniNext" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40">Tiếp</button>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
-
-      <!-- =================================================================== -->
-      <!-- VIEW 2: FLASHCARD MODE                                              -->
       <!-- =================================================================== -->
       <section id="viewFlashcard" class="hidden space-y-5 fade-in">
         <div id="fcEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
-          <p class="text-sm text-slate-500">Part này chưa có từ vựng nào. Hãy thêm từ mới hoặc Import danh sách từ vựng để học Flashcard!</p>
+          <p class="text-sm text-slate-500">Part này chưa có từ vựng. Hãy import danh sách từ để học Flashcard.</p>
         </div>
 
         <div id="fcActiveContainer" class="max-w-2xl mx-auto space-y-4">
@@ -309,13 +212,13 @@
           </div>
 
           <!-- 3D Flip Card -->
-          <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
+          <div onclick="flipFlashcard()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flipFlashcard(); }" role="group" tabindex="0" aria-label="Thẻ từ vựng. Nhấn Enter hoặc Space để lật thẻ." class="perspective-1000 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">
             <div id="fcInner" class="relative w-full min-h-[290px] transition-transform duration-500 transform-style-3d">
               <!-- Front -->
               <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-8 flex flex-col items-center justify-center text-center">
                 <span id="fcPos" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">(v)</span>
                 <div class="flex items-center gap-3">
-                  <h3 id="fcWord" class="text-3xl sm:text-4xl font-extrabold text-slate-900">Negotiate</h3>
+                  <h3 id="fcWord" class="text-4xl sm:text-5xl font-bold text-slate-900">Negotiate</h3>
                   <button type="button" onclick="event.stopPropagation(); speakWord(document.getElementById('fcWord').textContent)" class="p-2.5 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 transition-colors" title="Nghe phát âm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -327,7 +230,7 @@
               </div>
 
               <!-- Back -->
-              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl shadow-md p-8 flex flex-col items-center justify-center text-center">
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-700 text-white rounded-3xl p-8 flex flex-col items-center justify-center text-center">
                 <span class="text-xs uppercase tracking-widest text-indigo-200 font-bold mb-2">Nghĩa tiếng Việt</span>
                 <h3 id="fcMeaning" class="text-2xl sm:text-3xl font-extrabold">Đàm phán, thương lượng</h3>
                 <div id="fcExampleBox" class="mt-5 p-3.5 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm text-indigo-50 max-w-lg">
@@ -354,188 +257,38 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- VIEW 3: VOCABULARY CRUD MANAGEMENT TABLE                            -->
-      <!-- =================================================================== -->
-      <section id="viewManage" class="hidden space-y-4 fade-in">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <!-- Search & Filter Bar -->
-          <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div class="relative flex-1 min-w-[220px]">
-              <input type="text" id="vocabSearchInput" oninput="appState.managePage=0; renderManageTable()" placeholder="Tìm kiếm từ vựng, nghĩa tiếng Việt, ví dụ..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:bg-white focus:border-indigo-500 outline-none" />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <div class="text-xs text-slate-500 font-medium" id="manageTableCount">
-              Hiển thị 0 từ vựng
-            </div>
-          </div>
-
-          <!-- Responsive Table -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                  <th class="py-3 px-4 w-12">#</th>
-                  <th class="py-3 px-4">Từ vựng / Phiên âm</th>
-                  <th class="py-3 px-4 w-24">Loại từ</th>
-                  <th class="py-3 px-4">Nghĩa tiếng Việt & Ví dụ</th>
-                  <th class="py-3 px-4 text-right w-32">Thao tác CRUD</th>
-                </tr>
-              </thead>
-              <tbody id="vocabTableBody" class="divide-y divide-slate-100 text-sm">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-          <div id="managePagination" class="p-3 border-t border-slate-100 flex items-center justify-between gap-3">
-            <span id="managePageInfo" class="text-xs text-slate-500"></span>
-            <div class="flex gap-2">
-              <button onclick="changeManagePage(-1)" id="managePrevPage" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40">Trước</button>
-              <button onclick="changeManagePage(1)" id="manageNextPage" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40">Tiếp</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </main>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 1: ADD / EDIT TEST (CRUD)                                         -->
+  <!-- Vocabulary import modal -->
   <!-- ======================================================================= -->
-  <div id="testModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
-      <h3 id="testModalTitle" class="text-lg font-extrabold text-slate-900">Thêm bộ Test mới</h3>
-      <p class="text-xs text-slate-500 mt-1">Tạo bộ đề TOEIC mới để sắp xếp từ vựng theo từng Part.</p>
-
-      <div class="mt-4 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tên bộ Test *</label>
-          <input type="text" id="inputTestName" placeholder="Ví dụ: ETS 2026 - Test 11" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-        </div>
-
-        <div id="autoCreatePartsWrap" class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
-          <label class="flex items-center gap-2.5 cursor-pointer">
-            <input type="checkbox" id="chkAutoParts" checked class="w-4 h-4 text-indigo-600 rounded border-slate-300" />
-            <span class="text-xs font-semibold text-indigo-900">Tự động tạo sẵn 7 Part chuẩn TOEIC (Part 1 → Part 7)</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="mt-6 flex justify-end gap-2">
-        <button onclick="closeModal('testModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
-        <button onclick="saveTestModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu bộ Test</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODAL 2: ADD / EDIT PART (CRUD)                                         -->
-  <!-- ======================================================================= -->
-  <div id="partModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
-      <h3 id="partModalTitle" class="text-lg font-extrabold text-slate-900">Thêm Part mới</h3>
-      <p id="partModalSubtitle" class="text-xs text-slate-500 mt-1">Thuộc bộ Test: ETS 2026 - Test 9</p>
-
-      <div class="mt-4 space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tên Part *</label>
-          <input type="text" id="inputPartName" placeholder="Ví dụ: Part 5: Incomplete Sentences" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả ngắn</label>
-          <input type="text" id="inputPartDesc" placeholder="Ví dụ: Từ vựng ngữ pháp & hoàn thành câu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-        </div>
-      </div>
-
-      <div class="mt-6 flex justify-end gap-2">
-        <button onclick="closeModal('partModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
-        <button onclick="savePartModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu Part</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODAL 3: ADD / EDIT SINGLE VOCABULARY WORD (CRUD)                       -->
-  <!-- ======================================================================= -->
-  <div id="vocabModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 fade-in">
-      <h3 id="vocabModalTitle" class="text-lg font-extrabold text-slate-900">Thêm từ vựng mới</h3>
-      <p id="vocabModalTarget" class="text-xs text-indigo-600 font-semibold mt-0.5">ETS 2026 - Test 9 › Part 5</p>
-
-      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Từ vựng tiếng Anh *</label>
-          <input type="text" id="inputVocabWord" placeholder="Ví dụ: Accommodate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm font-semibold" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Từ loại</label>
-          <select id="inputVocabPos" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm bg-white">
-            <option value="(n)">(n) Danh từ</option>
-            <option value="(v)">(v) Động từ</option>
-            <option value="(adj)">(adj) Tính từ</option>
-            <option value="(adv)">(adv) Trạng từ</option>
-            <option value="(phr)">(phr) Cụm từ</option>
-            <option value="(prep)">(prep) Giới từ</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Phiên âm (IPA)</label>
-          <input type="text" id="inputVocabPhonetic" placeholder="Ví dụ: /əˈkɑː.mə.deɪt/" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nghĩa tiếng Việt *</label>
-          <input type="text" id="inputVocabMeaning" placeholder="Ví dụ: Cung cấp chỗ ở, đáp ứng (nhu cầu)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Câu ví dụ TOEIC (tùy chọn)</label>
-          <input type="text" id="inputVocabExample" placeholder="Ví dụ: The hotel can accommodate up to 500 guests." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-        </div>
-      </div>
-
-      <div class="mt-6 flex justify-end gap-2">
-        <button onclick="closeModal('vocabModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
-        <button onclick="saveVocabModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu từ vựng</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODAL 4: BULK IMPORT VOCABULARY / TEST / PART                           -->
-  <!-- ======================================================================= -->
-  <div id="bulkImportModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="bulkImportModal" role="dialog" aria-modal="true" aria-labelledby="bulkImportTitle" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 fade-in max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Import Từ Vựng Hàng Loạt vào Test & Part</h3>
-          <p class="text-xs text-slate-500 mt-1">Chọn đích đến (hoặc tạo mới ngay) và dán danh sách từ vựng từ Excel, CSV hoặc văn bản.</p>
+          <h3 id="bulkImportTitle" class="text-lg font-extrabold text-slate-900">Import từ vựng</h3>
+          <p class="text-xs text-slate-500 mt-1">Chọn Test và Part có sẵn, rồi dán danh sách từ vựng.</p>
         </div>
         <button onclick="closeModal('bulkImportModal')" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
       </div>
 
-      <!-- Destination Selection -->
-      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">1. Chọn bộ Test</label>
-          <select id="importTestSelect" onchange="onImportTestChange()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold outline-none focus:border-indigo-500">
-          </select>
-          <input type="text" id="importNewTestName" placeholder="Nhập tên Test mới..." class="hidden mt-2 w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white text-xs sm:text-sm outline-none" />
+          <label for="importTestSelect" class="block text-sm font-semibold text-slate-700 mb-1">Test</label>
+          <select id="importTestSelect" onchange="onImportTestChange()" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium"></select>
         </div>
         <div>
-          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">2. Chọn Part</label>
-          <select id="importPartSelect" onchange="onImportPartChange()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold outline-none focus:border-indigo-500">
-          </select>
-          <input type="text" id="importNewPartName" placeholder="Nhập tên Part mới (VD: Part 5)..." class="hidden mt-2 w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white text-xs sm:text-sm outline-none" />
+          <label for="importPartSelect" class="block text-sm font-semibold text-slate-700 mb-1">Part</label>
+          <select id="importPartSelect" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium"></select>
         </div>
       </div>
-
       <!-- Format Instructions & Sample Loader -->
       <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-bold text-slate-700">Định dạng mỗi dòng: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">Từ | Từ loại | Phiên âm | Nghĩa | Ví dụ</code> (hoặc dán 2 cột <code class="bg-slate-100 px-1 py-0.5 rounded">Từ [Tab] (loại từ) Nghĩa</code>)</span>
         <div class="flex items-center gap-2">
           <button type="button" onclick="fillImportSample()" class="text-xs font-bold text-indigo-600 hover:underline">Điền dữ liệu mẫu</button>
-          <label class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
+          <label class="text-xs font-bold text-indigo-700 hover:underline cursor-pointer">
             Tải file .CSV/.TXT
             <input type="file" accept=".csv,.txt" onchange="loadTextFileIntoImport(event)" class="hidden" />
           </label>
@@ -558,24 +311,10 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 5: CONFIRM DELETE (NO NATIVE CONFIRM)                             -->
-  <!-- ======================================================================= -->
-  <div id="confirmDeleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
-      <h3 class="text-lg font-extrabold text-slate-900" id="delModalTitle">Xác nhận xóa</h3>
-      <p class="text-sm text-slate-600 mt-1.5" id="delModalMsg">Bạn có chắc chắn muốn xóa mục này không?</p>
-      <div class="mt-6 flex justify-end gap-2">
-        <button onclick="closeModal('confirmDeleteModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
-        <button id="btnConfirmDelete" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm">Xóa</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2.5">
-      <span id="toastIcon" class="text-emerald-400">✓</span>
+      <span id="toastIcon" class="text-indigo-300">✓</span>
       <span id="toastMsg">Thông báo</span>
     </div>
   </div>
@@ -593,8 +332,7 @@
     let appState = {
       tests: [], activeTestId: null, activePartId: null, viewMode: 'quiz',
       quizQuestions: [], quizIndex: 0, quizAnswers: {}, fcWords: [], fcIndex: 0, fcFlipped: false,
-      managePage: 0, quizMiniPage: 0, editingTestId: null, editingPartId: null,
-      targetTestIdForPart: null, editingVocabId: null, catalogTestIds: [], catalogPartIds: {}
+      quizMiniPage: 0, quizReviewMode: false,
     };
 
     function openDatabase() {
@@ -706,8 +444,6 @@
         if (!response.ok) throw new Error('Could not load vocabulary catalog (' + response.status + ')');
         const manifest = await response.json();
         if (!manifest || !Array.isArray(manifest.tests)) throw new Error('Invalid vocabulary catalog');
-        appState.catalogTestIds = manifest.tests.map(test => test.id);
-        appState.catalogPartIds = Object.fromEntries(manifest.tests.map(test => [test.id, (test.parts || []).map(part => part.id)]));
         let savedMetadata = await readRecord(METADATA_KEY);
         if (!savedMetadata) {
           const legacy = localStorage.getItem(STORAGE_KEY);
@@ -756,6 +492,27 @@
     }
 
     window.addEventListener('DOMContentLoaded', initializeApp);
+    document.addEventListener('keydown', event => {
+      const importModal = document.getElementById('bulkImportModal');
+      if (!importModal.classList.contains('hidden')) {
+        if (event.key === 'Escape') closeModal('bulkImportModal');
+        return;
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey || appState.viewMode !== 'quiz') return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.matches('input, textarea, select, [role="textbox"]'))) return;
+      if (/^[1-4]$/.test(event.key)) {
+        event.preventDefault();
+        answerPartQuiz(Number(event.key) - 1);
+        return;
+      }
+      const onDisabledQuizOption = target instanceof HTMLElement && target.closest('#quizOptionsGrid button:disabled');
+      const onPageBody = target === document.body || target === document.documentElement;
+      if (event.key === 'Enter' && (onDisabledQuizOption || onPageBody)) {
+        event.preventDefault();
+        moveQuizQuestion(1);
+      }
+    });
 
     function getActiveTest() {
       return appState.tests.find(t => t.id === appState.activeTestId) || appState.tests[0];
@@ -772,7 +529,7 @@
       document.getElementById('toastMsg').textContent = msg;
       const icon = document.getElementById('toastIcon');
       icon.textContent = isError ? '!' : '✓';
-      icon.className = isError ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold';
+      icon.className = isError ? 'text-amber-300 font-bold' : 'text-indigo-300 font-bold';
       toast.classList.remove('translate-y-20', 'opacity-0');
       setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
     }
@@ -797,12 +554,15 @@
     function toggleMobileSidebar() {
       const sidebar = document.getElementById('leftSidebar');
       const backdrop = document.getElementById('sidebarBackdrop');
-      sidebar.classList.toggle('hidden');
-      backdrop.classList.toggle('hidden');
+      const isOpen = sidebar.classList.contains('hidden');
+      sidebar.classList.toggle('hidden', !isOpen);
+      backdrop.classList.toggle('hidden', !isOpen);
+      document.querySelector('header button[aria-controls="leftSidebar"]')?.setAttribute('aria-expanded', String(isOpen));
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
+      if (id === 'bulkImportModal') document.querySelector('#dataMenu summary')?.focus();
     }
 
     // =========================================================================
@@ -811,100 +571,37 @@
     function renderSidebar() {
       persistTests();
       const container = document.getElementById('testTreeContainer');
-      const keyword = (document.getElementById('sidebarSearch')?.value || '').trim().toLowerCase();
+      const keyword = (document.getElementById('sidebarSearch')?.value || '').trim().toLocaleLowerCase();
+      const matches = appState.tests.map(test => {
+        const testMatches = test.name.toLocaleLowerCase().includes(keyword);
+        const parts = test.parts.filter(part => testMatches || part.name.toLocaleLowerCase().includes(keyword));
+        return { test, parts, visible: !keyword || testMatches || parts.length > 0 };
+      }).filter(item => item.visible);
 
-      const totalWords = appState.tests.reduce((total, test) =>
-        total + test.parts.reduce((partTotal, part) => partTotal + getWordCount(part), 0), 0);
-      document.getElementById('sidebarSummary').textContent = `${appState.tests.length} Test • ${totalWords} từ vựng`;
-
-      if (appState.tests.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">Chưa có bộ Test nào. Nhấn <strong>+ Thêm Test</strong> để bắt đầu.</div>`;
+      if (matches.length === 0) {
+        container.innerHTML = '<p class="py-6 text-center text-sm text-slate-500">Không tìm thấy Test hoặc Part phù hợp.</p>';
         return;
       }
 
-      container.innerHTML = appState.tests.map(test => {
-        const testMatches = test.name.toLowerCase().includes(keyword);
-        const filteredParts = keyword && !testMatches
-          ? test.parts.filter(p => p.name.toLowerCase().includes(keyword))
-          : test.parts;
-
-        if (keyword && !testMatches && filteredParts.length === 0) return '';
-
-        const testWordCount = test.parts.reduce((acc, part) => acc + getWordCount(part), 0);
-        const isExpanded = keyword ? true : test.expanded;
-
+      container.innerHTML = matches.map(({ test, parts }) => {
+        const expanded = Boolean(test.expanded || keyword);
+        const total = test.parts.reduce((sum, part) => sum + getWordCount(part), 0);
         return `
-          <div class="rounded-xl border ${test.id === appState.activeTestId ? 'border-indigo-200 bg-indigo-50/20' : 'border-slate-200 bg-white'} overflow-hidden">
-            <!-- Test Header Row -->
-            <div class="p-2.5 flex items-center justify-between gap-1.5 bg-slate-50/80 hover:bg-slate-100/80 transition-colors">
-              <button onclick="toggleTestExpand('${test.id}')" class="flex items-center gap-2 text-left flex-1 min-w-0">
-                <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${isExpanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-                <div class="truncate">
-                  <div class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${escapeHTML(test.name)}</div>
-                  <div class="text-[11px] text-slate-500">${test.parts.length} Part • ${testWordCount} từ</div>
-                </div>
-              </button>
-
-              <!-- Test CRUD Actions -->
-              <div class="flex items-center gap-1 shrink-0">
-                <button onclick="openPartModal('create', '${test.id}')" class="p-1.5 rounded-lg hover:bg-emerald-100 text-emerald-700" title="Thêm Part vào Test này">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
-                  </svg>
-                </button>
-                <button onclick="openTestModal('edit', '${test.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600" title="Đổi tên Test">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                  </svg>
-                </button>
-                <button onclick="confirmDeleteTest('${test.id}')" class="p-1.5 rounded-lg hover:bg-rose-100 text-rose-600" title="Xóa Test">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Parts List -->
-            ${isExpanded ? `
-              <div class="p-2 space-y-1 border-t border-slate-100 bg-white">
-                ${filteredParts.length === 0 ? `<div class="text-[11px] text-slate-400 px-2 py-1.5">Chưa có Part nào. Nhấn dấu + ở trên để thêm Part.</div>` : ''}
-                ${filteredParts.map(part => {
-                  const isActive = part.id === appState.activePartId && test.id === appState.activeTestId;
-                  return `
-                    <div class="group flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 transition-all ${isActive ? 'bg-indigo-600 text-white shadow-xs' : 'hover:bg-slate-100 text-slate-700'}">
-                      <button onclick="selectPart('${test.id}', '${part.id}')" class="flex-1 text-left min-w-0 flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold truncate">${escapeHTML(part.name)}</span>
-                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}">
-                          ${getWordCount(part)}
-                        </span>
-                      </button>
-
-                      <!-- Part Edit/Delete -->
-                      <div class="flex items-center gap-0.5 opacity-80 group-hover:opacity-100 shrink-0">
-                        <button onclick="openPartModal('edit', '${test.id}', '${part.id}')" class="p-1 rounded ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-slate-200 text-slate-500'}" title="Sửa Part">
-                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                          </svg>
-                        </button>
-                        <button onclick="confirmDeletePart('${test.id}', '${part.id}')" class="p-1 rounded ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-rose-100 text-rose-600'}" title="Xóa Part">
-                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : ''}
-          </div>
-        `;
+          <section class="border-b border-slate-200 py-2">
+            <button type="button" onclick="toggleTestExpand('${escapeHTML(test.id)}')" aria-expanded="${expanded}" class="w-full flex items-center justify-between gap-3 text-left py-2 rounded-lg hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold text-slate-900 truncate">${escapeHTML(test.name)}</span>
+                <span class="block text-xs text-slate-600">${test.parts.length} Part · ${total} từ</span>
+              </span>
+              <span class="text-slate-500 text-sm" aria-hidden="true">${expanded ? '−' : '+'}</span>
+            </button>
+            ${expanded ? `<div class="pl-2 space-y-1">${parts.map(part => {
+              const active = test.id === appState.activeTestId && part.id === appState.activePartId;
+              return `<button type="button" onclick="selectPart('${escapeHTML(test.id)}','${escapeHTML(part.id)}')" ${active ? 'aria-current="page"' : ''} class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left ${active ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-white'}"><span class="min-w-0 truncate text-sm font-medium">${escapeHTML(part.name)}</span><span class="shrink-0 text-xs font-semibold ${active ? 'text-white' : 'text-slate-600'}">${getWordCount(part)} từ</span></button>`;
+            }).join('')}</div>` : ''}
+          </section>`;
       }).join('');
     }
-
     function toggleTestExpand(testId) {
       const test = appState.tests.find(t => t.id === testId);
       if (test) {
@@ -925,6 +622,7 @@
       // Đóng mobile sidebar nếu đang mở
       document.getElementById('leftSidebar').classList.add('hidden');
       document.getElementById('sidebarBackdrop').classList.add('hidden');
+      document.querySelector('header button[aria-controls="leftSidebar"]')?.setAttribute('aria-expanded', 'false');
 
       renderSidebar();
       updateActivePartHeader();
@@ -937,10 +635,10 @@
           return;
         }
       }
-      appState.managePage = 0;
+      renderSidebar();
+      updateActivePartHeader();
       restartPartQuiz();
       initPartFlashcards();
-      renderManageTable();
     }
 
     function updateActivePartHeader() {
@@ -948,38 +646,29 @@
       const part = getActivePart();
       if (!test || !part) {
         document.getElementById('activeTestBadge').textContent = 'Chưa chọn Test';
-        document.getElementById('activePartTitle').textContent = 'Vui lòng tạo hoặc chọn một Part';
+        document.getElementById('activePartTitle').textContent = 'Chưa có Part khả dụng';
         document.getElementById('activePartDesc').textContent = '';
-        document.getElementById('activePartCountBadge').textContent = '0 từ vựng';
+        document.getElementById('activePartCountBadge').textContent = '0 từ';
         return;
       }
 
       document.getElementById('activeTestBadge').textContent = test.name;
       document.getElementById('activePartTitle').textContent = part.name;
       document.getElementById('activePartDesc').textContent = part.description || 'Bộ từ vựng luyện thi TOEIC theo Part.';
-      document.getElementById('activePartCountBadge').textContent = `${getWordCount(part)} từ vựng`;
+      document.getElementById('activePartCountBadge').textContent = `${getWordCount(part)} từ`;
     }
 
     function switchViewMode(mode) {
       appState.viewMode = mode;
-      const tabs = { quiz: 'tabQuiz', flashcard: 'tabFlashcard', manage: 'tabManage' };
-      const views = { quiz: 'viewQuiz', flashcard: 'viewFlashcard', manage: 'viewManage' };
-
-      Object.keys(tabs).forEach(k => {
-        const btn = document.getElementById(tabs[k]);
-        const sec = document.getElementById(views[k]);
-        if (k === mode) {
-          btn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-1.5';
-          sec.classList.remove('hidden');
-        } else {
-          btn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
-          sec.classList.add('hidden');
-        }
-      });
-
-      document.getElementById('quizConfigBar').style.display = mode === 'quiz' ? 'flex' : 'none';
+      const isQuiz = mode === 'quiz';
+      document.getElementById('tabQuiz').setAttribute('aria-pressed', String(isQuiz));
+      document.getElementById('tabFlashcard').setAttribute('aria-pressed', String(!isQuiz));
+      document.getElementById('tabQuiz').className = `px-3 py-2 rounded-lg text-sm font-semibold ${isQuiz ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900'}`;
+      document.getElementById('tabFlashcard').className = `px-3 py-2 rounded-lg text-sm font-semibold ${!isQuiz ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900'}`;
+      document.getElementById('viewQuiz').classList.toggle('hidden', !isQuiz);
+      document.getElementById('viewFlashcard').classList.toggle('hidden', isQuiz);
+      document.getElementById('quizConfigBar').classList.toggle('hidden', !isQuiz);
     }
-
     // =========================================================================
     // ENGINE TRẮC NGHIỆM TƯƠNG TÁC CHO PART ĐANG CHỌN
     // =========================================================================
@@ -992,15 +681,14 @@
       const emptyEl = document.getElementById('quizEmptyState');
       const activeEl = document.getElementById('quizActiveContainer');
 
-      if (!part || part.words.length < 2) {
+      if (!part || part.words.length < 4) {
+        appState.quizQuestions = [];
         emptyEl.classList.remove('hidden');
         activeEl.classList.add('hidden');
         return;
       }
 
-      emptyEl.classList.add('hidden');
-      activeEl.classList.remove('hidden');
-
+      appState.quizReviewMode = false;
       const dirSetting = document.getElementById('quizDirectionSelect').value;
       const shuffledWords = [...part.words];
       for (let index = shuffledWords.length - 1; index > 0; index--) {
@@ -1008,21 +696,38 @@
         [shuffledWords[index], shuffledWords[swapIndex]] = [shuffledWords[swapIndex], shuffledWords[index]];
       }
       const allPool = getAllDistractorPool();
-      const uniquePool = [...new Map(allPool.map(word => [normalizeWordKey(word.word), word])).values()];
-      const poolIndex = new Map(uniquePool.map((word, index) => [normalizeWordKey(word.word), index]));
+      const uniqueWords = [...new Map(allPool.map(word => [normalizeWordKey(word.word), word])).values()];
+      const directions = dirSetting === 'mixed' ? ['en-vi', 'vi-en'] : [dirSetting];
+      const enoughChoices = directions.every(direction => {
+        const answerProperty = direction === 'en-vi' ? 'meaning' : 'word';
+        return new Set(uniqueWords.map(word => normalizeWordKey(word[answerProperty]))).size >= 4;
+      });
+      if (!enoughChoices) {
+        appState.quizQuestions = [];
+        document.getElementById('quizEmptyMessage').textContent = 'Cần ít nhất 4 đáp án khác nhau theo chiều hỏi đã chọn. Import thêm từ vựng để tiếp tục.';
+        emptyEl.classList.remove('hidden');
+        activeEl.classList.add('hidden');
+        return;
+      }
+      document.getElementById('quizEmptyMessage').textContent = 'Cần ít nhất 4 từ để tạo đủ bốn đáp án. Bạn có thể import thêm từ vựng cho Part này.';
+      emptyEl.classList.add('hidden');
+      activeEl.classList.remove('hidden');
 
       appState.quizQuestions = shuffledWords.map(targetWord => {
         const dir = dirSetting === 'mixed'
           ? (Math.random() > 0.5 ? 'en-vi' : 'vi-en')
           : dirSetting;
 
-        const distractors = [];
-        const targetIndex = poolIndex.get(normalizeWordKey(targetWord.word));
-        if (targetIndex !== undefined) {
-          for (let offset = 1; offset < uniquePool.length && distractors.length < 3; offset++) {
-            distractors.push(uniquePool[(targetIndex + offset) % uniquePool.length]);
-          }
-        }
+        const answerProperty = dir === 'en-vi' ? 'meaning' : 'word';
+        const targetAnswer = normalizeWordKey(targetWord[answerProperty]);
+        const seenAnswers = new Set([targetAnswer]);
+        const distractorPool = uniqueWords.filter(word => {
+          const key = normalizeWordKey(word[answerProperty]);
+          if (seenAnswers.has(key)) return false;
+          seenAnswers.add(key);
+          return true;
+        }).sort(() => Math.random() - 0.5);
+        const distractors = distractorPool.slice(0, 3);
 
         const rawChoices = [targetWord, ...distractors].sort(() => Math.random() - 0.5);
         const correctIdx = rawChoices.findIndex(c => c.id === targetWord.id);
@@ -1030,7 +735,7 @@
         return {
           wordObj: targetWord,
           direction: dir,
-          choices: rawChoices.map(c => dir === 'en-vi' ? c.meaning : c.word),
+          choices: rawChoices.map(c => c[answerProperty]),
           correctIndex: correctIdx
         };
       });
@@ -1038,6 +743,20 @@
       appState.quizIndex = 0;
       appState.quizMiniPage = 0;
       appState.quizAnswers = {};
+      renderQuizQuestion();
+    }
+
+    function reviewWrongQuestions() {
+      const wrongQuestions = appState.quizQuestions.filter((question, index) =>
+        appState.quizAnswers[index] !== undefined && appState.quizAnswers[index] !== question.correctIndex
+      );
+      if (!wrongQuestions.length) return;
+      appState.quizQuestions = wrongQuestions;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      appState.quizMiniPage = 0;
+      appState.quizReviewMode = true;
+      document.getElementById('questionList').open = false;
       renderQuizQuestion();
     }
 
@@ -1059,6 +778,7 @@
       const pct = Math.round((answeredCount / total) * 100);
 
       document.getElementById('quizQCounter').textContent = `Câu ${appState.quizIndex + 1} / ${total}`;
+      if (appState.quizReviewMode) document.getElementById('quizQCounter').textContent += ' · Ôn lại';
       document.getElementById('quizPosTag').textContent = q.wordObj.pos || '(vocab)';
       document.getElementById('quizCorrectCount').textContent = correct;
       document.getElementById('quizWrongCount').textContent = wrong;
@@ -1108,10 +828,10 @@
             ${isAnswered ? 'disabled' : ''}
             class="p-4 rounded-xl border-2 text-left transition-all flex items-center gap-3 ${btnClass}"
           >
-            <span class="w-7 h-7 rounded-lg ${badgeClass} flex items-center justify-center text-xs font-extrabold shrink-0">
-              ${letters[idx]}
+            <span class="w-8 h-8 rounded-lg ${badgeClass} flex items-center justify-center text-sm font-bold shrink-0">
+              ${isAnswered && idx === q.correctIndex ? '✓' : isAnswered && idx === userChoice ? '✕' : letters[idx]}
             </span>
-            <span class="text-sm font-bold leading-snug">${escapeHTML(choiceText)}</span>
+            <span class="text-sm sm:text-base font-semibold leading-snug">${escapeHTML(choiceText)}</span>
           </button>
         `;
       }).join('');
@@ -1121,21 +841,19 @@
       if (isAnswered) {
         const isRight = userChoice === q.correctIndex;
         fbBox.classList.remove('hidden');
-        fbBox.className = `mt-5 p-4 rounded-xl border fade-in ${isRight ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-amber-50/80 border-amber-200 text-amber-950'}`;
+        fbBox.className = `mt-4 px-4 py-3 rounded-xl border fade-in ${isRight ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'}`;
         fbBox.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="space-y-1 text-xs sm:text-sm">
               <div class="font-extrabold">
-                ${isRight ? '✓ Chính xác!' : '✕ Chưa đúng!'}
+                <span aria-hidden="true">${isRight ? '✓' : '✕'}</span> ${isRight ? 'Chính xác!' : 'Chưa đúng!'}
                 <span class="ml-1 text-indigo-700">${escapeHTML(q.wordObj.word)}</span>
                 <span class="text-slate-500 font-normal">${escapeHTML(q.wordObj.pos)} ${escapeHTML(q.wordObj.phonetic)}</span>
                 — <strong>${escapeHTML(q.wordObj.meaning)}</strong>
               </div>
               ${q.wordObj.example ? `<div class="text-slate-600 italic">"${escapeHTML(q.wordObj.example)}"</div>` : ''}
             </div>
-            <button onclick="speakWord('${escapeHTML(q.wordObj.word).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 shrink-0">
-              🔊 Nghe
-            </button>
+            <button onclick="speakWord('${escapeHTML(q.wordObj.word).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 shrink-0" aria-label="Nghe từ ${escapeHTML(q.wordObj.word)}">🔊 Nghe</button>
           </div>
         `;
       } else {
@@ -1145,6 +863,9 @@
       // Nút điều hướng
       document.getElementById('btnQuizPrev').disabled = appState.quizIndex === 0;
       document.getElementById('btnQuizNext').disabled = appState.quizIndex === total - 1;
+      const wrongCount = Object.entries(appState.quizAnswers).filter(([idx, answer]) => appState.quizQuestions[idx].correctIndex !== answer).length;
+      document.getElementById('btnReviewWrong').classList.toggle('hidden', wrongCount === 0);
+      document.getElementById('btnReviewWrong').textContent = wrongCount ? `Ôn lại câu sai (${wrongCount})` : 'Ôn lại câu sai';
 
       // Mini Grid
       const miniGrid = document.getElementById('quizMiniGrid');
@@ -1156,14 +877,15 @@
       miniGrid.innerHTML = appState.quizQuestions.slice(miniStart, miniEnd).map((item, offset) => {
         const idx = miniStart + offset;
         const ans = appState.quizAnswers[idx];
-        let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+        let cls = 'bg-white text-slate-700 border-slate-300';
         if (ans !== undefined) {
           cls = ans === item.correctIndex
             ? 'bg-emerald-500 text-white border-emerald-600'
             : 'bg-rose-500 text-white border-rose-600';
         }
         const ring = idx === appState.quizIndex ? 'ring-2 ring-offset-1 ring-slate-900 font-extrabold' : 'font-semibold';
-        return `<button onclick="jumpQuizQuestion(${idx})" class="h-8 rounded-lg border text-xs ${cls} ${ring}">${idx + 1}</button>`;
+        const status = ans === undefined ? 'chưa trả lời' : ans === item.correctIndex ? 'trả lời đúng' : 'trả lời sai';
+        return `<button type="button" onclick="jumpQuizQuestion(${idx})" aria-label="Câu ${idx + 1}, ${status}" ${idx === appState.quizIndex ? 'aria-current="step"' : ''} class="min-h-9 rounded-lg border text-sm ${cls} ${ring}">${idx + 1}</button>`;
       }).join('');
       document.getElementById('quizMiniPageInfo').textContent = `Câu ${miniStart + 1}-${miniEnd} / ${total}`;
       document.getElementById('quizMiniPrev').disabled = appState.quizMiniPage === 0;
@@ -1171,11 +893,14 @@
     }
 
     function answerPartQuiz(choiceIdx) {
+      if (!appState.quizQuestions.length) return;
       if (appState.quizAnswers[appState.quizIndex] !== undefined) return;
       appState.quizAnswers[appState.quizIndex] = choiceIdx;
       const q = appState.quizQuestions[appState.quizIndex];
       speakWord(q.wordObj.word);
       renderQuizQuestion();
+      const nextButton = document.getElementById('btnQuizNext');
+      if (!nextButton.disabled) nextButton.focus();
     }
 
     function speakCurrentQuizWord() {
@@ -1278,464 +1003,31 @@
     }
 
     // =========================================================================
-    // QUẢN LÝ TỪ VỰNG (CRUD TABLE)
+    // Quiz list rendering
     // =========================================================================
-    function renderManageTable() {
-      const part = getActivePart();
-      const tbody = document.getElementById('vocabTableBody');
-      const countEl = document.getElementById('manageTableCount');
-      const pageInfo = document.getElementById('managePageInfo');
-      const prevButton = document.getElementById('managePrevPage');
-      const nextButton = document.getElementById('manageNextPage');
-
-      if (!part) {
-        tbody.innerHTML = '';
-        countEl.textContent = '0 từ vựng';
-        pageInfo.textContent = '';
-        prevButton.disabled = true;
-        nextButton.disabled = true;
-        return;
-      }
-
-      const kw = (document.getElementById('vocabSearchInput')?.value || '').trim().toLowerCase();
-      const filtered = kw
-        ? part.words.filter(w =>
-            w.word.toLowerCase().includes(kw) ||
-            w.meaning.toLowerCase().includes(kw) ||
-            (w.example && w.example.toLowerCase().includes(kw))
-          )
-        : part.words;
-
-      const pageSize = 50;
-      const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
-      appState.managePage = Math.min(appState.managePage, pageCount - 1);
-      const start = appState.managePage * pageSize;
-      const visibleWords = filtered.slice(start, start + pageSize);
-      countEl.textContent = `Hiển thị ${filtered.length} / ${part.words.length} từ vựng`;
-      pageInfo.textContent = `Trang ${appState.managePage + 1} / ${pageCount}`;
-      prevButton.disabled = appState.managePage === 0;
-      nextButton.disabled = appState.managePage >= pageCount - 1;
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-8 text-center text-xs sm:text-sm text-slate-400">
-              Không có từ vựng nào. Nhấn <strong>+ Thêm từ mới</strong> hoặc <strong>Import nhanh vào Part này</strong>.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = visibleWords.map((w, idx) => `
-        <tr class="hover:bg-slate-50/80 transition-colors">
-          <td class="py-3 px-4 text-xs font-bold text-slate-400">${start + idx + 1}</td>
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-slate-900">${escapeHTML(w.word)}</span>
-              <button onclick="speakWord('${escapeHTML(w.word).replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600" title="Nghe phát âm">🔊</button>
-            </div>
-            ${w.phonetic ? `<div class="text-xs text-indigo-600 font-medium">${escapeHTML(w.phonetic)}</div>` : ''}
-          </td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">${escapeHTML(w.pos || '(vocab)')}</span>
-          </td>
-          <td class="py-3 px-4">
-            <div class="font-semibold text-slate-800">${escapeHTML(w.meaning)}</div>
-            ${w.example ? `<div class="text-xs text-slate-500 italic mt-0.5">"${escapeHTML(w.example)}"</div>` : ''}
-          </td>
-          <td class="py-3 px-4 text-right space-x-1">
-            <button onclick="openVocabModal('edit', '${w.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">Sửa</button>
-            <button onclick="confirmDeleteVocab('${w.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Xóa</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function changeManagePage(delta) {
-      appState.managePage += delta;
-      renderManageTable();
-    }
-
-    // =========================================================================
-    // CRUD OPERATIONS: TEST, PART, VOCABULARY
-    // =========================================================================
-    function openTestModal(mode, testId = null) {
-      appState.editingTestId = mode === 'edit' ? testId : null;
-      const title = document.getElementById('testModalTitle');
-      const input = document.getElementById('inputTestName');
-      const autoWrap = document.getElementById('autoCreatePartsWrap');
-
-      if (mode === 'edit') {
-        const test = appState.tests.find(t => t.id === testId);
-        title.textContent = 'Đổi tên bộ Test';
-        input.value = test ? test.name : '';
-        autoWrap.classList.add('hidden');
-      } else {
-        title.textContent = 'Thêm bộ Test mới';
-        input.value = `ETS 2026 - Test ${appState.tests.length + 1}`;
-        autoWrap.classList.remove('hidden');
-      }
-
-      document.getElementById('testModal').classList.remove('hidden');
-      input.focus();
-    }
-
-    function saveTestModal() {
-      const name = document.getElementById('inputTestName').value.trim();
-      if (!name) {
-        showToast('Vui lòng nhập tên bộ Test!', true);
-        return;
-      }
-
-      if (appState.editingTestId) {
-        const test = appState.tests.find(t => t.id === appState.editingTestId);
-        if (test) test.name = name;
-        showToast('Đã cập nhật tên bộ Test');
-      } else {
-        const newTestId = 'test-' + Date.now();
-        const autoParts = document.getElementById('chkAutoParts').checked;
-        const defaultParts = autoParts ? [
-          { id: newTestId + '-p1', name: 'Part 1: Photographs', description: 'Từ vựng mô tả tranh', words: [] },
-          { id: newTestId + '-p2', name: 'Part 2: Question - Response', description: 'Từ vựng hỏi đáp', words: [] },
-          { id: newTestId + '-p3', name: 'Part 3: Conversations', description: 'Từ vựng hội thoại ngắn', words: [] },
-          { id: newTestId + '-p4', name: 'Part 4: Talks', description: 'Từ vựng bài nói chuyện ngắn', words: [] },
-          { id: newTestId + '-p5', name: 'Part 5: Incomplete Sentences', description: 'Từ vựng hoàn thành câu', words: [] },
-          { id: newTestId + '-p6', name: 'Part 6: Text Completion', description: 'Từ vựng hoàn thành đoạn văn', words: [] },
-          { id: newTestId + '-p7', name: 'Part 7: Reading Comprehension', description: 'Từ vựng đọc hiểu', words: [] }
-        ] : [
-          { id: newTestId + '-p1', name: 'Part 1: General Vocabulary', description: 'Danh sách từ vựng', words: [] }
-        ];
-
-        appState.tests.push({
-          id: newTestId,
-          name,
-          expanded: true,
-          parts: defaultParts
-        });
-        selectPart(newTestId, defaultParts[0].id);
-        showToast(`Đã tạo bộ "${name}"`);
-      }
-
-      closeModal('testModal');
-      renderSidebar();
-      updateActivePartHeader();
-    }
-
-    function confirmDeleteTest(testId) {
-      const test = appState.tests.find(t => t.id === testId);
-      if (!test) return;
-      document.getElementById('delModalTitle').textContent = 'Xóa bộ Test?';
-      document.getElementById('delModalMsg').textContent = `Bạn có chắc muốn xóa "${test.name}" cùng toàn bộ các Part và từ vựng bên trong?`;
-      document.getElementById('btnConfirmDelete').onclick = async () => {
-        const deletedParts = test.parts.map(part => partDataKey(test.id, part.id));
-        try {
-          for (const key of deletedParts) await deleteRecord(key);
-          if (appState.catalogTestIds.includes(testId)) {
-            const deletedTestIds = new Set((await readRecord('deleted-tests')) || []);
-            deletedTestIds.add(testId);
-            await writeRecord('deleted-tests', [...deletedTestIds]);
-          }
-        } catch (error) {
-          console.error('Không thể xóa dữ liệu Test:', error);
-          showToast('Không thể xóa dữ liệu Test khỏi bộ nhớ.', true);
-          return;
-        }
-        appState.tests = appState.tests.filter(t => t.id !== testId);
-        try {
-          await writeRecord(METADATA_KEY, metadataSnapshot());
-        } catch (error) {
-          console.error('Không thể lưu danh mục sau khi xóa Test:', error);
-          showToast('Không thể lưu danh mục sau khi xóa Test.', true);
-          return;
-        }
-        if (appState.activeTestId === testId && appState.tests.length > 0) {
-          const firstTest = appState.tests[0];
-          selectPart(firstTest.id, firstTest.parts[0]?.id || null);
-        } else {
-          renderSidebar();
-          updateActivePartHeader();
-        }
-        closeModal('confirmDeleteModal');
-        showToast('Đã xóa bộ Test');
-      };
-      document.getElementById('confirmDeleteModal').classList.remove('hidden');
-    }
-
-    function openPartModal(mode, testId, partId = null) {
-      appState.targetTestIdForPart = testId;
-      appState.editingPartId = mode === 'edit' ? partId : null;
-      const test = appState.tests.find(t => t.id === testId);
-
-      document.getElementById('partModalSubtitle').textContent = `Thuộc bộ Test: ${test ? test.name : ''}`;
-      const nameInput = document.getElementById('inputPartName');
-      const descInput = document.getElementById('inputPartDesc');
-
-      if (mode === 'edit' && test) {
-        const part = test.parts.find(p => p.id === partId);
-        document.getElementById('partModalTitle').textContent = 'Chỉnh sửa Part';
-        nameInput.value = part ? part.name : '';
-        descInput.value = part ? part.description : '';
-      } else {
-        document.getElementById('partModalTitle').textContent = 'Thêm Part mới';
-        nameInput.value = `Part ${(test ? test.parts.length : 0) + 1}`;
-        descInput.value = '';
-      }
-
-      document.getElementById('partModal').classList.remove('hidden');
-      nameInput.focus();
-    }
-
-    function savePartModal() {
-      const test = appState.tests.find(t => t.id === appState.targetTestIdForPart);
-      if (!test) return;
-
-      const name = document.getElementById('inputPartName').value.trim();
-      const desc = document.getElementById('inputPartDesc').value.trim();
-      if (!name) {
-        showToast('Vui lòng nhập tên Part!', true);
-        return;
-      }
-
-      if (appState.editingPartId) {
-        const part = test.parts.find(p => p.id === appState.editingPartId);
-        if (part) {
-          part.name = name;
-          part.description = desc;
-        }
-        showToast('Đã cập nhật thông tin Part');
-      } else {
-        const newPartId = 'part-' + Date.now();
-        test.parts.push({
-          id: newPartId,
-          name,
-          description: desc,
-          words: [],
-          wordCount: 0
-        });
-        selectPart(test.id, newPartId);
-        showToast(`Đã thêm "${name}"`);
-      }
-
-      closeModal('partModal');
-      renderSidebar();
-      updateActivePartHeader();
-    }
-
-    function confirmDeletePart(testId, partId) {
-      const test = appState.tests.find(t => t.id === testId);
-      const part = test?.parts.find(p => p.id === partId);
-      if (!part) return;
-
-      document.getElementById('delModalTitle').textContent = 'Xóa Part?';
-      document.getElementById('delModalMsg').textContent = `Xóa "${part.name}" (${getWordCount(part)} từ vựng) khỏi ${test.name}?`;
-      document.getElementById('btnConfirmDelete').onclick = async () => {
-        const originalParts = test.parts;
-        const remainingParts = originalParts.filter(p => p.id !== partId);
-        try {
-          await deleteRecord(partDataKey(test.id, partId));
-          if ((appState.catalogPartIds[test.id] || []).includes(partId)) {
-            const deletedParts = await readRecord('deleted-parts') || {};
-            const testDeletedParts = new Set(deletedParts[test.id] || []);
-            testDeletedParts.add(partId);
-            deletedParts[test.id] = [...testDeletedParts];
-            await writeRecord('deleted-parts', deletedParts);
-          }
-          test.parts = remainingParts;
-          await writeRecord(METADATA_KEY, metadataSnapshot());
-        } catch (error) {
-          test.parts = originalParts;
-          console.error('Không thể xóa dữ liệu Part:', error);
-          showToast('Không thể xóa dữ liệu Part khỏi bộ nhớ.', true);
-          return;
-        }
-        if (appState.activePartId === partId) {
-          selectPart(test.id, test.parts[0]?.id || null);
-        } else {
-          renderSidebar();
-        }
-        closeModal('confirmDeleteModal');
-        showToast('Đã xóa Part');
-      };
-      document.getElementById('confirmDeleteModal').classList.remove('hidden');
-    }
-
-    function openVocabModal(mode, vocabId = null) {
-      const test = getActiveTest();
-      const part = getActivePart();
-      if (!test || !part) {
-        showToast('Vui lòng chọn một Part trước khi thêm từ!', true);
-        return;
-      }
-
-      appState.editingVocabId = mode === 'edit' ? vocabId : null;
-      document.getElementById('vocabModalTarget').textContent = `${test.name} › ${part.name}`;
-
-      if (mode === 'edit') {
-        const w = part.words.find(item => item.id === vocabId);
-        document.getElementById('vocabModalTitle').textContent = 'Chỉnh sửa từ vựng';
-        document.getElementById('inputVocabWord').value = w.word;
-        document.getElementById('inputVocabPos').value = w.pos || '(n)';
-        document.getElementById('inputVocabPhonetic').value = w.phonetic || '';
-        document.getElementById('inputVocabMeaning').value = w.meaning;
-        document.getElementById('inputVocabExample').value = w.example || '';
-      } else {
-        document.getElementById('vocabModalTitle').textContent = 'Thêm từ vựng mới';
-        document.getElementById('inputVocabWord').value = '';
-        document.getElementById('inputVocabPos').value = '(n)';
-        document.getElementById('inputVocabPhonetic').value = '';
-        document.getElementById('inputVocabMeaning').value = '';
-        document.getElementById('inputVocabExample').value = '';
-      }
-
-      document.getElementById('vocabModal').classList.remove('hidden');
-      document.getElementById('inputVocabWord').focus();
-    }
-
     function normalizeWordKey(word) {
       return word.normalize('NFKC').trim().toLocaleLowerCase();
     }
 
-    async function saveVocabModal() {
-      const part = getActivePart();
-      const test = getActiveTest();
-      if (!part || !test) return;
-
-      const word = document.getElementById('inputVocabWord').value.trim();
-      const pos = document.getElementById('inputVocabPos').value;
-      const phonetic = document.getElementById('inputVocabPhonetic').value.trim();
-      const meaning = document.getElementById('inputVocabMeaning').value.trim();
-      const example = document.getElementById('inputVocabExample').value.trim();
-
-      if (!word || !meaning) {
-        showToast('Vui lòng nhập đầy đủ Từ tiếng Anh và Nghĩa tiếng Việt!', true);
-        return;
-      }
-
-      const normalizedWord = normalizeWordKey(word);
-      const duplicate = part.words.find(item =>
-        item.id !== appState.editingVocabId && normalizeWordKey(item.word) === normalizedWord
-      );
-      if (duplicate) {
-        showToast(`Từ "${word}" đã có trong Part này.`, true);
-        return;
-      }
-
-      const originalWords = part.words.map(item => ({ ...item }));
-      if (appState.editingVocabId) {
-        const target = part.words.find(w => w.id === appState.editingVocabId);
-        if (target) {
-          Object.assign(target, { word, pos, phonetic, meaning, example });
-        }
-      } else {
-        part.words.unshift({
-          id: 'w-' + Date.now(),
-          word,
-          pos,
-          phonetic,
-          meaning,
-          example
-        });
-      }
-
-      try {
-        await persistPartWords(test, part);
-      } catch (error) {
-        part.words = originalWords;
-        part.wordCount = originalWords.length;
-        console.error('Không thể lưu từ vựng:', error);
-        showToast('Không thể lưu từ vựng vào bộ nhớ trình duyệt.', true);
-        return;
-      }
-      showToast(appState.editingVocabId ? `Đã cập nhật từ "${word}"` : `Đã thêm từ "${word}"`);
-      closeModal('vocabModal');
-      renderSidebar();
-      updateActivePartHeader();
-      renderManageTable();
-      restartPartQuiz();
-      initPartFlashcards();
-    }
-
-    function confirmDeleteVocab(vocabId) {
-      const part = getActivePart();
-      const w = part?.words.find(item => item.id === vocabId);
-      if (!w) return;
-
-      document.getElementById('delModalTitle').textContent = 'Xóa từ vựng?';
-      document.getElementById('delModalMsg').textContent = `Bạn có chắc muốn xóa từ "${w.word}" (${w.meaning}) khỏi ${part.name}?`;
-      document.getElementById('btnConfirmDelete').onclick = async () => {
-        const originalWords = part.words;
-        part.words = part.words.filter(item => item.id !== vocabId);
-        try {
-          await persistPartWords(getActiveTest(), part);
-        } catch (error) {
-          part.words = originalWords;
-          part.wordCount = originalWords.length;
-          console.error('Không thể lưu thao tác xóa từ:', error);
-          showToast('Không thể lưu thay đổi vào bộ nhớ trình duyệt.', true);
-          return;
-        }
-        closeModal('confirmDeleteModal');
-        renderSidebar();
-        updateActivePartHeader();
-        renderManageTable();
-        restartPartQuiz();
-        initPartFlashcards();
-        showToast(`Đã xóa từ "${w.word}"`);
-      };
-      document.getElementById('confirmDeleteModal').classList.remove('hidden');
-    }
-
-    // =========================================================================
-    // BULK IMPORT & JSON EXPORT/IMPORT
-    // =========================================================================
     function openBulkImportModal(preselectActive = false) {
       const testSelect = document.getElementById('importTestSelect');
-      testSelect.innerHTML = appState.tests.map(t =>
-        `<option value="${t.id}">${escapeHTML(t.name)}</option>`
-      ).join('') + `<option value="__new__">+ Tạo bộ Test mới...</option>`;
-
-      if (preselectActive && appState.activeTestId) {
-        testSelect.value = appState.activeTestId;
-      }
-
+      testSelect.innerHTML = appState.tests.map(test => `<option value="${escapeHTML(test.id)}">${escapeHTML(test.name)}</option>`).join('');
+      if (preselectActive && appState.activeTestId) testSelect.value = appState.activeTestId;
       onImportTestChange(preselectActive ? appState.activePartId : null);
       document.getElementById('bulkImportTextarea').value = '';
       document.getElementById('chkImportOverwrite').checked = false;
+      document.getElementById('dataMenu').open = false;
       document.getElementById('bulkImportModal').classList.remove('hidden');
+      document.getElementById('importTestSelect').focus();
     }
 
     function onImportTestChange(preselectPartId = null) {
-      const testVal = document.getElementById('importTestSelect').value;
-      const newTestInput = document.getElementById('importNewTestName');
+      const test = appState.tests.find(item => item.id === document.getElementById('importTestSelect').value);
       const partSelect = document.getElementById('importPartSelect');
-
-      if (testVal === '__new__') {
-        newTestInput.classList.remove('hidden');
-        partSelect.innerHTML = `<option value="__new__">+ Tạo Part mới...</option>`;
-        onImportPartChange();
-      } else {
-        newTestInput.classList.add('hidden');
-        const test = appState.tests.find(t => t.id === testVal);
-        partSelect.innerHTML = (test ? test.parts : []).map(p =>
-          `<option value="${p.id}">${escapeHTML(p.name)}</option>`
-        ).join('') + `<option value="__new__">+ Tạo Part mới...</option>`;
-
-        if (preselectPartId && test?.parts.some(p => p.id === preselectPartId)) {
-          partSelect.value = preselectPartId;
-        }
-        onImportPartChange();
-      }
-    }
-
-    function onImportPartChange() {
-      const partVal = document.getElementById('importPartSelect').value;
-      const newPartInput = document.getElementById('importNewPartName');
-      if (partVal === '__new__') {
-        newPartInput.classList.remove('hidden');
-      } else {
-        newPartInput.classList.add('hidden');
-      }
+      partSelect.innerHTML = (test?.parts || []).map(part =>
+        `<option value="${escapeHTML(part.id)}">${escapeHTML(part.name)}</option>`
+      ).join('');
+      if (preselectPartId && test?.parts.some(part => part.id === preselectPartId)) partSelect.value = preselectPartId;
     }
 
     function fillImportSample() {
@@ -1818,57 +1110,19 @@
     }
 
     async function executeBulkImport() {
-      const rawText = document.getElementById('bulkImportTextarea').value;
-      const newWords = parseDelimitedLines(rawText);
-
+      const newWords = parseDelimitedLines(document.getElementById('bulkImportTextarea').value);
       if (newWords.length === 0) {
-        showToast('Không tìm thấy dòng từ vựng hợp lệ nào! Hãy kiểm tra định dạng ngăn cách.', true);
+        showToast('Không tìm thấy dòng từ vựng hợp lệ nào. Hãy kiểm tra định dạng.', true);
         return;
       }
 
-      let testId = document.getElementById('importTestSelect').value;
-      let targetTest = null;
-      const creatingTest = testId === '__new__';
-
-      if (creatingTest) {
-        const newTestName = document.getElementById('importNewTestName').value.trim();
-        if (!newTestName) {
-          showToast('Vui lòng nhập tên bộ Test mới!', true);
-          return;
-        }
-        testId = 'test-' + Date.now();
-        targetTest = { id: testId, name: newTestName, expanded: true, parts: [] };
-      } else {
-        targetTest = appState.tests.find(t => t.id === testId);
-      }
-      if (!targetTest) {
-        showToast('Vui lòng chọn một Test hợp lệ.', true);
-        return;
-      }
-
-      let partId = document.getElementById('importPartSelect').value;
-      let targetPart = null;
-      const creatingPart = partId === '__new__';
-
-      if (creatingPart) {
-        const newPartName = document.getElementById('importNewPartName').value.trim();
-        if (!newPartName) {
-          showToast('Vui lòng nhập tên Part mới!', true);
-          return;
-        }
-        partId = 'part-' + Date.now();
-        targetPart = { id: partId, name: newPartName, description: 'Bộ từ vựng được import hàng loạt', words: [] };
-        targetTest.parts.push(targetPart);
-      } else {
-        targetPart = targetTest.parts.find(p => p.id === partId);
-      }
-
-      if (!targetPart) {
+      const targetTest = appState.tests.find(test => test.id === document.getElementById('importTestSelect').value);
+      const targetPart = targetTest?.parts.find(part => part.id === document.getElementById('importPartSelect').value);
+      if (!targetTest || !targetPart) {
         showToast('Vui lòng chọn một Test và Part hợp lệ.', true);
         return;
       }
 
-      const overwrite = document.getElementById('chkImportOverwrite').checked;
       try {
         await loadPartWords(targetTest, targetPart);
       } catch (error) {
@@ -1876,10 +1130,12 @@
         showToast('Không thể tải Part đích để import.', true);
         return;
       }
-      const originalWords = targetPart.words.map(item => ({ ...item }));
-      const seen = new Set(overwrite ? [] : targetPart.words.map(item => normalizeWordKey(item.word)));
-      const uniqueWords = newWords.filter(item => {
-        const key = normalizeWordKey(item.word);
+
+      const originalWords = targetPart.words.map(word => ({ ...word }));
+      const overwrite = document.getElementById('chkImportOverwrite').checked;
+      const seen = new Set(overwrite ? [] : targetPart.words.map(word => normalizeWordKey(word.word)));
+      const uniqueWords = newWords.filter(word => {
+        const key = normalizeWordKey(word.word);
         if (!key || seen.has(key)) return false;
         seen.add(key);
         return true;
@@ -1889,30 +1145,23 @@
         showToast(`Không có từ mới để thêm; đã bỏ qua ${skippedCount} từ trùng.`, true);
         return;
       }
-      if (overwrite) {
-        targetPart.words = uniqueWords;
-      } else {
-        targetPart.words.push(...uniqueWords);
-      }
 
-      if (creatingTest) appState.tests.push(targetTest);
+      targetPart.words = overwrite ? uniqueWords : targetPart.words.concat(uniqueWords);
       try {
         await persistPartWords(targetTest, targetPart);
       } catch (error) {
         targetPart.words = originalWords;
         targetPart.wordCount = originalWords.length;
-        if (creatingPart) targetTest.parts = targetTest.parts.filter(part => part.id !== partId);
-        if (creatingTest) appState.tests = appState.tests.filter(test => test.id !== testId);
         console.error('Không thể lưu dữ liệu import:', error);
         showToast('Không thể lưu dữ liệu đã import vào bộ nhớ trình duyệt.', true);
         return;
       }
       closeModal('bulkImportModal');
-      selectPart(targetTest.id, targetPart.id);
+      await selectPart(targetTest.id, targetPart.id);
       showToast(`Đã import ${uniqueWords.length} từ; bỏ qua ${skippedCount} từ trùng.`);
     }
-
     async function exportAllJSON() {
+      document.getElementById('dataMenu').open = false;
       try {
         const testsWithWords = [];
         for (const test of appState.tests) {
@@ -1940,6 +1189,7 @@
     }
 
     async function importAllJSON(event) {
+      document.getElementById('dataMenu').open = false;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
