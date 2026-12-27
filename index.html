@@ -258,6 +258,13 @@
               Thẻ tiếp →
             </button>
           </div>
+          <div id="reviewRecallActions" class="hidden pt-2 text-center">
+            <p id="reviewRecallPrompt" class="mb-3 text-sm font-medium text-slate-600">Hãy tự nhớ nghĩa trước khi lật thẻ.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="rateReviewWord(false)" class="rounded-xl border border-indigo-200 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Chưa nhớ · Ôn lại</button>
+              <button type="button" onclick="rateReviewWord(true)" class="rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800">Đã nhớ · Từ tiếp theo</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -340,6 +347,7 @@
       quizQuestions: [], quizIndex: 0, quizAnswers: {}, fcWords: [], fcIndex: 0, fcFlipped: false,
       quizMiniPage: 0, quizReviewMode: false,
       reviewMarks: new Set(),
+      reviewSessionTotal: 0, reviewCompleted: 0,
     };
 
     function openDatabase() {
@@ -963,9 +971,14 @@
       updateReviewTabCount();
 
       appState.fcWords = part ? (isReviewMode ? part.words.filter(word => appState.reviewMarks.has(getReviewMarkKey(word))) : [...part.words]) : [];
+      if (isReviewMode) {
+        appState.reviewSessionTotal = appState.fcWords.length;
+        appState.reviewCompleted = 0;
+        appState.fcWords.sort(() => Math.random() - 0.5);
+      }
       if (!appState.fcWords.length) {
         document.getElementById('fcEmptyMessage').textContent = isReviewMode
-          ? 'Chưa có từ nào được đánh dấu trong Part này. Hãy đánh dấu từ ở Trắc nghiệm hoặc Flashcard để gom vào đây.'
+          ? (appState.reviewCompleted > 0 ? `Bạn đã ôn xong ${appState.reviewCompleted} từ trong lượt này. Hãy đánh dấu thêm từ để tạo lượt ôn mới.` : 'Chưa có từ nào được đánh dấu trong Part này. Hãy đánh dấu từ ở Trắc nghiệm hoặc Flashcard để gom vào đây.')
           : 'Part này chưa có từ vựng. Hãy import danh sách từ để học Flashcard.';
         emptyEl.classList.remove('hidden');
         activeEl.classList.add('hidden');
@@ -984,7 +997,13 @@
       if (total === 0) return;
 
       const w = appState.fcWords[appState.fcIndex];
-      document.getElementById('fcCounter').textContent = `Thẻ ${appState.fcIndex + 1} / ${total}`;
+      document.getElementById('fcCounter').textContent = appState.viewMode === 'review'
+        ? `Còn ${total} từ · Đã nhớ ${appState.reviewCompleted}/${appState.reviewSessionTotal}`
+        : `Thẻ ${appState.fcIndex + 1} / ${total}`;
+      document.getElementById('reviewRecallActions').classList.toggle('hidden', appState.viewMode !== 'review' || !appState.fcFlipped);
+      document.getElementById('reviewRecallPrompt').textContent = appState.fcFlipped
+        ? 'Bạn tự đánh giá thế nào?'
+        : 'Hãy tự nhớ nghĩa tiếng Việt, rồi lật thẻ để kiểm tra.';
       document.getElementById('fcPos').textContent = w.pos || '(vocab)';
       document.getElementById('fcWord').textContent = w.word;
       document.getElementById('fcPhonetic').textContent = w.phonetic || '';
@@ -1027,6 +1046,41 @@
       appState.fcFlipped = false;
       renderFlashcard();
       showToast('Đã xáo trộn thứ tự Flashcard');
+    }
+
+    function rateReviewWord(remembered) {
+      if (appState.viewMode !== 'review' || !appState.fcWords.length || !appState.fcFlipped) return;
+      const currentWord = appState.fcWords[appState.fcIndex];
+      if (!remembered) {
+        appState.fcWords.push(...appState.fcWords.splice(appState.fcIndex, 1));
+        appState.fcIndex = 0;
+        appState.fcFlipped = false;
+        renderFlashcard();
+        showToast('Từ này sẽ quay lại cuối lượt ôn');
+        return;
+      }
+
+      const key = getReviewMarkKey(currentWord);
+      appState.reviewMarks.delete(key);
+      try {
+        localStorage.setItem(REVIEW_MARKS_KEY, JSON.stringify([...appState.reviewMarks]));
+      } catch (error) {
+        appState.reviewMarks.add(key);
+        showToast('Không lưu được tiến độ ôn tập trong trình duyệt.', true);
+        return;
+      }
+      appState.reviewCompleted++;
+      appState.fcWords.splice(appState.fcIndex, 1);
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      updateReviewTabCount();
+      if (appState.fcWords.length) renderFlashcard();
+      else {
+        document.getElementById('fcEmptyMessage').textContent = `Bạn đã ôn xong ${appState.reviewCompleted} từ trong lượt này. Hãy đánh dấu thêm từ để tạo lượt ôn mới.`;
+        document.getElementById('fcEmptyState').classList.remove('hidden');
+        document.getElementById('fcActiveContainer').classList.add('hidden');
+      }
+      showToast('Đã nhớ từ này, chuyển sang từ tiếp theo');
     }
 
     // =========================================================================
