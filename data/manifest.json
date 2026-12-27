@@ -49,34 +49,6 @@
           "dataPath": "data/parts/ets2026-t10-p7.json"
         }
       ]
-    },
-    {
-      "id": "test-1",
-      "name": "ETS 2024 - Test 1",
-      "expanded": false,
-      "parts": [
-        {
-          "id": "t1-p1",
-          "name": "Part 1: Photographs",
-          "description": "Từ vựng mô tả tranh, tư thế, hành động và vị trí đồ vật.",
-          "wordCount": 6,
-          "dataPath": "data/parts/t1-p1.json"
-        },
-        {
-          "id": "t1-p2",
-          "name": "Part 2: Question - Response",
-          "description": "Từ vựng thường gặp trong hội thoại hỏi đáp công sở hàng ngày.",
-          "wordCount": 4,
-          "dataPath": "data/parts/t1-p2.json"
-        },
-        {
-          "id": "t1-p5",
-          "name": "Part 5: Incomplete Sentences",
-          "description": "Từ vựng trọng tâm về hợp đồng, nhân sự, tài chính và quản lý.",
-          "wordCount": 6,
-          "dataPath": "data/parts/t1-p5.json"
-        }
-      ]
     }
   ]
 }

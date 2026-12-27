@@ -22,6 +22,19 @@
     };
   </script>
   <style>
+    :root { color-scheme: light; }
+    body { background: radial-gradient(ellipse at 8% 0%, rgba(224,231,255,.62), transparent 32rem), #f8fafc; }
+    button { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, label:focus-within { outline: 3px solid rgba(99,102,241,.28); outline-offset: 2px; }
+    header { box-shadow: 0 1px 3px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.035); }
+    #leftSidebar { border-radius: 1.25rem; box-shadow: 0 10px 30px rgba(15,23,42,.045); }
+    main > div, main > section > div { box-shadow: 0 8px 28px rgba(15,23,42,.035); }
+    main button:not(:disabled):active { transform: translateY(1px); }
+    #testTreeContainer > * { transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+    #testTreeContainer > *:hover { border-color: #c7d2fe; box-shadow: 0 4px 14px rgba(79,70,229,.07); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -135,7 +148,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-600 mb-1">
-              <span id="activeTestBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 border border-indigo-100">Test 1</span>
+              <span id="activeTestBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 border border-indigo-100">ETS 2026 - Test 9</span>
               <span>›</span>
               <span id="activePartCountBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">0 từ vựng</span>
             </div>
@@ -394,12 +407,12 @@
   <div id="testModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
       <h3 id="testModalTitle" class="text-lg font-extrabold text-slate-900">Thêm bộ Test mới</h3>
-      <p class="text-xs text-slate-500 mt-1">Tạo bộ đề TOEIC mới (ví dụ: ETS 2024 - Test 2, Economy Test 1...)</p>
+      <p class="text-xs text-slate-500 mt-1">Tạo bộ đề TOEIC mới để sắp xếp từ vựng theo từng Part.</p>
 
       <div class="mt-4 space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Tên bộ Test *</label>
-          <input type="text" id="inputTestName" placeholder="Ví dụ: ETS 2024 - Test 2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+          <input type="text" id="inputTestName" placeholder="Ví dụ: ETS 2026 - Test 11" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
         </div>
 
         <div id="autoCreatePartsWrap" class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
@@ -423,7 +436,7 @@
   <div id="partModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
       <h3 id="partModalTitle" class="text-lg font-extrabold text-slate-900">Thêm Part mới</h3>
-      <p id="partModalSubtitle" class="text-xs text-slate-500 mt-1">Thuộc bộ Test: Test 1</p>
+      <p id="partModalSubtitle" class="text-xs text-slate-500 mt-1">Thuộc bộ Test: ETS 2026 - Test 9</p>
 
       <div class="mt-4 space-y-3.5">
         <div>
@@ -449,7 +462,7 @@
   <div id="vocabModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 fade-in">
       <h3 id="vocabModalTitle" class="text-lg font-extrabold text-slate-900">Thêm từ vựng mới</h3>
-      <p id="vocabModalTarget" class="text-xs text-indigo-600 font-semibold mt-0.5">Test 1 › Part 1</p>
+      <p id="vocabModalTarget" class="text-xs text-indigo-600 font-semibold mt-0.5">ETS 2026 - Test 9 › Part 5</p>
 
       <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="sm:col-span-2">
@@ -569,7 +582,7 @@
 
   <script>
     // =========================================================================
-    // DỮ LIỆU MẪU BAN ĐẦU (ETS 2026 - TEST 10 - PART 5 & PART 6 + ETS 2024)
+    // DỮ LIỆU MẪU BAN ĐẦU (ETS 2026 - TEST 9 & TEST 10)
     // =========================================================================
     const STORAGE_KEY = 'toeic_vocab_master_v3';
     const DATABASE_NAME = 'toeic-vocab-master';
@@ -712,6 +725,12 @@
         }
         const savedTestIds = new Set((savedMetadata || []).map(test => test.id));
         const deletedTestIds = new Set((await readRecord('deleted-tests')) || []);
+        // Remove the retired ETS 2024 - Test 1 from existing browser catalogs too.
+        deletedTestIds.add('test-1');
+        await writeRecord('deleted-tests', [...deletedTestIds]);
+        for (const partId of ['t1-p1', 't1-p2', 't1-p5']) {
+          await deleteRecord(partDataKey('test-1', partId));
+        }
         const deletedParts = await readRecord('deleted-parts') || {};
         appState.tests = savedMetadata
           ? savedMetadata.filter(test => !deletedTestIds.has(test.id)).map(test => {
@@ -1354,7 +1373,7 @@
         autoWrap.classList.add('hidden');
       } else {
         title.textContent = 'Thêm bộ Test mới';
-        input.value = `ETS 2024 - Test ${appState.tests.length + 1}`;
+        input.value = `ETS 2026 - Test ${appState.tests.length + 1}`;
         autoWrap.classList.remove('hidden');
       }
 
