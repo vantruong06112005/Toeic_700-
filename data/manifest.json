@@ -23,6 +23,20 @@
       ]
     },
     {
+      "id": "ets-2026-t7",
+      "name": "ETS 2026 - Test 7",
+      "expanded": true,
+      "parts": [
+        {
+          "id": "ets2026-t7-p5",
+          "name": "Part 5: Incomplete Sentences",
+          "description": "Bộ 121 từ vựng trọng tâm ETS 2026 Test 7 - Part 5.",
+          "wordCount": 121,
+          "dataPath": "data/parts/ets2026-t7-p5.json"
+        }
+      ]
+    },
+    {
       "id": "ets-2026-t9",
       "name": "ETS 2026 - Test 9",
       "expanded": true,
