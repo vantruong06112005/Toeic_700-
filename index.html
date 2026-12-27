@@ -461,7 +461,7 @@
         } catch (error) {
           console.warn('Không thể đọc danh sách từ cần ôn:', error);
         }
-        const response = await fetch('data/manifest.json');
+        const response = await fetch(`data/manifest.json?refresh=${Date.now()}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('Could not load vocabulary catalog (' + response.status + ')');
         const manifest = await response.json();
         if (!manifest || !Array.isArray(manifest.tests)) throw new Error('Invalid vocabulary catalog');
