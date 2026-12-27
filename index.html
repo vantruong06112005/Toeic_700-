@@ -139,6 +139,7 @@
         <div class="flex items-center gap-1 rounded-xl bg-white p-1 border border-slate-200 shrink-0" role="group" aria-label="Chế độ học">
           <button onclick="switchViewMode('quiz')" id="tabQuiz" aria-pressed="true" class="px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700">Trắc nghiệm</button>
           <button onclick="switchViewMode('flashcard')" id="tabFlashcard" aria-pressed="false" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Flashcard</button>
+          <button onclick="switchViewMode('review')" id="tabReview" aria-pressed="false" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Ôn tập <span id="reviewTabCount" class="ml-1 text-xs">0</span></button>
         </div>
       </div>
       <div id="quizConfigBar" class="flex flex-wrap items-center gap-2 text-sm">
@@ -172,6 +173,7 @@
               <button id="quizSpeakBtn" onclick="speakCurrentQuizWord()" class="p-2 rounded-lg border border-slate-200 hover:bg-indigo-50 text-indigo-700" title="Nghe phát âm tiếng Anh" aria-label="Nghe phát âm tiếng Anh">🔊</button>
             </div>
             <p id="quizPhonetic" class="text-sm text-slate-600 mt-1">/nɪˈɡoʊ.ʃi.eɪt/</p>
+            <button id="quizReviewMark" type="button" onclick="toggleWordReviewMark()" class="mt-2 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-indigo-50" aria-pressed="false">☆ Đánh dấu ôn lại</button>
             <span id="quizPosTag" class="sr-only">(n)</span>
           </div>
           <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Bốn đáp án"></div>
@@ -200,15 +202,18 @@
       <!-- =================================================================== -->
       <section id="viewFlashcard" class="hidden space-y-5 fade-in">
         <div id="fcEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
-          <p class="text-sm text-slate-500">Part này chưa có từ vựng. Hãy import danh sách từ để học Flashcard.</p>
+          <p id="fcEmptyMessage" class="text-sm text-slate-500">Part này chưa có từ vựng. Hãy import danh sách từ để học Flashcard.</p>
         </div>
 
         <div id="fcActiveContainer" class="max-w-2xl mx-auto space-y-4">
           <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
             <span id="fcCounter">Thẻ 1 / 10</span>
-            <button onclick="shuffleFlashcards()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+            <div class="flex items-center gap-3">
+            <button id="fcReviewMark" onclick="toggleWordReviewMark()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1" aria-pressed="false">☆ Đánh dấu ôn lại</button>
+            <button id="fcShuffleBtn" onclick="shuffleFlashcards()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
               <span>⇄ Xáo trộn thẻ</span>
             </button>
+            </div>
           </div>
 
           <!-- 3D Flip Card -->
@@ -324,6 +329,7 @@
     // DỮ LIỆU MẪU BAN ĐẦU (ETS 2026 - TEST 9 & TEST 10)
     // =========================================================================
     const STORAGE_KEY = 'toeic_vocab_master_v3';
+    const REVIEW_MARKS_KEY = 'toeic_vocab_review_marks_v1';
     const DATABASE_NAME = 'toeic-vocab-master';
     const DATABASE_VERSION = 1;
     const METADATA_KEY = 'catalog';
@@ -333,6 +339,7 @@
       tests: [], activeTestId: null, activePartId: null, viewMode: 'quiz',
       quizQuestions: [], quizIndex: 0, quizAnswers: {}, fcWords: [], fcIndex: 0, fcFlipped: false,
       quizMiniPage: 0, quizReviewMode: false,
+      reviewMarks: new Set(),
     };
 
     function openDatabase() {
@@ -440,6 +447,12 @@
     async function initializeApp() {
       try {
         await openDatabase();
+        try {
+          const storedMarks = JSON.parse(localStorage.getItem(REVIEW_MARKS_KEY) || '[]');
+          if (Array.isArray(storedMarks)) appState.reviewMarks = new Set(storedMarks.filter(mark => typeof mark === 'string'));
+        } catch (error) {
+          console.warn('Không thể đọc danh sách từ cần ôn:', error);
+        }
         const response = await fetch('data/manifest.json');
         if (!response.ok) throw new Error('Could not load vocabulary catalog (' + response.status + ')');
         const manifest = await response.json();
@@ -639,6 +652,7 @@
       updateActivePartHeader();
       restartPartQuiz();
       initPartFlashcards();
+      updateReviewTabCount();
     }
 
     function updateActivePartHeader() {
@@ -659,15 +673,21 @@
     }
 
     function switchViewMode(mode) {
+      if (!['quiz', 'flashcard', 'review'].includes(mode)) return;
       appState.viewMode = mode;
       const isQuiz = mode === 'quiz';
-      document.getElementById('tabQuiz').setAttribute('aria-pressed', String(isQuiz));
-      document.getElementById('tabFlashcard').setAttribute('aria-pressed', String(!isQuiz));
-      document.getElementById('tabQuiz').className = `px-3 py-2 rounded-lg text-sm font-semibold ${isQuiz ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900'}`;
-      document.getElementById('tabFlashcard').className = `px-3 py-2 rounded-lg text-sm font-semibold ${!isQuiz ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900'}`;
+      const isFlashcard = mode === 'flashcard';
+      ['quiz', 'flashcard', 'review'].forEach(item => {
+        const active = mode === item;
+        const tab = document.getElementById(item === 'review' ? 'tabReview' : `tab${item[0].toUpperCase()}${item.slice(1)}`);
+        tab.setAttribute('aria-pressed', String(active));
+        tab.className = `px-3 py-2 rounded-lg text-sm font-semibold ${active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900'}`;
+      });
       document.getElementById('viewQuiz').classList.toggle('hidden', !isQuiz);
       document.getElementById('viewFlashcard').classList.toggle('hidden', isQuiz);
       document.getElementById('quizConfigBar').classList.toggle('hidden', !isQuiz);
+      document.getElementById('fcShuffleBtn').classList.toggle('hidden', !isFlashcard);
+      initPartFlashcards();
     }
     // =========================================================================
     // ENGINE TRẮC NGHIỆM TƯƠNG TÁC CHO PART ĐANG CHỌN
@@ -780,6 +800,7 @@
       document.getElementById('quizQCounter').textContent = `Câu ${appState.quizIndex + 1} / ${total}`;
       if (appState.quizReviewMode) document.getElementById('quizQCounter').textContent += ' · Ôn lại';
       document.getElementById('quizPosTag').textContent = q.wordObj.pos || '(vocab)';
+      updateReviewMarkButtons(q.wordObj);
       document.getElementById('quizCorrectCount').textContent = correct;
       document.getElementById('quizWrongCount').textContent = wrong;
       document.getElementById('quizProgressPct').textContent = `${pct}%`;
@@ -938,8 +959,14 @@
       const part = getActivePart();
       const emptyEl = document.getElementById('fcEmptyState');
       const activeEl = document.getElementById('fcActiveContainer');
+      const isReviewMode = appState.viewMode === 'review';
+      updateReviewTabCount();
 
-      if (!part || part.words.length === 0) {
+      appState.fcWords = part ? (isReviewMode ? part.words.filter(word => appState.reviewMarks.has(getReviewMarkKey(word))) : [...part.words]) : [];
+      if (!appState.fcWords.length) {
+        document.getElementById('fcEmptyMessage').textContent = isReviewMode
+          ? 'Chưa có từ nào được đánh dấu trong Part này. Hãy đánh dấu từ ở Trắc nghiệm hoặc Flashcard để gom vào đây.'
+          : 'Part này chưa có từ vựng. Hãy import danh sách từ để học Flashcard.';
         emptyEl.classList.remove('hidden');
         activeEl.classList.add('hidden');
         return;
@@ -947,7 +974,6 @@
 
       emptyEl.classList.add('hidden');
       activeEl.classList.remove('hidden');
-      appState.fcWords = [...part.words];
       appState.fcIndex = 0;
       appState.fcFlipped = false;
       renderFlashcard();
@@ -963,6 +989,7 @@
       document.getElementById('fcWord').textContent = w.word;
       document.getElementById('fcPhonetic').textContent = w.phonetic || '';
       document.getElementById('fcMeaning').textContent = w.meaning;
+      updateReviewMarkButtons(w);
 
       const exBox = document.getElementById('fcExampleBox');
       if (w.example) {
@@ -1007,6 +1034,56 @@
     // =========================================================================
     function normalizeWordKey(word) {
       return word.normalize('NFKC').trim().toLocaleLowerCase();
+    }
+
+    function getReviewMarkKey(word) {
+      const test = getActiveTest();
+      const part = getActivePart();
+      if (!test || !part || !word) return '';
+      return `${test.id}::${part.id}::${word.id || normalizeWordKey(word.word || '')}`;
+    }
+
+    function updateReviewTabCount() {
+      const part = getActivePart();
+      const count = part?.words?.filter(word => appState.reviewMarks.has(getReviewMarkKey(word))).length || 0;
+      document.getElementById('reviewTabCount').textContent = count;
+    }
+
+    function updateReviewMarkButtons(word) {
+      const marked = Boolean(word && appState.reviewMarks.has(getReviewMarkKey(word)));
+      const quizButton = document.getElementById('quizReviewMark');
+      const flashcardButton = document.getElementById('fcReviewMark');
+      [[quizButton, 'mt-2 px-3 py-1.5 rounded-lg border text-xs font-semibold'], [flashcardButton, 'text-indigo-600 hover:text-indigo-800 flex items-center gap-1']].forEach(([button, baseClass]) => {
+        button.setAttribute('aria-pressed', String(marked));
+        button.textContent = button === quizButton
+          ? (marked ? '★ Đã đánh dấu · Bỏ đánh dấu' : '☆ Đánh dấu ôn lại')
+          : (marked ? '★ Đã đánh dấu' : '☆ Đánh dấu ôn lại');
+        if (button === quizButton) button.className = `${baseClass} ${marked ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-slate-300 text-slate-700 hover:bg-indigo-50'}`;
+      });
+      updateReviewTabCount();
+    }
+
+    function toggleWordReviewMark() {
+      const word = appState.viewMode === 'quiz'
+        ? appState.quizQuestions[appState.quizIndex]?.wordObj
+        : appState.fcWords[appState.fcIndex];
+      const key = getReviewMarkKey(word);
+      if (!key) return;
+      const wasMarked = appState.reviewMarks.has(key);
+      if (wasMarked) appState.reviewMarks.delete(key);
+      else appState.reviewMarks.add(key);
+      try {
+        localStorage.setItem(REVIEW_MARKS_KEY, JSON.stringify([...appState.reviewMarks]));
+      } catch (error) {
+        if (wasMarked) appState.reviewMarks.add(key);
+        else appState.reviewMarks.delete(key);
+        showToast('Không lưu được dấu ôn tập trong trình duyệt.', true);
+        return;
+      }
+      if (appState.viewMode === 'review') initPartFlashcards();
+      else if (appState.viewMode === 'quiz') updateReviewMarkButtons(word);
+      else renderFlashcard();
+      showToast(appState.reviewMarks.has(key) ? 'Đã thêm từ vào danh sách ôn tập' : 'Đã bỏ từ khỏi danh sách ôn tập');
     }
 
     function openBulkImportModal(preselectActive = false) {
