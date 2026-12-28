@@ -54,6 +54,13 @@
           "description": "Bộ 179 từ vựng trọng tâm ETS 2026 Test 9 - Part 6 (đã nhúng sẵn, có Trắc nghiệm + Flashcard).",
           "wordCount": 179,
           "dataPath": "data/parts/ets2026-t9-p6.json"
+        },
+        {
+          "id": "ets2026-t9-p7",
+          "name": "Part 7: Reading Comprehension",
+          "description": "Từ vựng trọng tâm ETS 2026 Test 9 - Part 7 (đã nhúng sẵn, có Trắc nghiệm + Flashcard).",
+          "wordCount": 217,
+          "dataPath": "data/parts/ets2026-t9-p7.json"
         }
       ]
     },
