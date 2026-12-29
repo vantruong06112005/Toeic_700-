@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>toeic vocab master — học từ vựng theo từng đề</title>
+  <title>Học TOEIC cùng Văn Trường — Học từ vựng theo từng đề</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Be Vietnam Pro -->
@@ -80,7 +80,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight whitespace-nowrap">toeic vocab master</h1>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight whitespace-nowrap">Học TOEIC cùng Văn Trường</h1>
           <p class="text-[10px] sm:text-xs text-slate-500 whitespace-nowrap">Học từ vựng theo từng đề</p>
         </div>
       </div>
@@ -114,11 +114,12 @@
 
       <!-- Search Filter in Sidebar -->
       <div class="relative mb-3">
-        <input type="text" id="sidebarSearch" aria-label="Tìm Test, Part, từ hoặc nghĩa trong tất cả Test" oninput="handleSidebarSearch()" placeholder="Tìm Test, Part, từ hoặc nghĩa..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-indigo-600 outline-none transition-all" />
+        <input type="text" id="sidebarSearch" aria-label="Tìm Test, Part, từ hoặc nghĩa trong tất cả Test" oninput="handleSidebarSearch()" placeholder="Tìm từ, nghĩa, Test hoặc Part..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-indigo-600 outline-none transition-all" />
         <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
+      <p class="-mt-1 mb-3 px-1 text-xs text-slate-600">Gõ từ tiếng Anh hoặc nghĩa tiếng Việt để tìm trên toàn bộ Test.</p>
       <div id="vocabSearchResults" class="hidden mb-3 max-h-72 overflow-y-auto rounded-xl border border-indigo-100 bg-white" role="region" aria-label="Kết quả tìm từ vựng" aria-live="polite"></div>
 
       <!-- Tree Container -->
