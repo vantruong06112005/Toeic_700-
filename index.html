@@ -505,6 +505,7 @@
             return { ...test, parts: keptParts.concat(newParts) };
           }).concat(manifest.tests.filter(test => !savedTestIds.has(test.id) && !deletedTestIds.has(test.id)))
           : manifest.tests.filter(test => !deletedTestIds.has(test.id));
+        appState.tests.sort(compareTestsByNumber);
         const defaultTest = appState.tests.find(test => test.id === 'ets-2026-t9') || appState.tests[0];
         const defaultPart = defaultTest && (defaultTest.parts.find(part => part.id === 'ets2026-t9-p5') || defaultTest.parts[0]);
         if (defaultTest && defaultPart) await selectPart(defaultTest.id, defaultPart.id);
@@ -592,11 +593,20 @@
     // =========================================================================
     // RENDER SIDEBAR TREE (TEST & PART)
     // =========================================================================
+    function getTestSortNumber(test) {
+      const match = String(test.name || '').match(/\bTest\s*(\d+)\b/i);
+      return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+    }
+
+    function compareTestsByNumber(first, second) {
+      return getTestSortNumber(first) - getTestSortNumber(second) || first.name.localeCompare(second.name, 'vi');
+    }
+
     function renderSidebar() {
       persistTests();
       const container = document.getElementById('testTreeContainer');
       const keyword = (document.getElementById('sidebarSearch')?.value || '').trim().toLocaleLowerCase();
-      const matches = appState.tests.map(test => {
+      const matches = [...appState.tests].sort(compareTestsByNumber).map(test => {
         const testMatches = test.name.toLocaleLowerCase().includes(keyword);
         const parts = test.parts.filter(part => testMatches || part.name.toLocaleLowerCase().includes(keyword));
         return { test, parts, visible: !keyword || testMatches || parts.length > 0 };
@@ -649,7 +659,7 @@
       const version = appState.vocabSearchVersion;
       const promise = (async () => {
         const index = [];
-        const parts = appState.tests.flatMap(test => test.parts.map(part => ({ test, part })));
+        const parts = [...appState.tests].sort(compareTestsByNumber).flatMap(test => test.parts.map(part => ({ test, part })));
         const loaded = await Promise.all(parts.map(async ({ test, part }) => {
           try {
             return { test, part, words: await loadWordsForGlobalSearch(test, part) };
