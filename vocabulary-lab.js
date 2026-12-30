@@ -15,6 +15,7 @@ const labInput = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 t
 
 function openVocabularyLab(mode) {
   vocabularyLab.mode = mode;
+  setStudyNavigation(mode);
   document.getElementById('partWorkspace').classList.add('hidden');
   const panel = document.getElementById('vocabularyLab');
   panel.classList.remove('hidden');

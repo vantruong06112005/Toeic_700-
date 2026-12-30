@@ -123,6 +123,12 @@
     #quizOptionsGrid button { overflow-wrap: anywhere; padding-block: .7rem; }
     #quizReviewMark[aria-pressed="true"] { background: #fff7e6; border-color: #e5bd71; color: #794107 !important; }
     #shortcutHelp::backdrop { background: #14213a66; }
+    .study-nav button { padding: .42rem .65rem; border-radius: .5rem; color: #475569; font-weight: 600; }
+    .study-nav button:hover { background: #f1f5fb; color: var(--brand); }
+    .study-nav button[aria-current="page"], .study-nav button[aria-expanded="true"] {
+      background: #edf3ff; color: var(--brand); box-shadow: inset 0 -2px var(--brand);
+    }
+    .study-nav button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     @media (min-width: 1024px) {
       .study-layout { grid-template-columns: clamp(16rem, 21vw, 23rem) minmax(0, 1fr); padding: 0; }
       #leftSidebar { display: flex; position: sticky; inset: 64px auto auto; width: 100%; height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
@@ -160,12 +166,12 @@
         </div>
       </div>
 
-      <nav class="order-last flex w-full flex-wrap justify-center gap-x-4 gap-y-1 text-xs sm:w-auto sm:order-none sm:text-sm" aria-label="Điều hướng học">
-        <button type="button" onclick="switchViewMode('quiz')" class="py-1 font-semibold text-indigo-700">Học theo đề</button>
-        <button type="button" onclick="switchViewMode('review')" class="py-1 text-slate-600">Ôn tập Part</button>
-        <button type="button" onclick="openVocabularyLab('exam')" class="py-1 font-semibold text-indigo-700">Thi thử</button>
-        <button type="button" onclick="openVocabularyLab('practice')" class="py-1 text-slate-600">Luyện từ</button>
-        <button type="button" onclick="document.getElementById('shortcutHelp').showModal()" class="py-1 text-slate-600">Phím tắt</button>
+      <nav id="studyNavigation" class="study-nav order-last flex w-full flex-wrap justify-center gap-1 text-xs sm:w-auto sm:order-none sm:text-sm" aria-label="Điều hướng học">
+        <button type="button" data-view="study" aria-current="page" onclick="switchViewMode('quiz')">Học theo đề</button>
+        <button type="button" data-view="review" onclick="switchViewMode('review')">Ôn tập Part</button>
+        <button type="button" data-view="exam" onclick="openVocabularyLab('exam')">Thi thử</button>
+        <button type="button" data-view="practice" onclick="openVocabularyLab('practice')">Luyện từ</button>
+        <button type="button" id="shortcutToggle" aria-controls="shortcutHelp" aria-haspopup="dialog" aria-expanded="false" onclick="document.getElementById('shortcutHelp').showModal(); this.setAttribute('aria-expanded', 'true')">Phím tắt</button>
       </nav>
 
       <details id="dataMenu" class="relative">
@@ -626,6 +632,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', initializeApp);
+    document.getElementById('shortcutHelp').addEventListener('close', () => {
+      document.getElementById('shortcutToggle').setAttribute('aria-expanded', 'false');
+    });
     document.addEventListener('keydown', event => {
       const importModal = document.getElementById('bulkImportModal');
       if (!importModal.classList.contains('hidden')) {
@@ -933,8 +942,16 @@
       document.getElementById('activePartCountBadge').textContent = `${getWordCount(part)} từ`;
     }
 
+    function setStudyNavigation(view) {
+      document.querySelectorAll('#studyNavigation [data-view]').forEach(button => {
+        if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
     function switchViewMode(mode) {
       if (!['quiz', 'flashcard', 'review'].includes(mode)) return;
+      setStudyNavigation(mode === 'review' ? 'review' : 'study');
       document.getElementById('vocabularyLab').classList.add('hidden');
       document.getElementById('partWorkspace').classList.remove('hidden');
       appState.viewMode = mode;
