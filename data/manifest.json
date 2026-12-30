@@ -37,6 +37,20 @@
       ]
     },
     {
+      "id": "ets-2026-t8",
+      "name": "ETS 2026 - Test 8",
+      "expanded": true,
+      "parts": [
+        {
+          "id": "ets2026-t8-p5",
+          "name": "Part 5: Incomplete Sentences",
+          "description": "Bộ 386 từ vựng ETS 2026 Test 8 - Part 5 (kèm từ loại).",
+          "wordCount": 386,
+          "dataPath": "data/parts/ets2026-t8-p5.json"
+        }
+      ]
+    },
+    {
       "id": "ets-2026-t9",
       "name": "ETS 2026 - Test 9",
       "expanded": true,
