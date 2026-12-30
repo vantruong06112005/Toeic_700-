@@ -169,7 +169,7 @@
       <nav id="studyNavigation" class="study-nav order-last flex w-full flex-wrap justify-center gap-1 text-xs sm:w-auto sm:order-none sm:text-sm" aria-label="Điều hướng học">
         <button type="button" data-view="study" aria-current="page" onclick="switchViewMode('quiz')">Học theo đề</button>
         <button type="button" data-view="review" onclick="switchViewMode('review')">Ôn tập Part</button>
-        <button type="button" data-view="practice" onclick="openVocabularyLab()">Luyện từ</button>
+        <button type="button" data-view="exam" onclick="openVocabularyLab()">Thi thử</button>
         <button type="button" id="shortcutToggle" aria-controls="shortcutHelp" aria-haspopup="dialog" aria-expanded="false" onclick="document.getElementById('shortcutHelp').showModal(); this.setAttribute('aria-expanded', 'true')">Phím tắt</button>
       </nav>
 
@@ -239,7 +239,7 @@
 
     <!-- RIGHT WORKSPACE: Active Part Learning & Vocabulary Management -->
     <main class="study-workspace">
-      <section id="vocabularyLab" class="hidden space-y-4" aria-label="Luyện từ vựng"></section>
+      <section id="vocabularyLab" class="hidden space-y-4" aria-label="Thi thử từ vựng"></section>
       <div id="partWorkspace" class="space-y-4">
 
       <!-- Active part and study modes -->
@@ -684,12 +684,12 @@
         .replace(/"/g, '&quot;');
     }
 
-    function speakWord(text, rate = 0.92) {
+    function speakWord(text) {
       if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'en-US';
-      utter.rate = rate;
+      utter.rate = 0.92;
       window.speechSynthesis.speak(utter);
     }
 
@@ -1630,6 +1630,6 @@
   </script>
 
 
-  <script src="vocabulary-lab.js?v=practice"></script>
+  <script src="vocabulary-lab.js?v=exam"></script>
 </body>
 </html>
