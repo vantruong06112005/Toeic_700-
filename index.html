@@ -95,8 +95,8 @@
     :root { --page: #f4f6fa; --ink: #14213a; --brand: #2345b7; --line: #dce4ef; }
     .bg-indigo-600, .bg-indigo-700 { background-image: none !important; background-color: var(--brand) !important; }
     .site-top { max-width: none; min-height: 64px; flex-wrap: wrap; }
-    .study-layout { width: 100%; max-width: none; padding-block: 1rem; }
-    .study-workspace { width: 100%; max-width: 74rem; margin-inline: auto; }
+    .study-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; width: 100%; padding: 1rem; }
+    .study-workspace { width: 100%; min-width: 0; max-width: 74rem; margin-inline: auto; }
     .study-modes, .search-switch { background: #e9eef5; border-radius: .75rem; padding: .25rem; }
     .study-modes { width: fit-content; max-width: 100%; flex-wrap: wrap; }
     .search-switch { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; }
@@ -118,9 +118,9 @@
     #quizReviewMark[aria-pressed="true"] { background: #fff7e6; border-color: #e5bd71; color: #794107 !important; }
     #shortcutHelp::backdrop { background: #14213a66; }
     @media (min-width: 1024px) {
-      .study-layout { display: grid; grid-template-columns: minmax(16rem, 21vw) minmax(0, 1fr); gap: 0; padding: 0; }
-      #leftSidebar { position: sticky; top: 64px; grid-column: auto; min-height: calc(100dvh - 64px); max-height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
-      .study-workspace { grid-column: auto; padding: 1.5rem clamp(1.25rem, 3vw, 3rem); }
+      .study-layout { grid-template-columns: clamp(16rem, 21vw, 23rem) minmax(0, 1fr); padding: 0; }
+      #leftSidebar { display: block; position: sticky; inset: 64px auto auto; width: 100%; min-height: calc(100dvh - 64px); max-height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
+      .study-workspace { padding: 1.5rem clamp(1.25rem, 3vw, 3rem); }
     }    @media (max-width: 639px) {
       .site-top > div:first-child { flex: 1; gap: .5rem; }
       .site-top h1 { max-width: none; white-space: normal; }
@@ -180,13 +180,13 @@
   </dialog>
 
   <!-- Main Layout -->
-  <div class="study-layout flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="study-layout flex-1">
 
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
 
     <!-- Test and Part selector -->
-    <aside id="leftSidebar" aria-label="Chọn Test và Part" class="hidden lg:block fixed lg:static inset-y-0 left-0 z-40 w-[min(86vw,21rem)] lg:w-auto lg:col-span-4 xl:col-span-3 bg-white lg:bg-transparent border-r lg:border-0 border-slate-200 p-4 lg:p-0 overflow-y-auto max-h-screen lg:max-h-[calc(100vh-5rem)] lg:sticky lg:top-16">
+    <aside id="leftSidebar" aria-label="Chọn Test và Part" class="hidden fixed inset-y-0 left-0 z-40 w-[min(86vw,21rem)] bg-white border-r border-slate-200 p-4 overflow-y-auto max-h-screen">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
         <div>
           <h2 class="text-sm font-bold text-slate-900">Test & Part</h2>
@@ -223,7 +223,7 @@
     </aside>
 
     <!-- RIGHT WORKSPACE: Active Part Learning & Vocabulary Management -->
-    <main class="study-workspace lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+    <main class="study-workspace space-y-4">
 
       <!-- Active part and study modes -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
