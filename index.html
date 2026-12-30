@@ -126,6 +126,8 @@
     @media (min-width: 1024px) {
       .study-layout { grid-template-columns: clamp(16rem, 21vw, 23rem) minmax(0, 1fr); padding: 0; }
       #leftSidebar { display: flex; position: sticky; inset: 64px auto auto; width: 100%; height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
+      .study-layout.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+      .study-layout.sidebar-collapsed #leftSidebar { display: none; }
       .study-workspace { padding: 1.5rem clamp(1.25rem, 3vw, 3rem); }
     }    @media (max-width: 639px) {
       .site-top > div:first-child { flex: 1; gap: .5rem; }
@@ -142,7 +144,7 @@
     <div class="site-top mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <!-- Brand & Mobile Sidebar Toggle -->
       <div class="flex min-w-0 items-center gap-3">
-        <button onclick="toggleMobileSidebar()" aria-expanded="false" aria-controls="leftSidebar" class="lg:hidden p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700" title="Mở danh sách Test & Part">
+        <button type="button" id="sidebarToggle" onclick="toggleSidebar()" aria-expanded="false" aria-controls="leftSidebar" aria-label="Mở danh sách Test và Part" class="shrink-0 p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -186,10 +188,10 @@
   </dialog>
 
   <!-- Main Layout -->
-  <div class="study-layout flex-1">
+  <div id="studyLayout" class="study-layout flex-1">
 
     <!-- Mobile Backdrop -->
-    <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
+    <div id="sidebarBackdrop" onclick="setMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
 
     <!-- Test and Part selector -->
     <aside id="leftSidebar" aria-label="Chọn Test và Part" class="hidden fixed inset-y-0 left-0 z-40 w-[min(86vw,21rem)] bg-white border-r border-slate-200 p-4">
@@ -197,7 +199,7 @@
         <div>
           <h2 class="text-sm font-bold text-slate-900">Test & Part</h2>
           </div>
-        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Đóng danh sách Test và Part">✕</button>
+        <button type="button" onclick="setMobileSidebar(false); document.getElementById('sidebarToggle').focus()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Đóng danh sách Test và Part">✕</button>
       </div>
 
       <div class="search-switch mb-3" role="group" aria-label="Phạm vi tìm kiếm">
@@ -677,14 +679,36 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function toggleMobileSidebar() {
-      const sidebar = document.getElementById('leftSidebar');
-      const backdrop = document.getElementById('sidebarBackdrop');
-      const isOpen = sidebar.classList.contains('hidden');
-      sidebar.classList.toggle('hidden', !isOpen);
-      backdrop.classList.toggle('hidden', !isOpen);
-      document.querySelector('header button[aria-controls="leftSidebar"]')?.setAttribute('aria-expanded', String(isOpen));
+    const desktopSidebar = window.matchMedia('(min-width: 1024px)');
+
+    function syncSidebarToggle() {
+      const isOpen = desktopSidebar.matches
+        ? !document.getElementById('studyLayout').classList.contains('sidebar-collapsed')
+        : !document.getElementById('leftSidebar').classList.contains('hidden');
+      const button = document.getElementById('sidebarToggle');
+      const label = isOpen ? 'Thu gọn danh sách Test và Part' : 'Mở danh sách Test và Part';
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-label', label);
+      button.title = label;
     }
+
+    function setMobileSidebar(isOpen) {
+      document.getElementById('leftSidebar').classList.toggle('hidden', !isOpen);
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !isOpen);
+      syncSidebarToggle();
+    }
+
+    function toggleSidebar() {
+      if (desktopSidebar.matches) {
+        document.getElementById('studyLayout').classList.toggle('sidebar-collapsed');
+        syncSidebarToggle();
+      } else {
+        setMobileSidebar(document.getElementById('leftSidebar').classList.contains('hidden'));
+      }
+    }
+
+    desktopSidebar.addEventListener('change', () => setMobileSidebar(false));
+    syncSidebarToggle();
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
@@ -866,9 +890,7 @@
       if (previousPart && previousPart !== part) delete previousPart.words;
 
       // Đóng mobile sidebar nếu đang mở
-      document.getElementById('leftSidebar').classList.add('hidden');
-      document.getElementById('sidebarBackdrop').classList.add('hidden');
-      document.querySelector('header button[aria-controls="leftSidebar"]')?.setAttribute('aria-expanded', 'false');
+      setMobileSidebar(false);
 
       renderSidebar();
       updateActivePartHeader();
