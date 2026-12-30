@@ -61,7 +61,7 @@
     #leftSidebar { flex-direction: column; overflow: hidden; }
     #leftSidebar:not(.hidden) { display: flex; }
     #leftSidebar > :not(.sidebar-scroll) { flex-shrink: 0; }
-    .sidebar-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: start; }
+    .sidebar-scroll { flex: 1 1 auto; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; align-content: start; }
     #vocabSearchResults.sidebar-scroll { flex-grow: 0; }
     #tabQuiz[aria-pressed="true"], #tabFlashcard[aria-pressed="true"], #tabReview[aria-pressed="true"] {
       border: 1px solid #c7d2fe;
@@ -109,7 +109,8 @@
     .search-switch button[aria-pressed="true"], .study-modes button[aria-pressed="true"] {
       background: white; color: var(--brand); border-color: transparent; box-shadow: 0 1px 3px #14213a15;
     }
-    #testTreeContainer:not(.hidden) { gap: 0; }
+    #testTreeContainer:not(.hidden) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    #testTreeContainer > section { min-width: 0; }
     #testTreeContainer > section, #testTreeContainer > section:hover {
       border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0;
     }
@@ -727,7 +728,7 @@
                 <span class="block text-sm font-semibold text-slate-900 truncate">${escapeHTML(test.name)}</span>
                 <span class="block text-xs text-slate-600">${test.parts.length} Part · ${total} từ</span>
               </span>
-              <span class="text-slate-500 text-sm" aria-hidden="true">${expanded ? '−' : '+'}</span>
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-slate-100 text-sm font-semibold text-slate-700" aria-hidden="true">${expanded ? '−' : '+'}</span>
             </button>
             ${expanded ? `<div class="pl-2 space-y-1">${parts.map(part => {
               const active = test.id === appState.activeTestId && part.id === appState.activePartId;
