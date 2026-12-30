@@ -47,6 +47,13 @@
           "description": "Bộ 386 từ vựng ETS 2026 Test 8 - Part 5 (kèm từ loại).",
           "wordCount": 386,
           "dataPath": "data/parts/ets2026-t8-p5.json"
+        },
+        {
+          "id": "ets2026-t8-p6",
+          "name": "Part 6: Text Completion",
+          "description": "Bộ 281 từ vựng ETS 2026 Test 8 - Part 6 (kèm từ loại).",
+          "wordCount": 281,
+          "dataPath": "data/parts/ets2026-t8-p6.json"
         }
       ]
     },
