@@ -49,7 +49,7 @@
     main button:not(:disabled):active { transform: translateY(1px); }
     #testTreeContainer > * { transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
     #testTreeContainer > *:hover { border-color: #a5b4fc; }
-    #testTreeContainer { display: grid; gap: .6rem; }
+    #testTreeContainer:not(.hidden) { display: grid; gap: .6rem; }
     #testTreeContainer > section { margin: 0; padding: .3rem .55rem; border: 1px solid #e2e8f0 !important; border-radius: 14px; background: #fff; }
     #testTreeContainer > section:hover { border-color: #c7d2fe !important; }
     #testTreeContainer > section > button { padding-top: .65rem; padding-bottom: .65rem; }
@@ -91,13 +91,49 @@
     .transform-style-3d { transform-style: preserve-3d; }
     .backface-hidden { backface-visibility: hidden; }
     .rotate-y-180 { transform: rotateY(180deg); }
+    /* Study workspace */
+    :root { --page: #f4f6fa; --ink: #14213a; --brand: #2345b7; --line: #dce4ef; }
+    .bg-indigo-600, .bg-indigo-700 { background-image: none !important; background-color: var(--brand) !important; }
+    .site-top { max-width: none; min-height: 64px; flex-wrap: wrap; }
+    .study-layout { width: 100%; max-width: none; padding-block: 1rem; }
+    .study-workspace { width: 100%; max-width: 74rem; margin-inline: auto; }
+    .study-modes, .search-switch { background: #e9eef5; border-radius: .75rem; padding: .25rem; }
+    .study-modes { width: fit-content; max-width: 100%; flex-wrap: wrap; }
+    .search-switch { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; }
+    .search-switch button { padding: .5rem .25rem; border-radius: .5rem; font-size: .75rem; font-weight: 600; }
+    .search-switch button[aria-pressed="true"], .study-modes button[aria-pressed="true"] {
+      background: white; color: var(--brand); border-color: transparent; box-shadow: 0 1px 3px #14213a15;
+    }
+    #testTreeContainer:not(.hidden) { gap: 0; }
+    #testTreeContainer > section, #testTreeContainer > section:hover {
+      border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0;
+    }
+    #testTreeContainer button[aria-current="page"] { background: #edf3ff !important; color: var(--brand); }
+    #testTreeContainer button[aria-current="page"] > span { color: inherit; }
+    #quizActiveContainer { border-color: var(--line); position: relative; }
+    .quiz-meter { height: 4px; background: #e9eef5; border-radius: 20px 20px 0 0; overflow: hidden; position: absolute; inset: 0 0 auto; }
+    .study-word { font-family: Georgia, serif; font-size: clamp(2rem, 4.4vw, 3.65rem); font-weight: 600; overflow-wrap: anywhere; }
+    #quizPromptMain[data-direction="vi-en"] { font-family: inherit; font-size: clamp(1.4rem, 3vw, 2.35rem); }
+    #quizOptionsGrid button { overflow-wrap: anywhere; padding-block: .7rem; }
+    #quizReviewMark[aria-pressed="true"] { background: #fff7e6; border-color: #e5bd71; color: #794107 !important; }
+    #shortcutHelp::backdrop { background: #14213a66; }
+    @media (min-width: 1024px) {
+      .study-layout { display: grid; grid-template-columns: minmax(16rem, 21vw) minmax(0, 1fr); gap: 0; padding: 0; }
+      #leftSidebar { position: sticky; top: 64px; grid-column: auto; min-height: calc(100dvh - 64px); max-height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
+      .study-workspace { grid-column: auto; padding: 1.5rem clamp(1.25rem, 3vw, 3rem); }
+    }    @media (max-width: 639px) {
+      .site-top > div:first-child { flex: 1; gap: .5rem; }
+      .site-top h1 { max-width: none; white-space: normal; }
+      .site-top > div:first-child > div:nth-child(2) { display: none; }
+    }
+
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- Top Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+    <div class="site-top mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <!-- Brand & Mobile Sidebar Toggle -->
       <div class="flex min-w-0 items-center gap-3">
         <button onclick="toggleMobileSidebar()" aria-expanded="false" aria-controls="leftSidebar" class="lg:hidden p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700" title="Mở danh sách Test & Part">
@@ -116,6 +152,12 @@
         </div>
       </div>
 
+      <nav class="order-last flex w-full justify-center gap-4 text-xs sm:w-auto sm:order-none sm:text-sm" aria-label="Điều hướng học">
+        <button type="button" onclick="switchViewMode('quiz')" class="py-1 font-semibold text-indigo-700">Học theo đề</button>
+        <button type="button" onclick="switchViewMode('review')" class="py-1 text-slate-600">Ôn tập Part</button>
+        <button type="button" onclick="document.getElementById('shortcutHelp').showModal()" class="py-1 text-slate-600">Phím tắt</button>
+      </nav>
+
       <details id="dataMenu" class="relative">
         <summary class="list-none cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Dữ liệu <span aria-hidden="true">⌄</span></summary>
         <div class="absolute right-0 top-full mt-2 w-48 rounded-xl border border-slate-200 bg-white p-1.5 z-50">
@@ -127,9 +169,18 @@
       </details>
     </div>
   </header>
+  <dialog id="shortcutHelp" aria-labelledby="shortcutTitle" class="m-auto w-[min(90vw,24rem)] rounded-xl border border-slate-200 bg-white p-5 text-slate-900">
+    <h2 id="shortcutTitle" class="mb-3 text-lg font-bold">Phím tắt</h2>
+    <ul class="space-y-2 text-sm">
+      <li><kbd>1–4</kbd> · Chọn đáp án trắc nghiệm</li>
+      <li><kbd>Enter</kbd> · Sang câu tiếp khi ở vùng học</li>
+      <li><kbd>Enter</kbd> hoặc <kbd>Space</kbd> · Lật flashcard khi thẻ có focus</li>
+    </ul>
+    <form method="dialog" class="mt-4 text-right"><button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Đóng</button></form>
+  </dialog>
 
   <!-- Main Layout -->
-  <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="study-layout flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
@@ -143,15 +194,18 @@
         <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Đóng danh sách Test và Part">✕</button>
       </div>
 
-      <!-- Search Filter in Sidebar -->
-      <div class="relative mb-3">
+      <div class="search-switch mb-3" role="group" aria-label="Phạm vi tìm kiếm">
+        <button type="button" id="searchTestsTab" aria-pressed="true" aria-controls="testSearchPanel" onclick="setSearchMode(false)">Tìm Test / Part</button>
+        <button type="button" id="searchWordsTab" aria-pressed="false" aria-controls="wordSearchPanel" onclick="setSearchMode(true)">Tìm từ vựng</button>
+      </div>
+      <div id="testSearchPanel" class="relative mb-3">
         <label for="sidebarSearch" class="mb-1.5 block text-xs font-semibold text-slate-700">Tìm Test / Part</label>
         <input type="text" id="sidebarSearch" aria-label="Tìm Test hoặc Part" oninput="renderSidebar()" placeholder="Ví dụ: Test 7, Part 5..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-indigo-600 outline-none transition-all" />
         <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
-      <div class="mb-4">
+      <div id="wordSearchPanel" class="hidden mb-4">
         <label for="globalVocabSearch" class="mb-1.5 block text-xs font-semibold text-slate-700">Tìm từ vựng mọi Test</label>
         <div class="relative">
           <input type="text" id="globalVocabSearch" aria-label="Tìm từ hoặc nghĩa trong tất cả Test" oninput="handleVocabularySearch()" placeholder="Từ tiếng Anh hoặc nghĩa tiếng Việt..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-indigo-600 outline-none transition-all" />
@@ -169,7 +223,7 @@
     </aside>
 
     <!-- RIGHT WORKSPACE: Active Part Learning & Vocabulary Management -->
-    <main class="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+    <main class="study-workspace lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
 
       <!-- Active part and study modes -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -178,7 +232,7 @@
           <h2 id="activePartTitle" class="text-lg sm:text-xl font-bold text-slate-900 truncate">Part 5: Incomplete Sentences</h2>
           <p id="activePartDesc" class="sr-only">Từ vựng theo từng Part.</p>
         </div>
-        <div class="flex items-center gap-1 rounded-xl bg-white p-1 border border-slate-200 shrink-0" role="group" aria-label="Chế độ học">
+        <div class="study-modes flex items-center gap-1 border border-transparent shrink-0" role="group" aria-label="Chế độ học">
           <button onclick="switchViewMode('quiz')" id="tabQuiz" aria-pressed="true" class="px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700">Trắc nghiệm</button>
           <button onclick="switchViewMode('flashcard')" id="tabFlashcard" aria-pressed="false" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Flashcard</button>
           <button onclick="switchViewMode('review')" id="tabReview" aria-pressed="false" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Ôn tập <span id="reviewTabCount" class="ml-1 text-xs">0</span></button>
@@ -201,6 +255,7 @@
           <button onclick="openBulkImportModal(true)" class="mt-5 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Import từ vựng</button>
         </div>
         <div id="quizActiveContainer" class="bg-white rounded-2xl border border-slate-200 px-5 py-5 sm:px-8 sm:py-6">
+          <div class="quiz-meter" aria-hidden="true"><div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width:0%"></div></div>
           <div class="flex items-center justify-between gap-3 text-sm">
             <span id="quizQCounter" class="font-semibold text-slate-600">Câu 1 / 10</span>
             <span class="flex items-center gap-3 font-semibold">
@@ -211,10 +266,10 @@
           <div class="py-5 sm:py-6 text-center">
             <p class="text-sm font-medium text-slate-600 mb-2" id="quizPromptHint">Chọn nghĩa tiếng Việt đúng của từ sau:</p>
             <div class="flex items-center justify-center gap-3">
-              <h3 id="quizPromptMain" class="text-4xl sm:text-5xl lg:text-[48px] leading-tight font-bold text-slate-900 break-words">Negotiate</h3>
-              <button id="quizSpeakBtn" onclick="speakCurrentQuizWord()" class="p-2 rounded-lg border border-slate-200 hover:bg-indigo-50 text-indigo-700" title="Nghe phát âm tiếng Anh" aria-label="Nghe phát âm tiếng Anh">🔊</button>
+              <h3 id="quizPromptMain" class="study-word leading-tight text-slate-900">Negotiate</h3>
             </div>
             <p id="quizPhonetic" class="text-sm text-slate-600 mt-1">/nɪˈɡoʊ.ʃi.eɪt/</p>
+            <button id="quizSpeakBtn" type="button" onclick="speakCurrentQuizWord()" class="mt-2 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-indigo-50">🔊 Phát âm</button>
             <button id="quizReviewMark" type="button" onclick="toggleWordReviewMark()" class="mt-2 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-indigo-50" aria-pressed="false">☆ Đánh dấu ôn lại</button>
             <span id="quizPosTag" class="sr-only">(n)</span>
           </div>
@@ -231,7 +286,6 @@
             <span>Danh sách câu</span><span id="quizProgressPct" class="text-indigo-700">0%</span>
           </summary>
           <div class="border-t border-slate-100 p-4">
-            <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4"><div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width:0%"></div></div>
             <div id="quizMiniGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-10 gap-2"></div>
             <div class="mt-3 flex items-center justify-between gap-2">
               <button onclick="changeQuizMiniPage(-1)" id="quizMiniPrev" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold disabled:opacity-40">Trước</button>
@@ -265,7 +319,7 @@
               <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-8 flex flex-col items-center justify-center text-center">
                 <span id="fcPos" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">(v)</span>
                 <div class="flex items-center gap-3">
-                  <h3 id="fcWord" class="text-4xl sm:text-5xl font-bold text-slate-900">Negotiate</h3>
+                  <h3 id="fcWord" class="study-word leading-tight text-slate-900">Negotiate</h3>
                   <button type="button" onclick="event.stopPropagation(); speakWord(document.getElementById('fcWord').textContent)" class="p-2.5 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 transition-colors" title="Nghe phát âm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -563,7 +617,7 @@
         if (event.key === 'Escape') closeModal('bulkImportModal');
         return;
       }
-      if (event.altKey || event.ctrlKey || event.metaKey || appState.viewMode !== 'quiz') return;
+      if (document.getElementById('shortcutHelp').open || event.altKey || event.ctrlKey || event.metaKey || appState.viewMode !== 'quiz') return;
       const target = event.target;
       if (target instanceof HTMLElement && (target.isContentEditable || target.matches('input, textarea, select, [role="textbox"]'))) return;
       if (/^[1-4]$/.test(event.key)) {
@@ -726,6 +780,21 @@
       }
     }
 
+    function setSearchMode(words) {
+      document.getElementById('searchTestsTab').setAttribute('aria-pressed', String(!words));
+      document.getElementById('searchWordsTab').setAttribute('aria-pressed', String(words));
+      document.getElementById('testSearchPanel').classList.toggle('hidden', words);
+      document.getElementById('wordSearchPanel').classList.toggle('hidden', !words);
+      document.getElementById('testTreeContainer').classList.toggle('hidden', words);
+      if (words) {
+        handleVocabularySearch();
+        document.getElementById('globalVocabSearch').focus();
+      } else {
+        appState.vocabSearchSequence++;
+        document.getElementById('vocabSearchResults').classList.add('hidden');
+      }
+    }
+
     async function handleVocabularySearch() {
       const input = document.getElementById('globalVocabSearch');
       const resultsEl = document.getElementById('vocabSearchResults');
@@ -767,6 +836,7 @@
         renderFlashcard();
       }
       document.getElementById('globalVocabSearch').value = '';
+      setSearchMode(false);
       document.getElementById('vocabSearchResults').classList.add('hidden');
       renderSidebar();
     }
@@ -963,6 +1033,7 @@
       document.getElementById('quizProgressBar').style.width = `${pct}%`;
 
       // Hiển thị đề bài theo chiều hỏi
+      document.getElementById('quizPromptMain').dataset.direction = q.direction;
       const speakBtn = document.getElementById('quizSpeakBtn');
       const phoneticEl = document.getElementById('quizPhonetic');
 
