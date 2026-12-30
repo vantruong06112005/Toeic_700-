@@ -1,6 +1,4 @@
 const vocabularyLab = {
-  mode: 'exam',
-  exam: null,
   practice: null,
   scope: '',
   source: 'random',
@@ -13,9 +11,8 @@ const labButton = 'rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm
 const labPrimary = 'rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40';
 const labInput = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm';
 
-function openVocabularyLab(mode) {
-  vocabularyLab.mode = mode;
-  setStudyNavigation(mode);
+function openVocabularyLab() {
+  setStudyNavigation('practice');
   document.getElementById('partWorkspace').classList.add('hidden');
   const panel = document.getElementById('vocabularyLab');
   panel.classList.remove('hidden');
@@ -76,7 +73,6 @@ function labChoices(entry, pool, reverse = false) {
 }
 
 function renderLabSetup() {
-  const exam = vocabularyLab.mode === 'exam';
   const tests = [...appState.tests].sort(compareTestsByNumber);
   const scope = tests.some(test => String(test.id) === vocabularyLab.scope) ? vocabularyLab.scope : '';
   const selected = (current, value) => current === value ? ' selected' : '';
@@ -89,149 +85,65 @@ function renderLabSetup() {
           ${tests.map(test => `<option value="${escapeHTML(test.id)}"${selected(scope, String(test.id))}>${escapeHTML(test.name)}</option>`).join('')}
         </select>
       </label>
-      ${exam ? '<p class="text-sm text-slate-600">Tối đa 50 từ khác nhau. Đáp án chỉ hiện sau khi nộp bài.</p>' : `
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="block space-y-1 text-sm font-semibold">
-            <span>Chọn nhóm từ</span>
-            <select name="source" class="${labInput}">
-              <option value="random"${selected(vocabularyLab.source, 'random')}>Từ ngẫu nhiên</option>
-              <option value="marked"${selected(vocabularyLab.source, 'marked')}>Từ đã đánh dấu</option>
-            </select>
-          </label>
-          <label class="block space-y-1 text-sm font-semibold">
-            <span>Dạng luyện</span>
-            <select name="style" class="${labInput}">
-              <option value="mixed"${selected(vocabularyLab.style, 'mixed')}>Trộn các dạng</option>
-              <option value="choice"${selected(vocabularyLab.style, 'choice')}>Chọn nghĩa tiếng Việt</option>
-              <option value="reverse"${selected(vocabularyLab.style, 'reverse')}>Chọn từ tiếng Anh</option>
-              <option value="typing"${selected(vocabularyLab.style, 'typing')}>Gõ tiếng Anh từ nghĩa</option>
-              ${'speechSynthesis' in window ? `<option value="listen"${selected(vocabularyLab.style, 'listen')}>Nghe và gõ</option>` : ''}
-              <option value="blank"${selected(vocabularyLab.style, 'blank')}>Điền từ vào câu ví dụ</option>
-            </select>
-          </label>
-        </div>
-        <p class="text-sm text-slate-600">Mỗi lượt tối đa 15 từ. Xem đáp án sau mỗi câu và luyện lại câu sai cuối lượt.</p>
-      `}
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="block space-y-1 text-sm font-semibold">
+          <span>Chọn nhóm từ</span>
+          <select name="source" class="${labInput}">
+            <option value="random"${selected(vocabularyLab.source, 'random')}>Từ ngẫu nhiên</option>
+            <option value="marked"${selected(vocabularyLab.source, 'marked')}>Từ đã đánh dấu</option>
+          </select>
+        </label>
+        <label class="block space-y-1 text-sm font-semibold">
+          <span>Dạng luyện</span>
+          <select name="style" class="${labInput}">
+            <option value="mixed"${selected(vocabularyLab.style, 'mixed')}>Trộn các dạng</option>
+            <option value="choice"${selected(vocabularyLab.style, 'choice')}>Chọn nghĩa tiếng Việt</option>
+            <option value="reverse"${selected(vocabularyLab.style, 'reverse')}>Chọn từ tiếng Anh</option>
+            <option value="typing"${selected(vocabularyLab.style, 'typing')}>Gõ tiếng Anh từ nghĩa</option>
+            ${'speechSynthesis' in window ? `<option value="listen"${selected(vocabularyLab.style, 'listen')}>Nghe và gõ</option>` : ''}
+            <option value="blank"${selected(vocabularyLab.style, 'blank')}>Điền từ vào câu ví dụ</option>
+          </select>
+        </label>
+      </div>
+      <p class="text-sm text-slate-600">Mỗi lượt tối đa 15 từ. Xem đáp án sau mỗi câu và luyện lại câu sai cuối lượt.</p>
       ${vocabularyLab.error ? `<p role="alert" class="text-sm text-rose-700">${escapeHTML(vocabularyLab.error)}</p>` : ''}
-      <button class="${labPrimary}" ${vocabularyLab.loading || !tests.length ? 'disabled' : ''}>${vocabularyLab.loading ? 'Đang tải từ vựng…' : exam ? 'Bắt đầu thi' : 'Bắt đầu luyện'}</button>
+      <button class="${labPrimary}" ${vocabularyLab.loading || !tests.length ? 'disabled' : ''}>${vocabularyLab.loading ? 'Đang tải từ vựng…' : 'Bắt đầu luyện'}</button>
     </form>`;
 }
 
 async function startLabSession(form) {
   if (vocabularyLab.loading) return;
-  const mode = vocabularyLab.mode;
   const settings = new FormData(form);
   vocabularyLab.scope = settings.get('scope') || '';
-  if (mode === 'practice') {
-    vocabularyLab.source = settings.get('source') || 'random';
-    vocabularyLab.style = settings.get('style') || 'mixed';
-  }
+  vocabularyLab.source = settings.get('source') || 'random';
+  vocabularyLab.style = settings.get('style') || 'mixed';
   vocabularyLab.loading = true;
   vocabularyLab.error = '';
   renderVocabularyLab();
   try {
     const entries = await loadLabVocabulary(vocabularyLab.scope);
     const pool = uniqueLabWords(shuffleLabItems(entries));
-    if (mode === 'exam') {
-      const questions = pool.slice(0, 50).map(entry => ({ entry, choices: labChoices(entry, pool) }));
-      if (!questions.length || questions.some(question => !question.choices.length)) {
-        throw new Error('Cần ít nhất bốn nghĩa khác nhau trong phạm vi này. Hãy chọn thêm Test hoặc dùng Luyện từ.');
-      }
-      const scopeName = appState.tests.find(test => String(test.id) === vocabularyLab.scope)?.name || 'Tất cả Test';
-      vocabularyLab.exam = { questions, pool, scopeName, index: 0, answers: Array(questions.length).fill(null), submitted: false };
-    } else {
-      const candidates = vocabularyLab.source === 'marked' ? entries.filter(entry => appState.reviewMarks.has(entry.mark)) : entries;
-      const available = vocabularyLab.style === 'blank' ? candidates.filter(entry => labBlank(entry.word)) : candidates;
-      const picked = uniqueLabWords(shuffleLabItems(available)).slice(0, 15);
-      if (!picked.length) throw new Error('Chưa có từ phù hợp với nhóm từ và dạng luyện đã chọn.');
-      setLabPractice(picked, pool, vocabularyLab.style, 'Luyện từ vựng');
-    }
+    const candidates = vocabularyLab.source === 'marked' ? entries.filter(entry => appState.reviewMarks.has(entry.mark)) : entries;
+    const available = vocabularyLab.style === 'blank' ? candidates.filter(entry => labBlank(entry.word)) : candidates;
+    const picked = uniqueLabWords(shuffleLabItems(available)).slice(0, 15);
+    if (!picked.length) throw new Error('Chưa có từ phù hợp với nhóm từ và dạng luyện đã chọn.');
+    setLabPractice(picked, pool, vocabularyLab.style);
   } catch (error) {
-    vocabularyLab.error = error instanceof Error && /^(Cần|Chưa)/.test(error.message)
+    vocabularyLab.error = error instanceof Error && error.message.startsWith('Chưa')
       ? error.message : 'Không tải được dữ liệu từ vựng. Hãy thử lại.';
   } finally {
     vocabularyLab.loading = false;
     const panel = document.getElementById('vocabularyLab');
-    if (vocabularyLab.mode === mode && !panel.classList.contains('hidden')) updateLabPanel();
+    if (!panel.classList.contains('hidden')) updateLabPanel();
     else renderVocabularyLab();
   }
 }
 
-function labOptionButtons(choices, selected) {
+function labOptionButtons(choices) {
   return `<div class="grid gap-2 sm:grid-cols-2">${choices.map((value, index) => `
-    <button type="button" data-action="answer" data-index="${index}" aria-pressed="${selected === index}" class="${labButton} break-words text-left ${selected === index ? 'ring-2 ring-indigo-600' : ''}">
+    <button type="button" data-action="answer" data-index="${index}" class="${labButton} break-words text-left">
       <span class="mr-2 text-indigo-700">${String.fromCharCode(65 + index)}.</span>${escapeHTML(value)}
     </button>`).join('')}</div>`;
-}
-
-function renderLabExam(exam) {
-  if (exam.submitted) {
-    const mistakes = labExamMistakes(exam);
-    const skipped = exam.answers.filter(answer => answer === null).length;
-    return `
-      <p class="text-xl font-bold" role="status">${exam.questions.length - mistakes.length}/${exam.questions.length} câu đúng</p>
-      <p class="text-sm text-slate-600">${escapeHTML(exam.scopeName)} · ${mistakes.length - skipped} sai · ${skipped} bỏ qua</p>
-      <div class="flex flex-wrap gap-2">
-        ${mistakes.length ? `<button data-action="review-exam" class="${labPrimary}">Ôn câu sai và bỏ qua (${mistakes.length})</button>` : ''}
-        <button data-action="reset" class="${labButton}">Tạo đề mới</button>
-      </div>
-      <details class="rounded-xl border border-slate-200 p-3" ${mistakes.length ? 'open' : ''}>
-        <summary class="cursor-pointer text-sm font-semibold">Xem đáp án</summary>
-        <ol class="mt-2 divide-y divide-slate-200">
-          ${exam.questions.map(({ entry, choices }, index) => {
-            const selected = exam.answers[index];
-            const correct = choices[selected] === entry.word.meaning;
-            return `<li class="py-2 text-sm"><span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">${correct ? '✓ Đúng' : selected === null ? '– Bỏ qua' : '✕ Sai'}</span> · ${index + 1}. <strong>${escapeHTML(entry.word.word)}</strong> — ${escapeHTML(entry.word.meaning)}
-              ${!correct && selected !== null ? `<p class="text-slate-600">Bạn chọn ${escapeHTML(choices[selected])}</p>` : ''}
-              <p class="text-xs text-slate-600">${escapeHTML(entry.location)}</p></li>`;
-          }).join('')}
-        </ol>
-      </details>`;
-  }
-  const question = exam.questions[exam.index];
-  const answered = exam.answers.filter(answer => answer !== null).length;
-  return `
-    <div class="flex flex-wrap justify-between gap-2 text-sm text-slate-600">
-      <span>Câu ${exam.index + 1}/${exam.questions.length} · ${escapeHTML(exam.scopeName)}</span>
-      <span>Đã trả lời ${answered}/${exam.questions.length}</span>
-    </div>
-    <div class="py-3 text-center">
-      <p class="text-sm text-slate-600">Chọn nghĩa tiếng Việt</p>
-      <h3 class="study-word">${escapeHTML(question.entry.word.word)}</h3>
-    </div>
-    ${labOptionButtons(question.choices, exam.answers[exam.index])}
-    <div class="flex flex-wrap gap-2">
-      <button data-action="prev" class="${labButton}" ${exam.index === 0 ? 'disabled' : ''}>← Câu trước</button>
-      <button data-action="next" class="${labButton}" ${exam.index === exam.questions.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
-      <button data-action="submit-exam" class="${labPrimary} ml-auto">Nộp bài</button>
-    </div>
-    <details class="rounded-xl border border-slate-200 p-3" ${exam.gridOpen ? 'open' : ''} id="labExamGrid">
-      <summary class="cursor-pointer text-sm font-semibold">Danh sách câu</summary>
-      <div class="mt-2 grid grid-cols-5 gap-1.5 sm:grid-cols-10">
-        ${exam.answers.map((answer, index) => `<button data-action="jump" data-index="${index}" ${exam.index === index ? 'aria-current="step"' : ''} aria-label="Câu ${index + 1}, ${answer === null ? 'chưa trả lời' : 'đã trả lời'}" class="rounded-md border px-1 py-2 text-sm ${answer === null ? 'border-slate-200' : 'border-indigo-200 bg-indigo-50 text-indigo-700'} ${index === exam.index ? 'ring-2 ring-indigo-600' : ''}">${index + 1}</button>`).join('')}
-      </div>
-    </details>`;
-}
-
-function labExamMistakes(exam) {
-  return exam.questions.filter(({ entry, choices }, index) => choices[exam.answers[index]] !== entry.word.meaning);
-}
-
-function rememberLabMistakes(exam) {
-  const added = [];
-  for (const { entry } of labExamMistakes(exam)) {
-    if (appState.reviewMarks.has(entry.mark)) continue;
-    appState.reviewMarks.add(entry.mark);
-    added.push(entry.mark);
-  }
-  if (!added.length) return;
-  try {
-    localStorage.setItem(REVIEW_MARKS_KEY, JSON.stringify([...appState.reviewMarks]));
-    updateReviewTabCount();
-  } catch {
-    added.forEach(mark => appState.reviewMarks.delete(mark));
-    showToast('Không lưu được các từ cần ôn trong trình duyệt.', true);
-  }
 }
 
 function labBlank(word) {
@@ -243,7 +155,7 @@ function labBlank(word) {
   return prompt !== example ? prompt : '';
 }
 
-function setLabPractice(entries, pool, style, title) {
+function setLabPractice(entries, pool, style) {
   const cycle = ['typing', 'choice', 'reverse', ...('speechSynthesis' in window ? ['listen'] : []), 'blank'];
   const questions = entries.map((entry, index) => {
     let kind = style === 'mixed' ? cycle[index % cycle.length] : style;
@@ -252,7 +164,7 @@ function setLabPractice(entries, pool, style, title) {
     if ((kind === 'blank' && !blank) || (['choice', 'reverse'].includes(kind) && !choices.length)) kind = 'typing';
     return { entry, kind, choices, blank };
   });
-  vocabularyLab.practice = { title, style, questions, pool, index: 0, checked: null, missed: [] };
+  vocabularyLab.practice = { style, questions, pool, index: 0, checked: null, missed: [] };
 }
 
 function renderLabPractice(practice) {
@@ -296,17 +208,15 @@ function renderLabPractice(practice) {
 
 function renderVocabularyLab() {
   const panel = document.getElementById('vocabularyLab');
-  const exam = vocabularyLab.mode === 'exam';
-  const session = exam ? vocabularyLab.exam : vocabularyLab.practice;
-  const title = exam ? 'Thi thử 50 câu' : session?.title || 'Luyện từ vựng';
+  const session = vocabularyLab.practice;
   panel.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 tabindex="-1" class="text-xl font-bold sm:text-2xl">${title}</h2>
-      ${session && (exam ? !session.submitted : session.index < session.questions.length)
-        ? `<button data-action="reset" class="${labButton}">${exam ? 'Đổi phạm vi' : 'Đổi cách luyện'}</button>` : ''}
+      <h2 tabindex="-1" class="text-xl font-bold sm:text-2xl">Luyện từ vựng</h2>
+      ${session && session.index < session.questions.length
+        ? `<button data-action="reset" class="${labButton}">Đổi cách luyện</button>` : ''}
     </div>
     <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
-      ${session ? exam ? renderLabExam(session) : renderLabPractice(session) : renderLabSetup()}
+      ${session ? renderLabPractice(session) : renderLabSetup()}
     </div>`;
 }
 
@@ -338,47 +248,27 @@ labPanel.addEventListener('click', event => {
   if (!button) return;
   const action = button.dataset.action;
   const index = Number(button.dataset.index);
-  const { exam, practice } = vocabularyLab;
+  const { practice } = vocabularyLab;
   if (action === 'reset') {
-    if (vocabularyLab.mode === 'exam' && !exam.submitted && exam.answers.some(answer => answer !== null)
-        && !window.confirm('Bạn muốn bỏ lượt thi hiện tại và chọn lại phạm vi?')) return;
-    vocabularyLab[vocabularyLab.mode] = null;
+    vocabularyLab.practice = null;
     vocabularyLab.error = '';
     updateLabPanel();
-  } else if (action === 'review-exam') {
-    const missed = labExamMistakes(exam).map(question => question.entry);
-    setLabPractice(shuffleLabItems(missed), exam.pool, 'mixed', 'Ôn câu sai và câu bỏ qua');
-    openVocabularyLab('practice');
-  } else if (action === 'retry-practice') {
-    setLabPractice(shuffleLabItems(practice.missed), practice.pool, practice.style, practice.title);
+    return;
+  }
+  if (!practice) return;
+  if (action === 'retry-practice') {
+    setLabPractice(shuffleLabItems(practice.missed), practice.pool, practice.style);
     updateLabPanel();
-  } else if (vocabularyLab.mode === 'practice') {
-    const question = practice?.questions[practice.index];
-    if (!question) return;
-    if (action === 'answer') checkLabPractice(question.choices[index]);
-    if (action === 'speak') speakWord(question.entry.word.word);
-    if (action === 'speak-slow') speakWord(question.entry.word.word, 0.72);
-    if (action === 'practice-next') {
-      practice.index++;
-      practice.checked = null;
-      updateLabPanel();
-    }
-  } else if (exam && !exam.submitted) {
-    exam.gridOpen = document.getElementById('labExamGrid')?.open;
-    if (action === 'answer') {
-      exam.answers[exam.index] = index;
-      updateLabPanel(`[data-action="answer"][data-index="${index}"]`);
-      return;
-    }
-    if (action === 'prev') exam.index--;
-    if (action === 'next') exam.index++;
-    if (action === 'jump') exam.index = index;
-    if (action === 'submit-exam') {
-      const skipped = exam.answers.filter(answer => answer === null).length;
-      if (skipped && !window.confirm(`Còn ${skipped} câu chưa trả lời. Bạn muốn nộp bài?`)) return;
-      exam.submitted = true;
-      rememberLabMistakes(exam);
-    }
+    return;
+  }
+  const question = practice.questions[practice.index];
+  if (!question) return;
+  if (action === 'answer') checkLabPractice(question.choices[index]);
+  if (action === 'speak') speakWord(question.entry.word.word);
+  if (action === 'speak-slow') speakWord(question.entry.word.word, 0.72);
+  if (action === 'practice-next') {
+    practice.index++;
+    practice.checked = null;
     updateLabPanel();
   }
 });
