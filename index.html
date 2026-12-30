@@ -58,6 +58,11 @@
     #questionList { overflow: hidden; }
     #vocabSearchResults { box-shadow: 0 8px 24px rgba(23,32,51,.06); }
     #leftSidebar input { min-height: 42px; }
+    #leftSidebar { flex-direction: column; overflow: hidden; }
+    #leftSidebar:not(.hidden) { display: flex; }
+    #leftSidebar > :not(.sidebar-scroll) { flex-shrink: 0; }
+    .sidebar-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: start; }
+    #vocabSearchResults.sidebar-scroll { flex-grow: 0; }
     #tabQuiz[aria-pressed="true"], #tabFlashcard[aria-pressed="true"], #tabReview[aria-pressed="true"] {
       border: 1px solid #c7d2fe;
       background-image: linear-gradient(120deg, #eef2ff, #f5f3ff);
@@ -119,7 +124,7 @@
     #shortcutHelp::backdrop { background: #14213a66; }
     @media (min-width: 1024px) {
       .study-layout { grid-template-columns: clamp(16rem, 21vw, 23rem) minmax(0, 1fr); padding: 0; }
-      #leftSidebar { display: block; position: sticky; inset: 64px auto auto; width: 100%; min-height: calc(100dvh - 64px); max-height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
+      #leftSidebar { display: flex; position: sticky; inset: 64px auto auto; width: 100%; height: calc(100dvh - 64px); padding: 1rem; background: white; border-right: 1px solid var(--line); }
       .study-workspace { padding: 1.5rem clamp(1.25rem, 3vw, 3rem); }
     }    @media (max-width: 639px) {
       .site-top > div:first-child { flex: 1; gap: .5rem; }
@@ -186,7 +191,7 @@
     <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
 
     <!-- Test and Part selector -->
-    <aside id="leftSidebar" aria-label="Chọn Test và Part" class="hidden fixed inset-y-0 left-0 z-40 w-[min(86vw,21rem)] bg-white border-r border-slate-200 p-4 overflow-y-auto max-h-screen">
+    <aside id="leftSidebar" aria-label="Chọn Test và Part" class="hidden fixed inset-y-0 left-0 z-40 w-[min(86vw,21rem)] bg-white border-r border-slate-200 p-4">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
         <div>
           <h2 class="text-sm font-bold text-slate-900">Test & Part</h2>
@@ -214,10 +219,10 @@
           </svg>
         </div>
       </div>
-      <div id="vocabSearchResults" class="hidden mb-3 max-h-72 overflow-y-auto rounded-xl border border-indigo-100 bg-white" role="region" aria-label="Kết quả tìm từ vựng" aria-live="polite"></div>
+      <div id="vocabSearchResults" class="sidebar-scroll hidden rounded-xl border border-indigo-100 bg-white" role="region" aria-label="Kết quả tìm từ vựng" aria-live="polite"></div>
 
       <!-- Tree Container -->
-      <div id="testTreeContainer" class="space-y-2.5">
+      <div id="testTreeContainer" class="sidebar-scroll space-y-2.5">
         <!-- Dynamically rendered -->
       </div>
     </aside>
@@ -601,6 +606,7 @@
           : manifest.tests.filter(test => !deletedTestIds.has(test.id));
         appState.tests.sort(compareTestsByNumber);
         const defaultTest = appState.tests.find(test => test.id === 'ets-2026-t9') || appState.tests[0];
+        appState.tests.forEach(test => { test.expanded = test === defaultTest; });
         const defaultPart = defaultTest && (defaultTest.parts.find(part => part.id === 'ets2026-t9-p5') || defaultTest.parts[0]);
         if (defaultTest && defaultPart) await selectPart(defaultTest.id, defaultPart.id);
         else { renderSidebar(); updateActivePartHeader(); }
